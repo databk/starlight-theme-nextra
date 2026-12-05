@@ -1,0 +1,82 @@
+---
+import Default from '@astrojs/starlight/components/Hero.astro'
+
+const { ...rest } = Astro.props
+---
+
+<Default {...rest}>
+  <slot />
+</Default>
+
+<style>
+  :global(.sl-hero) {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+
+  :global(.sl-hero-title) {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--sl-color-primary-600), var(--sl-color-primary-400));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  :global(.sl-hero-tagline) {
+    font-size: 1.25rem;
+    color: var(--sl-color-gray-600);
+    margin-bottom: 2rem;
+    max-width: 40rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  :root[data-theme='dark'] :global(.sl-hero-tagline) {
+    color: var(--sl-color-neutral-400);
+  }
+
+  :global(.sl-hero-actions) {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  :global(.sl-hero-action) {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  :global(.sl-hero-action-primary) {
+    background-color: var(--sl-color-primary-600);
+    color: white;
+  }
+
+  :global(.sl-hero-action-primary:hover) {
+    background-color: var(--sl-color-primary-700);
+  }
+
+  :global(.sl-hero-action-secondary) {
+    border: 1px solid var(--sl-color-gray-300);
+    color: var(--sl-color-gray-700);
+  }
+
+  :global(.sl-hero-action-secondary:hover) {
+    border-color: var(--sl-color-primary-500);
+    color: var(--sl-color-primary-600);
+  }
+
+  :root[data-theme='dark'] :global(.sl-hero-action-secondary) {
+    border-color: var(--sl-color-neutral-700);
+    color: var(--sl-color-neutral-300);
+  }
+</style>

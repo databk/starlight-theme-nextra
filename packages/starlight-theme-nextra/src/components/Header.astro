@@ -1,0 +1,52 @@
+---
+import Default from '@astrojs/starlight/components/Header.astro'
+import '../styles/theme.css'
+import '../styles/markdown.css'
+import '../styles/components.css'
+
+const { ...rest } = Astro.props
+---
+
+<Default {...rest}>
+  <slot />
+</Default>
+
+<style>
+  :global(.sl-header) {
+    height: var(--nextra-navbar-height);
+    border-bottom: 1px solid var(--sl-color-gray-200);
+    backdrop-filter: blur(12px);
+    background-color: rgba(var(--nextra-bg), 0.8);
+  }
+
+  :root[data-theme='dark'] :global(.sl-header) {
+    border-bottom-color: var(--sl-color-neutral-800);
+  }
+
+  :global(.sl-header-inner) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    padding: 0 1rem;
+    max-width: 100%;
+  }
+
+  :global(.sl-site-title) {
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--sl-color-gray-900);
+    text-decoration: none;
+  }
+
+  :root[data-theme='dark'] :global(.sl-site-title) {
+    color: var(--sl-color-neutral-100);
+  }
+
+  :global(.sl-header-actions) {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+</style>

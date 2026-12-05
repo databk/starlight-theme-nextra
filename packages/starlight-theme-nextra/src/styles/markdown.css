@@ -1,0 +1,210 @@
+.sl-markdown-content {
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.sl-markdown-content h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+.sl-markdown-content h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--sl-color-gray-200);
+}
+
+:root[data-theme='dark'] .sl-markdown-content h2 {
+  border-bottom-color: var(--sl-color-neutral-800);
+}
+
+.sl-markdown-content h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.sl-markdown-content h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sl-markdown-content h5,
+.sl-markdown-content h6 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.sl-markdown-content p {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.sl-markdown-content a {
+  color: var(--sl-color-primary-600);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-color: var(--sl-color-primary-200);
+  transition: text-decoration-color 0.2s;
+}
+
+.sl-markdown-content a:hover {
+  text-decoration-color: var(--sl-color-primary-600);
+}
+
+.sl-markdown-content ul,
+.sl-markdown-content ol {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.sl-markdown-content li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.sl-markdown-content blockquote {
+  border-left: 3px solid var(--sl-color-primary-600);
+  padding-left: 1rem;
+  margin: 1.5rem 0;
+  color: var(--sl-color-gray-600);
+  font-style: italic;
+}
+
+:root[data-theme='dark'] .sl-markdown-content blockquote {
+  color: var(--sl-color-neutral-400);
+}
+
+.sl-markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.875rem;
+}
+
+.sl-markdown-content th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid var(--sl-color-gray-200);
+}
+
+:root[data-theme='dark'] .sl-markdown-content th {
+  border-bottom-color: var(--sl-color-neutral-800);
+}
+
+.sl-markdown-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--sl-color-gray-200);
+}
+
+:root[data-theme='dark'] .sl-markdown-content td {
+  border-bottom-color: var(--sl-color-neutral-800);
+}
+
+.sl-markdown-content hr {
+  margin: 2rem 0;
+  border-color: var(--sl-color-gray-200);
+}
+
+:root[data-theme='dark'] .sl-markdown-content hr {
+  border-color: var(--sl-color-neutral-800);
+}
+
+.sl-markdown-content code {
+  font-family: var(--sl-font-mono);
+  font-size: 0.9em;
+  padding: 0.12em 0.25em;
+  border-radius: 0.375em;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  background-color: rgba(0, 0, 0, 0.03);
+  word-break: break-word;
+}
+
+:root[data-theme='dark'] .sl-markdown-content code {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sl-markdown-content pre {
+  font-family: var(--sl-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 1.5rem 0;
+  border-radius: 0.5rem;
+  overflow-x: auto;
+}
+
+.sl-markdown-content pre code {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: inherit;
+}
+
+.sl-markdown-content img {
+  border-radius: 0.5rem;
+  max-width: 100%;
+  height: auto;
+}
+
+.sl-markdown-content .contains-task-list {
+  margin-top: 1.25rem;
+  list-style: none;
+  padding-left: 0;
+}
+
+.sl-markdown-content .contains-task-list input[type='checkbox'] {
+  margin-right: 0.25rem;
+}
+
+.sl-markdown-content .footnotes {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--sl-color-gray-200);
+  padding-top: 1rem;
+}
+
+:root[data-theme='dark'] .sl-markdown-content .footnotes {
+  border-top-color: var(--sl-color-neutral-800);
+}
+
+.subheading-anchor {
+  margin-left: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+  text-decoration: none;
+  color: var(--sl-color-gray-600);
+}
+
+:root[data-theme='dark'] .subheading-anchor {
+  color: var(--sl-color-neutral-400);
+}
+
+:hover > .subheading-anchor {
+  opacity: 1;
+}
+
+.subheading-anchor::after {
+  content: '#';
+  padding: 0 0.25rem;
+}
+
+:target > .subheading-anchor {
+  opacity: 1;
+}
