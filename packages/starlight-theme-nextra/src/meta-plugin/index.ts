@@ -22,7 +22,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
           if (hasMeta && metaSidebar.length > 0) {
             logger.info(`Loaded ${metaSidebar.length} sidebar entries from _meta files`)
             updateConfig({
-              sidebar: metaSidebar,
+              sidebar: metaSidebar.map(item => item.type === 'group' ? { ...item, items: item.items ?? [] } : item) as any,
             })
           } else {
             logger.info('No _meta files found, using default Starlight sidebar')
@@ -35,9 +35,13 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
         updateConfig({
           customCss: [
             'starlight-theme-nextra/styles/theme.css',
+            'starlight-theme-nextra/styles/markdown.css',
+            'starlight-theme-nextra/styles/components.css',
             ...existingCustomCss,
           ],
           components: {
+            PageFrame: 'starlight-theme-nextra/components/PageFrame.astro',
+            TwoColumnContent: 'starlight-theme-nextra/components/TwoColumnContent.astro',
             Header: 'starlight-theme-nextra/components/Header.astro',
             Sidebar: 'starlight-theme-nextra/components/Sidebar.astro',
             TableOfContents: 'starlight-theme-nextra/components/TableOfContents.astro',

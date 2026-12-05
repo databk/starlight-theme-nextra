@@ -1,0 +1,10 @@
+---
+interface Props {
+  rows?: number
+}
+const { rows = 2 } = Astro.props
+---
+
+<div class="nextra-cards" style={`--rows: ${rows}`}>
+  <slot />
+</div>

@@ -1,0 +1,44 @@
+---
+interface Props {
+  items?: string[]
+}
+const { items = [] } = Astro.props
+const tabs = items.length > 0 ? items : Astro.slots.render().then(() => []).catch(() => [])
+---
+
+<div class="nextra-tabs" data-tabs>
+  <ul role="tablist">
+    {items.map((item, i) => (
+      <li>
+        <button data-tab-index={i} data-active={i === 0 ? 'true' : 'false'}>{item}</button>
+      </li>
+    ))}
+  </ul>
+  <div class="nextra-tabs-content">
+    <slot />
+  </div>
+</div>
+
+<script>
+  class NextraTabs extends HTMLElement {
+    constructor() {
+      super()
+      const buttons = this.querySelectorAll<HTMLButtonElement>('[data-tab-index]')
+      const contents = this.querySelectorAll<HTMLElement>('.nextra-tabs-content > *')
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.tabIndex)
+          buttons.forEach((btn) => btn.setAttribute('data-active', 'false'))
+          button.setAttribute('data-active', 'true')
+          contents.forEach((content, i) => {
+            content.style.display = i === index ? '' : 'none'
+          })
+        })
+      })
+      contents.forEach((content, i) => {
+        content.style.display = i === 0 ? '' : 'none'
+      })
+    }
+  }
+  customElements.define('nextra-tabs', NextraTabs)
+</script>

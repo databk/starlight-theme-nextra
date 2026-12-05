@@ -36,6 +36,13 @@ interface ResolveResult {
   hasMeta: boolean
 }
 
+function ensureItems(item: SidebarItem): SidebarItem {
+  if (item.type === 'group' && !item.items) {
+    return { ...item, items: [] }
+  }
+  return item
+}
+
 export function resolveMetaFiles(
   contentDir: string,
   defaultMenuCollapseLevel: number,
@@ -196,7 +203,7 @@ function buildSidebar(
   const sidebar: SidebarItem[] = []
   const metaKeys = Object.keys(meta).filter(k => k !== '*')
   const wildcardMeta =
-    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as Record<string, unknown>) : {}
+    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as NextraMetaRecord) : {}
 
   const processedNames = new Set<string>()
 
@@ -261,7 +268,7 @@ function buildSidebar(
         const localMeta = loadLocalMeta(entry.fullPath)
         const dirWildcardMeta =
           localMeta['*'] && typeof localMeta['*'] === 'object'
-            ? (localMeta['*'] as Record<string, unknown>)
+            ? (localMeta['*'] as NextraMetaRecord)
             : {}
         const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
@@ -323,7 +330,7 @@ function buildSidebar(
       const localMeta = loadLocalMeta(entry.fullPath)
       const dirWildcardMeta =
         localMeta['*'] && typeof localMeta['*'] === 'object'
-          ? (localMeta['*'] as Record<string, unknown>)
+          ? (localMeta['*'] as NextraMetaRecord)
           : {}
       const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
