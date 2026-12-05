@@ -1,0 +1,31 @@
+{
+  "name": "starlight-theme-nextra",
+  "version": "0.1.0",
+  "description": "A Nextra-style theme for Astro Starlight",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/theme.css": "./src/styles/theme.css",
+    "./components/*": "./src/components/*"
+  },
+  "files": [
+    "src",
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "dev": "tsup src/index.ts --format esm --dts --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.0"
+  },
+  "devDependencies": {
+    "tsup": "^8.4.0",
+    "typescript": "^5.9.3"
+  },
+  "peerDependencies": {
+    "astro": "^7.0.0",
+    "@astrojs/starlight": "^0.43.0"
+  }
+}

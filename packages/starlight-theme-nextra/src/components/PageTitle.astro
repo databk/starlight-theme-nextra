@@ -1,0 +1,26 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro'
+
+const { title } = Astro.locals.starlightRoute?.entry?.data ?? {}
+
+const { ...rest } = Astro.props
+---
+
+<Default {...rest}>
+  <slot />
+</Default>
+
+<style>
+  :global(.sl-page-title) {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--sl-color-gray-900);
+  }
+
+  :root[data-theme='dark'] :global(.sl-page-title) {
+    color: var(--sl-color-neutral-100);
+  }
+</style>

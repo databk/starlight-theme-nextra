@@ -1,0 +1,62 @@
+import type { StarlightPlugin } from '@astrojs/starlight/types'
+import { resolveMetaFiles } from './converter'
+
+export interface NextraPluginOptions {
+  contentDir?: string
+  defaultMenuCollapseLevel?: number
+}
+
+export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin {
+  const contentDir = options.contentDir ?? 'src/content/docs'
+  const defaultMenuCollapseLevel = options.defaultMenuCollapseLevel ?? 2
+
+  return {
+    name: 'starlight-theme-nextra',
+    hooks: {
+      'config:setup'({ config, updateConfig, logger }) {
+        logger.info('Loading Nextra _meta files...')
+
+        try {
+          const { sidebar: metaSidebar, hasMeta } = resolveMetaFiles(contentDir, defaultMenuCollapseLevel)
+
+          if (hasMeta && metaSidebar.length > 0) {
+            logger.info(`Loaded ${metaSidebar.length} sidebar entries from _meta files`)
+            updateConfig({
+              sidebar: metaSidebar,
+            })
+          } else {
+            logger.info('No _meta files found, using default Starlight sidebar')
+          }
+        } catch (err) {
+          logger.warn(`Failed to load _meta files: ${JSON.stringify(err, null, 2)}`)
+        }
+
+        const existingCustomCss = config.customCss ?? []
+        updateConfig({
+          customCss: [
+            'starlight-theme-nextra/styles/theme.css',
+            ...existingCustomCss,
+          ],
+          components: {
+            Header: 'starlight-theme-nextra/components/Header.astro',
+            Sidebar: 'starlight-theme-nextra/components/Sidebar.astro',
+            TableOfContents: 'starlight-theme-nextra/components/TableOfContents.astro',
+            Footer: 'starlight-theme-nextra/components/Footer.astro',
+            Banner: 'starlight-theme-nextra/components/Banner.astro',
+            PageTitle: 'starlight-theme-nextra/components/PageTitle.astro',
+            MarkdownContent: 'starlight-theme-nextra/components/MarkdownContent.astro',
+            Hero: 'starlight-theme-nextra/components/Hero.astro',
+            ThemeSelect: 'starlight-theme-nextra/components/ThemeSelect.astro',
+            LanguageSelect: 'starlight-theme-nextra/components/LanguageSelect.astro',
+            Pagination: 'starlight-theme-nextra/components/Pagination.astro',
+            SocialIcons: 'starlight-theme-nextra/components/SocialIcons.astro',
+            Search: 'starlight-theme-nextra/components/Search.astro',
+            ...config.components,
+          },
+        })
+      },
+    },
+  }
+}
+
+export default nextraPlugin
