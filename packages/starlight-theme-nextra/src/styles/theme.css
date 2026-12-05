@@ -18,8 +18,6 @@
   --sl-color-primary-900: hsl(var(--nextra-primary-hue) var(--nextra-primary-saturation) calc(var(--nextra-primary-lightness) - 21%));
 
   --sl-color-bg: rgb(var(--nextra-bg));
-  --sl-color-white: #ffffff;
-  --sl-color-black: #000000;
 
   --sl-color-gray-50: #f9fafb;
   --sl-color-gray-100: #f3f4f6;
@@ -55,8 +53,6 @@
 :root[data-theme='dark'] {
   --nextra-bg: 17 17 17;
   --sl-color-bg: rgb(var(--nextra-bg));
-  --sl-color-white: #ffffff;
-  --sl-color-black: #000000;
 }
 
 html {

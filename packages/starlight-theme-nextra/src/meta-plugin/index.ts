@@ -17,9 +17,9 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
         logger.info('Loading Nextra _meta files...')
 
         try {
-          const metaSidebar = resolveMetaFiles(contentDir, defaultMenuCollapseLevel)
+          const { sidebar: metaSidebar, hasMeta } = resolveMetaFiles(contentDir, defaultMenuCollapseLevel)
 
-          if (metaSidebar.length > 0) {
+          if (hasMeta && metaSidebar.length > 0) {
             logger.info(`Loaded ${metaSidebar.length} sidebar entries from _meta files`)
             updateConfig({
               sidebar: metaSidebar,
@@ -28,17 +28,16 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             logger.info('No _meta files found, using default Starlight sidebar')
           }
         } catch (err) {
-          logger.warn(`Failed to load _meta files: ${err}`)
+          logger.warn(`Failed to load _meta files: ${JSON.stringify(err, null, 2)}`)
         }
 
         const existingCustomCss = config.customCss ?? []
         updateConfig({
           customCss: [
-            ...existingCustomCss,
             'starlight-theme-nextra/styles/theme.css',
+            ...existingCustomCss,
           ],
           components: {
-            ...config.components,
             Header: 'starlight-theme-nextra/components/Header.astro',
             Sidebar: 'starlight-theme-nextra/components/Sidebar.astro',
             TableOfContents: 'starlight-theme-nextra/components/TableOfContents.astro',
@@ -52,6 +51,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             Pagination: 'starlight-theme-nextra/components/Pagination.astro',
             SocialIcons: 'starlight-theme-nextra/components/SocialIcons.astro',
             Search: 'starlight-theme-nextra/components/Search.astro',
+            ...config.components,
           },
         })
       },

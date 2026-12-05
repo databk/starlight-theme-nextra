@@ -14,5 +14,8 @@
     "@astrojs/starlight": "^0.43.2",
     "@astrojs/mdx": "^8.1.6",
     "starlight-theme-nextra": "workspace:*"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4"
   }
 }

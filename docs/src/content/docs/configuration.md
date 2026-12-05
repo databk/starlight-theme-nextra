@@ -100,33 +100,22 @@ export default {
 
 ### Menu
 
-```ts
-export default {
-  versions: {
-    type: 'menu',
-    title: 'Versions',
-    items: {
-      v3: { title: 'v3 Docs', href: 'https://example.com/v3' },
-      v2: { title: 'v2 Docs', href: 'https://example.com/v2' },
-    },
-  },
-}
-```
+> **Note:** The `menu` type is not yet supported. It will be implemented in a future version.
 
 ## Page Theme
 
 Each page can have its own theme configuration through the `theme` property in _meta files:
 
-| Option | Default | Description |
-|--------|---------|-------------|
-| `breadcrumb` | `true` | Show/hide breadcrumb navigation |
-| `collapsed` | `false` | Collapse sidebar item by default |
-| `copyPage` | `true` | Show/hide copy page button |
-| `footer` | `true` | Show/hide footer |
-| `layout` | `'default'` | Layout style (`'default'` or `'full'`) |
-| `navbar` | `true` | Show/hide navbar |
-| `pagination` | `true` | Show/hide pagination |
-| `sidebar` | `true` | Show/hide sidebar |
-| `timestamp` | `true` | Show/hide last updated timestamp |
-| `toc` | `true` | Show/hide table of contents |
-| `typesetting` | `'default'` | Typesetting style (`'default'` or `'article'`) |
+| Option | Default | Description | Status |
+|--------|---------|-------------|--------|
+| `collapsed` | `false` | Collapse sidebar item by default | Supported |
+| `breadcrumb` | `true` | Show/hide breadcrumb navigation | Not yet supported |
+| `copyPage` | `true` | Show/hide copy page button | Not yet supported |
+| `footer` | `true` | Show/hide footer | Not yet supported |
+| `layout` | `'default'` | Layout style (`'default'` or `'full'`) | Not yet supported |
+| `navbar` | `true` | Show/hide navbar | Not yet supported |
+| `pagination` | `true` | Show/hide pagination | Not yet supported |
+| `sidebar` | `true` | Show/hide sidebar | Not yet supported |
+| `timestamp` | `true` | Show/hide last updated timestamp | Not yet supported |
+| `toc` | `true` | Show/hide table of contents | Not yet supported |
+| `typesetting` | `'default'` | Typesetting style (`'default'` or `'article'`) | Not yet supported |

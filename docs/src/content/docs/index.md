@@ -34,6 +34,7 @@ npm install starlight-theme-nextra
 Then add it to your `astro.config.mjs`:
 
 ```js
+import { defineConfig } from 'astro/config'
 import starlight from '@astrojs/starlight'
 import nextra from 'starlight-theme-nextra'
 

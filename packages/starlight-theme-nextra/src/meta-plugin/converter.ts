@@ -1,10 +1,16 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, dirname, resolve, sep } from 'node:path'
-import type { StarlightSidebarItem } from '@astrojs/starlight/types'
 
 type NextraMetaValue =
   | string
-  | { title?: string; href?: string; type?: 'page' | 'doc' | 'menu' | 'separator'; display?: 'normal' | 'hidden' | 'children'; theme?: Record<string, unknown>; items?: Record<string, NextraMetaValue> }
+  | {
+      title?: string
+      href?: string
+      type?: 'page' | 'doc' | 'menu' | 'separator'
+      display?: 'normal' | 'hidden' | 'children'
+      theme?: Record<string, unknown>
+      items?: Record<string, NextraMetaValue>
+    }
 
 type NextraMetaRecord = Record<string, NextraMetaValue>
 
@@ -16,21 +22,41 @@ interface DirEntry {
   relativePath: string
 }
 
+interface SidebarItem {
+  type?: 'group' | 'link'
+  label: string
+  collapsed?: boolean
+  items?: SidebarItem[]
+  link?: string
+  slug?: string
+}
+
+interface ResolveResult {
+  sidebar: SidebarItem[]
+  hasMeta: boolean
+}
+
 export function resolveMetaFiles(
   contentDir: string,
   defaultMenuCollapseLevel: number,
-): StarlightSidebarItem[] {
+): ResolveResult {
   const projectRoot = findProjectRoot()
   const fullContentDir = resolve(projectRoot, contentDir)
 
   if (!existsSync(fullContentDir)) {
-    return []
+    return { sidebar: [], hasMeta: false }
   }
 
   const globalMeta = loadGlobalMeta(fullContentDir)
+  const rootLocalMeta = loadLocalMeta(fullContentDir)
+  const mergedRootMeta = { ...globalMeta, ...rootLocalMeta }
+  const hasMeta = Object.keys(mergedRootMeta).length > 0
+
   const entries = scanDirectory(fullContentDir, '')
 
-  return buildSidebar(entries, globalMeta, fullContentDir, defaultMenuCollapseLevel)
+  const sidebar = buildSidebar(entries, mergedRootMeta, fullContentDir, defaultMenuCollapseLevel)
+
+  return { sidebar, hasMeta }
 }
 
 function findProjectRoot(): string {
@@ -91,12 +117,35 @@ function parseMetaFile(metaPath: string): NextraMetaRecord {
     return JSON.parse(content)
   }
 
-  const defaultExportMatch = content.match(/export\s+default\s+({[\s\S]*})/)
-  if (defaultExportMatch) {
+  // Match: export default { ... }
+  const directExportMatch = content.match(/export\s+default\s+({[\s\S]*?})\s*(?:;|$)/)
+  if (directExportMatch) {
     try {
-      return eval(`(${defaultExportMatch[1]})`)
+      return eval(`(${directExportMatch[1]})`)
     } catch {
-      return {}
+      // fall through
+    }
+  }
+
+  // Match: const meta = { ... }; export default meta
+  const constExportMatch = content.match(
+    /(?:const|let|var)\s+(\w+)\s*=\s*({[\s\S]*?})\s*(?:;|$)[\s\S]*?export\s+default\s+\1/
+  )
+  if (constExportMatch) {
+    try {
+      return eval(`(${constExportMatch[2]})`)
+    } catch {
+      // fall through
+    }
+  }
+
+  // Match: export { ... } or other patterns - try to extract any object literal
+  const anyObjectMatch = content.match(/=\s*({[\s\S]*?})\s*(?:;|$)/)
+  if (anyObjectMatch) {
+    try {
+      return eval(`(${anyObjectMatch[1]})`)
+    } catch {
+      // fall through
     }
   }
 
@@ -140,53 +189,150 @@ function scanDirectory(baseDir: string, relativePath: string): DirEntry[] {
 
 function buildSidebar(
   entries: DirEntry[],
-  globalMeta: NextraMetaRecord,
+  meta: NextraMetaRecord,
   contentDir: string,
   defaultMenuCollapseLevel: number,
-): StarlightSidebarItem[] {
-  const sidebar: StarlightSidebarItem[] = []
+): SidebarItem[] {
+  const sidebar: SidebarItem[] = []
+  const metaKeys = Object.keys(meta).filter(k => k !== '*')
+  const wildcardMeta =
+    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as Record<string, unknown>) : {}
 
-  const sortedEntries = sortEntries(entries, globalMeta)
+  const processedNames = new Set<string>()
 
-  for (const entry of sortedEntries) {
-    const metaValue = globalMeta[entry.name]
+  // First pass: process meta keys in order (includes metadata-only entries)
+  for (const metaKey of metaKeys) {
+    const metaValue = meta[metaKey]
 
     if (metaValue && typeof metaValue === 'object' && metaValue.display === 'hidden') {
+      processedNames.add(metaKey)
       continue
     }
 
     if (metaValue && typeof metaValue === 'object' && metaValue.type === 'separator') {
       sidebar.push({
-        type: 'group',
         label: typeof metaValue.title === 'string' ? metaValue.title : '',
         collapsed: true,
         items: [],
       })
+      processedNames.add(metaKey)
       continue
     }
 
+    // Check if this meta key corresponds to a filesystem entry
+    const matchingEntry = entries.find(e => e.name === metaKey)
+    if (matchingEntry) {
+      processedNames.add(metaKey)
+      // Will be processed in second pass
+      continue
+    }
+
+    // Metadata-only entry (e.g., external link, separator with no matching file)
+    if (metaValue && typeof metaValue === 'object' && metaValue.href) {
+      sidebar.push({
+        label: typeof metaValue.title === 'string' ? metaValue.title : titleFromFilename(metaKey),
+        link: metaValue.href,
+      })
+      processedNames.add(metaKey)
+      continue
+    }
+
+    // Menu type - not yet supported, skip
+    if (metaValue && typeof metaValue === 'object' && metaValue.type === 'menu') {
+      processedNames.add(metaKey)
+      continue
+    }
+  }
+
+  // Second pass: process filesystem entries sorted by meta order
+  const sortedEntries = sortEntries(entries, meta)
+
+  for (const entry of sortedEntries) {
+    if (processedNames.has(entry.name)) {
+      // Already processed via meta key in first pass - find and add it
+      const metaValue = meta[entry.name]
+
+      if (metaValue && typeof metaValue === 'object' && metaValue.display === 'hidden') {
+        continue
+      }
+
+      if (entry.isDirectory) {
+        const subEntries = scanDirectory(contentDir, entry.relativePath)
+        const localMeta = loadLocalMeta(entry.fullPath)
+        const dirWildcardMeta =
+          localMeta['*'] && typeof localMeta['*'] === 'object'
+            ? (localMeta['*'] as Record<string, unknown>)
+            : {}
+        const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
+
+        const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel)
+
+        if (subItems.length > 0) {
+          const label =
+            metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string'
+              ? metaValue.title
+              : titleFromFilename(entry.name)
+
+          const collapsed =
+            metaValue &&
+            typeof metaValue === 'object' &&
+            metaValue.theme &&
+            'collapsed' in metaValue.theme
+              ? (metaValue.theme.collapsed as boolean)
+              : false
+
+          sidebar.push({
+            type: 'group',
+            label,
+            collapsed,
+            items: subItems,
+          })
+        }
+      } else if (entry.isMdxFile) {
+        if (entry.name === 'index' && !relativePathHasParent(entry.relativePath)) {
+          continue
+        }
+
+        const label =
+          metaValue && typeof metaValue === 'string'
+            ? metaValue
+            : metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string'
+              ? metaValue.title
+              : titleFromFilename(entry.name)
+
+        const slug = computeSlug(entry.relativePath)
+
+        if (metaValue && typeof metaValue === 'object' && metaValue.href) {
+          sidebar.push({
+            label,
+            link: metaValue.href,
+          })
+        } else {
+          sidebar.push({
+            label,
+            slug,
+          })
+        }
+      }
+      continue
+    }
+
+    // Entry not in meta - process with wildcard defaults
     if (entry.isDirectory) {
       const subEntries = scanDirectory(contentDir, entry.relativePath)
       const localMeta = loadLocalMeta(entry.fullPath)
-      const mergedMeta = { ...globalMeta[entry.name + '/*'], ...localMeta }
+      const dirWildcardMeta =
+        localMeta['*'] && typeof localMeta['*'] === 'object'
+          ? (localMeta['*'] as Record<string, unknown>)
+          : {}
+      const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
-      const subItems = buildSidebar(subEntries, mergedMeta, contentDir, defaultMenuCollapseLevel)
+      const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel)
 
       if (subItems.length > 0) {
-        const label =
-          (metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string')
-            ? metaValue.title
-            : titleFromFilename(entry.name)
-
-        const collapsed =
-          (metaValue && typeof metaValue === 'object' && metaValue.theme && 'collapsed' in metaValue.theme)
-            ? metaValue.theme.collapsed as boolean
-            : false
-
         sidebar.push({
           type: 'group',
-          label,
-          collapsed,
+          label: titleFromFilename(entry.name),
           items: subItems,
         })
       }
@@ -195,32 +341,23 @@ function buildSidebar(
         continue
       }
 
-      const label =
-        (metaValue && typeof metaValue === 'string')
-          ? metaValue
-          : (metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string')
-            ? metaValue.title
-            : titleFromFilename(entry.name)
-
-      const slug = entry.relativePath.replace(/\\/g, '/').replace(/^\//, '')
-
-      if (metaValue && typeof metaValue === 'object' && metaValue.href) {
-        sidebar.push({
-          type: 'link',
-          label,
-          link: metaValue.href,
-        })
-      } else {
-        sidebar.push({
-          type: 'link',
-          label,
-          slug,
-        })
-      }
+      sidebar.push({
+        label: titleFromFilename(entry.name),
+        slug: computeSlug(entry.relativePath),
+      })
     }
   }
 
   return sidebar
+}
+
+function computeSlug(relativePath: string): string {
+  // Convert Windows path separators to forward slashes
+  let slug = relativePath.replace(/\\/g, '/').replace(/^\//, '')
+  // Starlight uses the directory name as the ID for index files
+  // e.g., "guide/index" -> "guide"
+  slug = slug.replace(/\/index$/, '')
+  return slug
 }
 
 function sortEntries(entries: DirEntry[], meta: NextraMetaRecord): DirEntry[] {
@@ -253,5 +390,3 @@ function titleFromFilename(name: string): string {
 function relativePathHasParent(relativePath: string): boolean {
   return relativePath.includes(sep) || relativePath.includes('/')
 }
-
-export { convertMetaToSidebar }
