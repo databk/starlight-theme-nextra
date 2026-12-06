@@ -10,6 +10,7 @@ const uid = Math.random().toString(36).slice(2, 9)
         <button
           role="tab"
           id={`${uid}-tab-${i}`}
+          tabindex={i === 0 ? '0' : '-1'}
           aria-selected={i === 0 ? 'true' : 'false'}
           aria-controls={`${uid}-tabpanel-${i}`}
           data-tab-index={i}
@@ -64,6 +65,7 @@ const uid = Math.random().toString(36).slice(2, 9)
       buttons.forEach((btn, i) => {
         btn.setAttribute('data-active', i === index ? 'true' : 'false')
         btn.setAttribute('aria-selected', i === index ? 'true' : 'false')
+        btn.setAttribute('tabindex', i === index ? '0' : '-1')
       })
       contents.forEach((content, i) => {
         content.style.display = i === index ? '' : 'none'

@@ -2,7 +2,7 @@
 const { entry, locale, id } = Astro.locals.starlightRoute
 const { title } = entry.data
 
-const base = import.meta.env.BASE_URL ?? ''
+const base = (import.meta.env.BASE_URL ?? '').replace(/\/+$/, '')
 const routeId = locale ? id.replace(new RegExp(`^${locale}/`), '') : id
 const segments = routeId.split('/').filter(Boolean).slice(0, -1)
 
