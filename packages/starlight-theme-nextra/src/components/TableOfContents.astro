@@ -1,72 +1,44 @@
 ---
 import Default from '@astrojs/starlight/components/TableOfContents.astro'
-
-const { ...rest } = Astro.props
 ---
 
-<Default {...rest}>
+<Default>
   <slot />
 </Default>
 
-<style>
-  :global(.sl-toc) {
-    font-size: 0.875rem;
-    padding: 1.5rem 1rem;
-  }
+<style is:global>
+  @layer starlight.components {
+    starlight-toc nav {
+      font-size: var(--sl-text-sm);
+      padding: 1.5rem 1rem;
+    }
 
-  :global(.sl-toc-title) {
-    font-size: 0.875rem;
-    font-weight: 600;
-    letter-spacing: -0.025em;
-    margin-bottom: 0.75rem;
-    color: var(--sl-color-gray-900);
-  }
+    starlight-toc h2 {
+      font-size: var(--sl-text-sm);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.75rem;
+      color: var(--sl-color-white);
+    }
 
-  :root[data-theme='dark'] :global(.sl-toc-title) {
-    color: var(--sl-color-neutral-100);
-  }
+    starlight-toc a {
+      display: block;
+      padding-block: 0.25rem;
+      font-size: var(--sl-text-xs);
+      font-weight: 500;
+      color: var(--sl-color-gray-3);
+      text-decoration: none;
+      transition: color 0.15s;
+      word-break: break-word;
+    }
 
-  :global(.sl-toc-link) {
-    display: block;
-    padding: 0.25rem 0;
-    font-size: 0.75rem;
-    font-weight: 500;
-    color: var(--sl-color-gray-600);
-    text-decoration: none;
-    transition: color 0.15s;
-    word-break: break-word;
-  }
+    starlight-toc a:hover {
+      color: var(--sl-color-white);
+    }
 
-  :root[data-theme='dark'] :global(.sl-toc-link) {
-    color: var(--sl-color-neutral-400);
-  }
-
-  :global(.sl-toc-link:hover) {
-    color: var(--sl-color-gray-900);
-  }
-
-  :root[data-theme='dark'] :global(.sl-toc-link:hover) {
-    color: var(--sl-color-neutral-200);
-  }
-
-  :global(.sl-toc-link[data-active='true']) {
-    color: var(--sl-color-primary-600);
-    font-weight: 600;
-  }
-
-  :global(.sl-toc-link[data-level='3']) {
-    margin-left: 0.75rem;
-  }
-
-  :global(.sl-toc-link[data-level='4']) {
-    margin-left: 1.5rem;
-  }
-
-  :global(.sl-toc-link[data-level='5']) {
-    margin-left: 2.25rem;
-  }
-
-  :global(.sl-toc-link[data-level='6']) {
-    margin-left: 3rem;
+    starlight-toc a[aria-current='true'] {
+      color: var(--sl-color-text-accent);
+      font-weight: 600;
+    }
   }
 </style>

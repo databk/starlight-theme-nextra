@@ -1,0 +1,18 @@
+---
+interface Props {
+  name?: string
+}
+const { name } = Astro.props
+---
+
+<span class="nextra-filetree-file">{name}</span>
+
+<style>
+  @layer starlight.components {
+    .nextra-filetree-file {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+  }
+</style>

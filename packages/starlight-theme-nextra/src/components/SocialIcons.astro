@@ -1,48 +1,22 @@
 ---
 import Default from '@astrojs/starlight/components/SocialIcons.astro'
-
-const { ...rest } = Astro.props
 ---
 
-<Default {...rest}>
+<Default>
   <slot />
 </Default>
 
-<style>
-  :global(.sl-social-icons) {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
+<style is:global>
+  @layer starlight.components {
+    .social-icons a {
+      color: var(--sl-color-text-accent);
+      padding: 0.5em;
+      margin: -0.5em;
+      transition: color 0.15s;
+    }
 
-  :global(.sl-social-icon) {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.375rem;
-    color: var(--sl-color-gray-600);
-    transition: background-color 0.15s, color 0.15s;
-    text-decoration: none;
-  }
-
-  :root[data-theme='dark'] :global(.sl-social-icon) {
-    color: var(--sl-color-neutral-400);
-  }
-
-  :global(.sl-social-icon:hover) {
-    background-color: var(--sl-color-gray-100);
-    color: var(--sl-color-gray-900);
-  }
-
-  :root[data-theme='dark'] :global(.sl-social-icon:hover) {
-    background-color: rgba(255, 255, 255, 0.05);
-    color: var(--sl-color-neutral-100);
-  }
-
-  :global(.sl-social-icon svg) {
-    width: 1.125rem;
-    height: 1.125rem;
+    .social-icons a:hover {
+      color: var(--sl-color-white);
+    }
   }
 </style>

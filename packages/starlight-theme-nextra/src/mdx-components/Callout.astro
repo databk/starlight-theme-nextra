@@ -1,0 +1,9 @@
+---
+const { type = 'default' } = Astro.props as { type?: string }
+---
+
+<div class="nextra-callout" data-type={type}>
+  <div class="nextra-callout-content">
+    <slot />
+  </div>
+</div>

@@ -6,4 +6,5 @@ export function nextra(options?: NextraPluginOptions): StarlightPlugin {
   return nextraPlugin(options)
 }
 
+
 export default nextra

@@ -9,8 +9,9 @@
     "declaration": true,
     "outDir": "dist",
     "rootDir": "src",
-    "types": ["astro/client"]
+    "types": ["astro/client"],
+    "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*"],
+  "include": ["src/**/*", "src/**/*.astro"],
   "exclude": ["dist"]
 }

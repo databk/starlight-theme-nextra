@@ -1,0 +1,21 @@
+---
+---
+
+<div class="nextra-filetree">
+  <slot />
+</div>
+
+<style>
+  @layer starlight.components {
+    .nextra-filetree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding: 1rem;
+      border: 1px solid var(--sl-color-hairline-light);
+      border-radius: 0.5rem;
+      font-size: var(--sl-text-sm);
+      margin: 1.5rem 0;
+    }
+  }
+</style>

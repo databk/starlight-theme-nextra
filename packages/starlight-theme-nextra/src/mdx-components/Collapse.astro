@@ -1,0 +1,52 @@
+---
+interface Props {
+  name?: string
+  open?: boolean
+  defaultOpen?: boolean
+}
+const { name = '', open = false, defaultOpen = false } = Astro.props
+const isOpen = open || defaultOpen
+---
+
+<details class="nextra-collapse" open={isOpen}>
+  <summary>{name}</summary>
+  <div class="nextra-collapse-content">
+    <slot />
+  </div>
+</details>
+
+<style>
+  @layer starlight.components {
+    .nextra-collapse {
+      margin: 1.5rem 0;
+      border: 1px solid var(--sl-color-hairline-light);
+      border-radius: 0.5rem;
+    }
+
+    .nextra-collapse summary {
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .nextra-collapse summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .nextra-collapse summary::before {
+      content: '\25B6';
+      display: inline-block;
+      margin-inline-end: 0.5rem;
+      transition: transform 0.2s;
+    }
+
+    .nextra-collapse[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    .nextra-collapse-content {
+      padding: 0 1rem 1rem;
+    }
+  }
+</style>

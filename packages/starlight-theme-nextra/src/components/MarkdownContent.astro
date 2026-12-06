@@ -1,21 +1,17 @@
 ---
 import Default from '@astrojs/starlight/components/MarkdownContent.astro'
-
-const { ...rest } = Astro.props
 ---
 
-<Default {...rest}>
+<Default>
   <slot />
 </Default>
 
-<style>
-  :global(.sl-markdown-content) {
-    font-size: 1rem;
-    line-height: 1.75;
-    color: var(--sl-color-gray-700);
-  }
-
-  :root[data-theme='dark'] :global(.sl-markdown-content) {
-    color: var(--sl-color-neutral-300);
+<style is:global>
+  @layer starlight.components {
+    .sl-markdown-content {
+      font-size: var(--sl-text-body);
+      line-height: var(--sl-line-height);
+      color: var(--sl-color-text);
+    }
   }
 </style>

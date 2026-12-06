@@ -23,7 +23,7 @@ interface DirEntry {
 }
 
 interface SidebarItem {
-  type?: 'group' | 'link'
+
   label: string
   collapsed?: boolean
   items?: SidebarItem[]
@@ -34,6 +34,13 @@ interface SidebarItem {
 interface ResolveResult {
   sidebar: SidebarItem[]
   hasMeta: boolean
+}
+
+function ensureItems(item: SidebarItem): SidebarItem {
+  if (item.items && item.items.length === 0) {
+    return item
+  }
+  return item
 }
 
 export function resolveMetaFiles(
@@ -196,7 +203,7 @@ function buildSidebar(
   const sidebar: SidebarItem[] = []
   const metaKeys = Object.keys(meta).filter(k => k !== '*')
   const wildcardMeta =
-    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as Record<string, unknown>) : {}
+    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as NextraMetaRecord) : {}
 
   const processedNames = new Set<string>()
 
@@ -261,7 +268,7 @@ function buildSidebar(
         const localMeta = loadLocalMeta(entry.fullPath)
         const dirWildcardMeta =
           localMeta['*'] && typeof localMeta['*'] === 'object'
-            ? (localMeta['*'] as Record<string, unknown>)
+            ? (localMeta['*'] as NextraMetaRecord)
             : {}
         const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
@@ -282,7 +289,7 @@ function buildSidebar(
               : false
 
           sidebar.push({
-            type: 'group',
+
             label,
             collapsed,
             items: subItems,
@@ -323,7 +330,7 @@ function buildSidebar(
       const localMeta = loadLocalMeta(entry.fullPath)
       const dirWildcardMeta =
         localMeta['*'] && typeof localMeta['*'] === 'object'
-          ? (localMeta['*'] as Record<string, unknown>)
+          ? (localMeta['*'] as NextraMetaRecord)
           : {}
       const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
@@ -331,7 +338,7 @@ function buildSidebar(
 
       if (subItems.length > 0) {
         sidebar.push({
-          type: 'group',
+
           label: titleFromFilename(entry.name),
           items: subItems,
         })

@@ -1,0 +1,55 @@
+---
+import Icon from '@astrojs/starlight/user-components/Icon.astro'
+---
+
+<nextra-copy-page>
+  <button aria-label="Copy page link" type="button">
+    <Icon name="link" />
+  </button>
+</nextra-copy-page>
+
+<script>
+  class NextraCopyPage extends HTMLElement {
+    constructor() {
+      super()
+      const button = this.querySelector('button')!
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href)
+          this.setAttribute('data-copied', 'true')
+          setTimeout(() => this.removeAttribute('data-copied'), 2000)
+        } catch {}
+      })
+    }
+  }
+  customElements.define('nextra-copy-page', NextraCopyPage)
+</script>
+
+<style>
+  @layer starlight.components {
+    nextra-copy-page {
+      display: inline-flex;
+    }
+
+    nextra-copy-page button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2rem;
+      height: 2rem;
+      border: none;
+      background: none;
+      color: var(--sl-color-gray-3);
+      cursor: pointer;
+      transition: color 0.15s;
+    }
+
+    nextra-copy-page button:hover {
+      color: var(--sl-color-text-accent);
+    }
+
+    nextra-copy-page[data-copied] button {
+      color: var(--sl-color-green);
+    }
+  }
+</style>

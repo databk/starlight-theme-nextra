@@ -1,0 +1,16 @@
+---
+interface Props {
+  title?: string
+  icon?: string
+  href?: string
+}
+const { title, icon, href } = Astro.props
+---
+
+<a class="nextra-card" href={href}>
+  {icon && <span class="nextra-card-icon" set:html={icon} />}
+  <div>
+    {title && <h3>{title}</h3>}
+    <slot />
+  </div>
+</a>

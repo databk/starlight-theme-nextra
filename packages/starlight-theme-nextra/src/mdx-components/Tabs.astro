@@ -1,0 +1,76 @@
+---
+const { items = [] } = Astro.props as { items?: string[] }
+const uid = Math.random().toString(36).slice(2, 9)
+---
+
+<nextra-tabs class="nextra-tabs" data-tabs data-uid={uid}>
+  <ul role="tablist">
+    {items.map((item, i) => (
+      <li>
+        <button
+          role="tab"
+          id={`${uid}-tab-${i}`}
+          tabindex={i === 0 ? '0' : '-1'}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`${uid}-tabpanel-${i}`}
+          data-tab-index={i}
+          data-active={i === 0 ? 'true' : 'false'}
+        >{item}</button>
+      </li>
+    ))}
+  </ul>
+  <div class="nextra-tabs-content">
+    <slot />
+  </div>
+</nextra-tabs>
+
+<script>
+  class NextraTabs extends HTMLElement {
+    constructor() {
+      super()
+      const uid = this.dataset.uid ?? ''
+      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
+      contents.forEach((content, i) => {
+        content.setAttribute('role', 'tabpanel')
+        content.setAttribute('id', `${uid}-tabpanel-${i}`)
+        content.setAttribute('aria-labelledby', `${uid}-tab-${i}`)
+        content.style.display = i === 0 ? '' : 'none'
+      })
+      buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const index = Number(button.dataset.tabIndex)
+          this.activateTab(index)
+        })
+        button.addEventListener('keydown', (e) => {
+          const currentIndex = Number(button.dataset.tabIndex)
+          if (e.key === 'ArrowRight') {
+            e.preventDefault()
+            const nextIndex = (currentIndex + 1) % buttons.length
+            this.activateTab(nextIndex)
+            buttons[nextIndex]?.focus()
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault()
+            const prevIndex = (currentIndex - 1 + buttons.length) % buttons.length
+            this.activateTab(prevIndex)
+            buttons[prevIndex]?.focus()
+          }
+        })
+      })
+    }
+
+    activateTab(index: number) {
+      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
+      buttons.forEach((btn, i) => {
+        btn.setAttribute('data-active', i === index ? 'true' : 'false')
+        btn.setAttribute('aria-selected', i === index ? 'true' : 'false')
+        btn.setAttribute('tabindex', i === index ? '0' : '-1')
+      })
+      contents.forEach((content, i) => {
+        content.style.display = i === index ? '' : 'none'
+      })
+    }
+  }
+  customElements.define('nextra-tabs', NextraTabs)
+</script>

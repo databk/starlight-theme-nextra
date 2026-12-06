@@ -6,7 +6,10 @@
   "exports": {
     ".": "./src/index.ts",
     "./styles/theme.css": "./src/styles/theme.css",
-    "./components/*": "./src/components/*"
+    "./styles/markdown.css": "./src/styles/markdown.css",
+    "./styles/components.css": "./src/styles/components.css",
+    "./components/*": "./src/components/*",
+    "./mdx-components/*": "./src/mdx-components/*"
   },
   "files": [
     "src",
