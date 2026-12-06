@@ -13,7 +13,8 @@ import '../styles/components.css'
   @layer starlight.components {
     .header {
       backdrop-filter: blur(12px);
-      background-color: var(--sl-color-bg-nav);
+      background-color: color-mix(in srgb, var(--sl-color-bg-nav) 70%, transparent);
+      border-bottom: 1px solid var(--sl-color-hairline-light);
     }
 
     .title-wrapper a {
@@ -22,10 +23,26 @@ import '../styles/components.css'
       letter-spacing: -0.025em;
       color: var(--sl-color-white);
       text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .title-wrapper a:hover {
+      opacity: 0.75;
     }
 
     .social-icons::after {
       border-inline-end-color: var(--sl-color-hairline-light);
+    }
+
+    .header .right-group a,
+    .header .right-group button {
+      color: var(--sl-color-gray-3);
+      transition: color 0.2s;
+    }
+
+    .header .right-group a:hover,
+    .header .right-group button:hover {
+      color: var(--sl-color-white);
     }
   }
 </style>

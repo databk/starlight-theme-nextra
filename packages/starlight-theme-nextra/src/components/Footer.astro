@@ -9,20 +9,22 @@ import Default from '@astrojs/starlight/components/Footer.astro'
 <style is:global>
   @layer starlight.components {
     footer {
-      margin-top: 4rem;
+      margin-top: 0;
       padding-top: 2rem;
       border-top: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-gray-7);
+      padding-bottom: 2rem;
     }
 
-    .meta {
+    footer .meta {
       color: var(--sl-color-gray-3);
     }
 
-    .kudos {
+    footer .kudos {
       color: var(--sl-color-gray-3);
     }
 
-    .kudos:hover {
+    footer .kudos:hover {
       color: var(--sl-color-white);
     }
   }
