@@ -142,7 +142,7 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
           link.setAttribute('data-active', link.dataset.anchorSlug === activeSlug ? 'true' : 'false')
         })
       },
-      { rootMargin: '-80px 0px -200px 0px' }
+      { rootMargin: '-80px 0px -120px 0px' }
     )
 
     headingEls.forEach((h) => observer.observe(h))

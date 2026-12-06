@@ -22,7 +22,7 @@
 
     --sl-color-text-accent: var(--nextra-primary-300);
     --sl-color-bg-accent: var(--nextra-primary-300);
-    --sl-color-text-invert: var(--nextra-primary-900);
+    --sl-color-text-invert: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 15%);
 
     --sl-nav-height: 4rem;
     --sl-sidebar-width: 18.75rem;
@@ -37,7 +37,7 @@
 
     --sl-color-text-accent: var(--nextra-primary-800);
     --sl-color-bg-accent: var(--nextra-primary-600);
-    --sl-color-text-invert: var(--nextra-primary-50);
+    --sl-color-text-invert: #fff;
   }
 }
 

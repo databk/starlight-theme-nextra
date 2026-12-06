@@ -256,7 +256,7 @@ function buildSidebar(
         if (typeof itemValue === 'string') {
           subItems.push({
             label: itemValue,
-            slug: dirPrefix + itemKey,
+            slug: computeSlug(dirPrefix + itemKey),
           })
         } else if (itemValue && typeof itemValue === 'object') {
           if (itemValue.href) {
@@ -267,7 +267,7 @@ function buildSidebar(
           } else {
             subItems.push({
               label: typeof itemValue.title === 'string' ? itemValue.title : titleFromFilename(itemKey),
-              slug: dirPrefix + itemKey,
+              slug: computeSlug(dirPrefix + itemKey),
             })
           }
         }

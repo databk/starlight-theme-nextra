@@ -71,31 +71,36 @@ const resolvedItems = items.map((item) =>
       let currentIndex = defaultIndex
       this.currentIndex = currentIndex
 
-      if (buttons[currentIndex]?.dataset.disabled === 'true') {
-        const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
-        if (firstEnabled !== -1) currentIndex = firstEnabled
+      const ensureEnabled = (idx: number): number => {
+        if (buttons[idx]?.dataset.disabled === 'true') {
+          const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
+          if (firstEnabled !== -1) return firstEnabled
+        }
+        return idx
       }
 
+      currentIndex = ensureEnabled(currentIndex)
+
       if (storageKey) {
-        const storedRaw = localStorage.getItem(storageKey)
-        const stored = storedRaw !== null ? Number(storedRaw) : NaN
-        if (!Number.isNaN(stored) && stored >= 0 && stored < buttons.length) {
-          currentIndex = stored
-        }
-        if (buttons[currentIndex]?.dataset.disabled === 'true') {
-          const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
-          if (firstEnabled !== -1) currentIndex = firstEnabled
-        }
+        try {
+          const storedRaw = localStorage.getItem(storageKey)
+          const stored = storedRaw !== null ? Number(storedRaw) : NaN
+          if (!Number.isNaN(stored) && stored >= 0 && stored < buttons.length) {
+            currentIndex = ensureEnabled(stored)
+          }
+        } catch {}
         this.activateTab(currentIndex)
 
         window.addEventListener('storage', (event) => {
           if (event.key === storageKey) {
             const newIndex = Number(event.newValue)
             if (!Number.isNaN(newIndex) && newIndex >= 0 && newIndex < buttons.length) {
-              this.activateTab(newIndex)
+              this.activateTab(ensureEnabled(newIndex))
             }
           }
         })
+      } else {
+        this.activateTab(currentIndex)
       }
 
       buttons.forEach((button) => {
@@ -105,9 +110,11 @@ const resolvedItems = items.map((item) =>
           const index = Number(button.dataset.tabIndex)
           this.activateTab(index)
           if (storageKey) {
-            const value = String(index)
-            localStorage.setItem(storageKey, value)
-            window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            try {
+              const value = String(index)
+              localStorage.setItem(storageKey, value)
+              window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            } catch {}
           }
         })
 
@@ -123,9 +130,11 @@ const resolvedItems = items.map((item) =>
               const nextIndex = Number(nextButton.dataset.tabIndex)
               this.activateTab(nextIndex)
               if (storageKey) {
-                const value = String(nextIndex)
-                localStorage.setItem(storageKey, value)
-                window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                try {
+                  const value = String(nextIndex)
+                  localStorage.setItem(storageKey, value)
+                  window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                } catch {}
               }
               nextButton.focus()
             }
@@ -137,9 +146,11 @@ const resolvedItems = items.map((item) =>
               const prevIndex = Number(prevButton.dataset.tabIndex)
               this.activateTab(prevIndex)
               if (storageKey) {
-                const value = String(prevIndex)
-                localStorage.setItem(storageKey, value)
-                window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                try {
+                  const value = String(prevIndex)
+                  localStorage.setItem(storageKey, value)
+                  window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                } catch {}
               }
               prevButton.focus()
             }
@@ -148,7 +159,13 @@ const resolvedItems = items.map((item) =>
       })
 
       const checkHash = () => {
-        const hash = decodeURIComponent(window.location.hash.slice(1))
+        const rawHash = window.location.hash.slice(1)
+        let hash: string
+        try {
+          hash = decodeURIComponent(rawHash)
+        } catch {
+          hash = rawHash
+        }
         if (!hash) return
         const target = this.querySelector(`[id="${CSS.escape(hash)}"]`)
         if (!target) return
@@ -156,11 +173,13 @@ const resolvedItems = items.map((item) =>
         if (!tabpanel) return
         const index = contents.indexOf(tabpanel as HTMLElement)
         if (index !== -1 && index !== this.currentIndex) {
-          this.activateTab(index)
+          this.activateTab(ensureEnabled(index))
           if (storageKey) {
-            const value = String(index)
-            localStorage.setItem(storageKey, value)
-            window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            try {
+              const value = String(index)
+              localStorage.setItem(storageKey, value)
+              window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            } catch {}
           }
         }
       }

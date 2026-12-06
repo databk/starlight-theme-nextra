@@ -264,11 +264,14 @@
 }
 
 .twoslash-hover:hover .twoslash-popup-container,
-.twoslash-query-presisted .twoslash-popup-container {
+.twoslash-query-presisted .twoslash-popup-container,
+.twoslash-query-persisted .twoslash-popup-container,
+.twoslash-error-hover:hover .twoslash-popup-container {
   opacity: 1;
 }
 
-.twoslash-query-presisted .twoslash-popup-container {
+.twoslash-query-presisted .twoslash-popup-container,
+.twoslash-query-persisted .twoslash-popup-container {
   z-index: 9;
   transform: translateY(1.5em);
 }

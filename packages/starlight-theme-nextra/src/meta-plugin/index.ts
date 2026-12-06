@@ -43,15 +43,19 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             'starlight-theme-nextra/styles/components.css',
             ...existingCustomCss,
           ],
-          expressiveCode: {
-            ...((config.expressiveCode as Record<string, any>) ?? {}),
-            styleOverrides: {
-              ...((config.expressiveCode as Record<string, any>)?.styleOverrides ?? {}),
-              borderRadius: '0.5rem',
-              codeLineHeight: '1.7',
-              codeFontSize: 'var(--sl-text-code)',
-            },
-          },
+          ...(config.expressiveCode === false
+            ? {}
+            : {
+                expressiveCode: {
+                  ...((config.expressiveCode as Record<string, any>) ?? {}),
+                  styleOverrides: {
+                    borderRadius: '0.5rem',
+                    codeLineHeight: '1.7',
+                    codeFontSize: 'var(--sl-text-code)',
+                    ...((config.expressiveCode as Record<string, any>)?.styleOverrides ?? {}),
+                  },
+                },
+              }),
           components: {
             PageFrame: 'starlight-theme-nextra/components/PageFrame.astro',
             TwoColumnContent: 'starlight-theme-nextra/components/TwoColumnContent.astro',
