@@ -11,6 +11,9 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     starlight-toc nav {
       font-size: var(--sl-text-sm);
       padding: 1.5rem 1rem;
+      display: grid;
+      grid-template-rows: min-content 1fr min-content;
+      max-height: calc(100vh - var(--sl-nav-height, 4rem));
     }
 
     starlight-toc h2 {
@@ -19,6 +22,19 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       letter-spacing: -0.025em;
       margin-bottom: 0.75rem;
       color: var(--sl-color-white);
+      padding-top: 1.5rem;
+    }
+
+    starlight-toc ul {
+      overflow-y: auto;
+      scrollbar-width: thin;
+      overscroll-behavior: contain;
+      hyphens: auto;
+    }
+
+    starlight-toc li {
+      margin: 0.5rem 0;
+      scroll-margin-top: 1.5rem;
     }
 
     starlight-toc a {
@@ -39,6 +55,22 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     starlight-toc a[aria-current='true'] {
       color: var(--sl-color-text-accent);
       font-weight: 600;
+    }
+
+    starlight-toc li[data-depth='3'] a {
+      padding-inline-start: 0.75rem;
+    }
+
+    starlight-toc li[data-depth='4'] a {
+      padding-inline-start: 1.5rem;
+    }
+
+    starlight-toc li[data-depth='5'] a {
+      padding-inline-start: 2.25rem;
+    }
+
+    starlight-toc li[data-depth='6'] a {
+      padding-inline-start: 3rem;
     }
 
     .nextra-back-to-top {
