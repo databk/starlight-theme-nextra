@@ -17,7 +17,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
         logger.info('Loading Nextra _meta files...')
 
         try {
-          const { sidebar: metaSidebar, hasMeta } = resolveMetaFiles(contentDir, defaultMenuCollapseLevel)
+          const { sidebar: metaSidebar, hasMeta, layoutMap } = resolveMetaFiles(contentDir, defaultMenuCollapseLevel)
 
           if (hasMeta && metaSidebar.length > 0) {
             logger.info(`Loaded ${metaSidebar.length} sidebar entries from _meta files`)
@@ -26,6 +26,10 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             })
           } else {
             logger.info('No _meta files found, using default Starlight sidebar')
+          }
+
+          if (Object.keys(layoutMap).length > 0) {
+            logger.info(`Found ${Object.keys(layoutMap).length} pages with theme.layout overrides`)
           }
         } catch (err) {
           logger.warn(`Failed to load _meta files: ${JSON.stringify(err, null, 2)}`)
@@ -39,6 +43,13 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             'starlight-theme-nextra/styles/components.css',
             ...existingCustomCss,
           ],
+          expressiveCode: {
+            styleOverrides: {
+              borderRadius: '0.5rem',
+              codeLineHeight: '1.7',
+              codeFontSize: 'var(--sl-text-code)',
+            },
+          },
           components: {
             PageFrame: 'starlight-theme-nextra/components/PageFrame.astro',
             TwoColumnContent: 'starlight-theme-nextra/components/TwoColumnContent.astro',

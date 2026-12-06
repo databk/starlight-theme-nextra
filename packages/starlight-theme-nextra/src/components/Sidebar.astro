@@ -1,10 +1,16 @@
 ---
 import Default from '@astrojs/starlight/components/Sidebar.astro'
+import type { MarkdownHeading } from '@astrojs/starlight/utils/routing/types'
+
+const { headings } = Astro.locals.starlightRoute
+const anchorHeadings = (headings as MarkdownHeading[]).filter((h) => h.depth === 2)
+const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, text: h.text })))
 ---
 
 <Default>
   <slot />
 </Default>
+<aside data-nextra-anchors={anchorData} aria-hidden="true" style="display:none"></aside>
 
 <style is:global>
   @layer starlight.components {
@@ -15,5 +21,125 @@ import Default from '@astrojs/starlight/components/Sidebar.astro'
     .sidebar-content {
       gap: 0.5rem;
     }
+
+    .nextra-anchor-sublist {
+      list-style: none;
+      margin: 0.25rem 0 0;
+      padding: 0 0 0 0.75rem;
+      position: relative;
+    }
+
+    .nextra-anchor-sublist::before {
+      content: '';
+      position: absolute;
+      top: 0.25rem;
+      bottom: 0.25rem;
+      left: 0;
+      width: 1px;
+      background-color: var(--sl-color-hairline-light);
+    }
+
+    .nextra-anchor-sublist li {
+      border: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .nextra-anchor-link {
+      display: flex;
+      align-items: baseline;
+      gap: 0.25rem;
+      padding: 0.2em 0.5rem;
+      font-size: var(--sl-text-sm);
+      color: var(--sl-color-gray-3);
+      border-radius: 0.25rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nextra-anchor-link:hover {
+      color: var(--sl-color-text);
+    }
+
+    .nextra-anchor-link[data-active='true'] {
+      color: var(--sl-color-text-accent);
+      font-weight: 500;
+    }
+
+    .nextra-anchor-hash {
+      opacity: 0.4;
+      font-weight: 400;
+    }
+
+    .nextra-anchor-link[data-active='true'] .nextra-anchor-hash {
+      opacity: 0.6;
+    }
   }
 </style>
+
+<script>
+  function initNextraSidebarAnchors() {
+    const dataEl = document.querySelector<HTMLElement>('[data-nextra-anchors]')
+    if (!dataEl) return
+
+    const headingData = JSON.parse(dataEl.dataset.nextraAnchors || '[]')
+    if (headingData.length === 0) return
+
+    const currentLink = document.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!currentLink) return
+
+    const existing = currentLink.parentElement?.querySelector('.nextra-anchor-sublist')
+    if (existing) return
+
+    const sublist = document.createElement('ul')
+    sublist.className = 'nextra-anchor-sublist'
+
+    headingData.forEach((h: { slug: string; text: string }) => {
+      const li = document.createElement('li')
+      const a = document.createElement('a')
+      a.href = `#${h.slug}`
+      a.className = 'nextra-anchor-link'
+      a.dataset.anchorSlug = h.slug
+
+      const hashSpan = document.createElement('span')
+      hashSpan.className = 'nextra-anchor-hash'
+      hashSpan.textContent = '#'
+
+      const textSpan = document.createElement('span')
+      textSpan.textContent = h.text
+
+      a.appendChild(hashSpan)
+      a.appendChild(textSpan)
+      li.appendChild(a)
+      sublist.appendChild(li)
+    })
+
+    currentLink.parentElement?.appendChild(sublist)
+
+    const anchorLinks = Array.from(sublist.querySelectorAll<HTMLAnchorElement>('.nextra-anchor-link'))
+    const headingEls = anchorLinks
+      .map((link) => document.getElementById(link.dataset.anchorSlug || ''))
+      .filter((el): el is HTMLElement => el !== null)
+
+    if (headingEls.length === 0) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const slug = entry.target.id
+            anchorLinks.forEach((link) => {
+              link.setAttribute('data-active', link.dataset.anchorSlug === slug ? 'true' : 'false')
+            })
+          }
+        })
+      },
+      { rootMargin: '-80px 0% -80% 0%' }
+    )
+
+    headingEls.forEach((h) => observer.observe(h))
+  }
+
+  initNextraSidebarAnchors()
+  document.addEventListener('astro:page-load', initNextraSidebarAnchors)
+</script>

@@ -1,18 +1,8 @@
 ---
-interface Props {
-  name?: string
-}
-const { name } = Astro.props
+const { name, active = false } = Astro.props as { name: string; active?: boolean }
 ---
 
-<span class="nextra-filetree-file">{name}</span>
-
-<style>
-  @layer starlight.components {
-    .nextra-filetree-file {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-    }
-  }
-</style>
+<li class="nextra-file" data-active={active ? 'true' : 'false'}>
+  <svg class="nextra-file-icon" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2 1.75C2 .784 2.784 0 3.75 0h6.586c.464 0 .909.184 1.237.513l2.914 2.914c.329.328.513.773.513 1.237v9.586A1.75 1.75 0 0 1 13.25 16H3.75A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h9.5a.25.25 0 0 0 .25-.25V4.664a.25.25 0 0 0-.073-.177L10.513 1.573a.25.25 0 0 0-.177-.073Z"/></svg>
+  <span class="nextra-file-name">{name}</span>
+</li>

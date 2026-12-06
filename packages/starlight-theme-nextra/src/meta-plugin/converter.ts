@@ -34,6 +34,7 @@ interface SidebarItem {
 interface ResolveResult {
   sidebar: SidebarItem[]
   hasMeta: boolean
+  layoutMap: Record<string, string>
 }
 
 function ensureItems(item: SidebarItem): SidebarItem {
@@ -51,7 +52,7 @@ export function resolveMetaFiles(
   const fullContentDir = resolve(projectRoot, contentDir)
 
   if (!existsSync(fullContentDir)) {
-    return { sidebar: [], hasMeta: false }
+    return { sidebar: [], hasMeta: false, layoutMap: {} }
   }
 
   const globalMeta = loadGlobalMeta(fullContentDir)
@@ -62,8 +63,9 @@ export function resolveMetaFiles(
   const entries = scanDirectory(fullContentDir, '')
 
   const sidebar = buildSidebar(entries, mergedRootMeta, fullContentDir, defaultMenuCollapseLevel)
+  const layoutMap = collectLayoutMappings(entries, mergedRootMeta, fullContentDir)
 
-  return { sidebar, hasMeta }
+  return { sidebar, hasMeta, layoutMap }
 }
 
 function findProjectRoot(): string {
@@ -244,8 +246,40 @@ function buildSidebar(
       continue
     }
 
-    // Menu type - not yet supported, skip
+    // Menu type - create a sidebar group with items from the menu definition
     if (metaValue && typeof metaValue === 'object' && metaValue.type === 'menu') {
+      const menuItems = metaValue.items ?? {}
+      const subItems: SidebarItem[] = []
+
+      for (const [itemKey, itemValue] of Object.entries(menuItems)) {
+        if (typeof itemValue === 'string') {
+          subItems.push({
+            label: itemValue,
+            slug: itemKey,
+          })
+        } else if (itemValue && typeof itemValue === 'object') {
+          if (itemValue.href) {
+            subItems.push({
+              label: typeof itemValue.title === 'string' ? itemValue.title : titleFromFilename(itemKey),
+              link: itemValue.href,
+            })
+          } else {
+            subItems.push({
+              label: typeof itemValue.title === 'string' ? itemValue.title : titleFromFilename(itemKey),
+              slug: itemKey,
+            })
+          }
+        }
+      }
+
+      if (subItems.length > 0) {
+        sidebar.push({
+          label: typeof metaValue.title === 'string' ? metaValue.title : titleFromFilename(metaKey),
+          collapsed: false,
+          items: subItems,
+        })
+      }
+
       processedNames.add(metaKey)
       continue
     }
@@ -396,4 +430,33 @@ function titleFromFilename(name: string): string {
 
 function relativePathHasParent(relativePath: string): boolean {
   return relativePath.includes(sep) || relativePath.includes('/')
+}
+
+function collectLayoutMappings(
+  entries: DirEntry[],
+  meta: NextraMetaRecord,
+  contentDir: string,
+): Record<string, string> {
+  const layoutMap: Record<string, string> = {}
+
+  for (const entry of entries) {
+    const metaValue = meta[entry.name]
+
+    if (metaValue && typeof metaValue === 'object' && metaValue.theme) {
+      const theme = metaValue.theme as Record<string, unknown>
+      if (theme.layout === 'full') {
+        const slug = computeSlug(entry.relativePath)
+        layoutMap[slug] = 'splash'
+      }
+    }
+
+    if (entry.isDirectory) {
+      const subEntries = scanDirectory(contentDir, entry.relativePath)
+      const localMeta = loadLocalMeta(entry.fullPath)
+      const subLayoutMap = collectLayoutMappings(subEntries, localMeta, contentDir)
+      Object.assign(layoutMap, subLayoutMap)
+    }
+  }
+
+  return layoutMap
 }
