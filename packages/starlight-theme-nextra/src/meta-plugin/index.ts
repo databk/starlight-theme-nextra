@@ -38,6 +38,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
         const existingCustomCss = config.customCss ?? []
         updateConfig({
           customCss: [
+            'starlight-theme-nextra/styles/tailwind.css',
             'starlight-theme-nextra/styles/theme.css',
             'starlight-theme-nextra/styles/markdown.css',
             'starlight-theme-nextra/styles/components.css',
