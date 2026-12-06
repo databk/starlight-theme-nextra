@@ -40,5 +40,64 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       color: var(--sl-color-text-accent);
       font-weight: 600;
     }
+
+    .nextra-back-to-top {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--sl-color-hairline-light);
+      font-size: var(--sl-text-xs);
+      font-weight: 500;
+      color: var(--sl-color-gray-3);
+      cursor: pointer;
+      background: none;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      width: 100%;
+      text-align: start;
+      transition: color 0.15s;
+    }
+
+    .nextra-back-to-top:hover {
+      color: var(--sl-color-text);
+    }
+
+    .nextra-back-to-top svg {
+      width: 0.9em;
+      height: 0.9em;
+      flex-shrink: 0;
+    }
   }
 </style>
+
+<script>
+  function initNextraBackToTop() {
+    const toc = document.querySelector('starlight-toc')
+    if (!toc) return
+
+    const existing = toc.querySelector('.nextra-back-to-top')
+    if (existing) return
+
+    const nav = toc.querySelector('nav')
+    if (!nav) return
+
+    const button = document.createElement('button')
+    button.className = 'nextra-back-to-top'
+    button.type = 'button'
+    button.setAttribute('aria-label', 'Back to top')
+
+    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 4-4 4 4"/><path d="M12 8v8"/></svg><span>Back to top</span>`
+
+    button.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    })
+
+    nav.appendChild(button)
+  }
+
+  initNextraBackToTop()
+  document.addEventListener('astro:page-load', initNextraBackToTop)
+</script>

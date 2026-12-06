@@ -5,12 +5,24 @@
     --nextra-primary-saturation: 100%;
     --nextra-primary-lightness: 47%;
 
-    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.54), calc(var(--nextra-primary-lightness) * 0.43));
-    --sl-color-accent: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 13%));
-    --sl-color-accent-high: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 38%));
+    --nextra-primary-50: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 52%));
+    --nextra-primary-100: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 49%));
+    --nextra-primary-200: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%));
+    --nextra-primary-300: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%));
+    --nextra-primary-400: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%));
+    --nextra-primary-500: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 5%));
+    --nextra-primary-600: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), var(--nextra-primary-lightness));
+    --nextra-primary-700: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 6%));
+    --nextra-primary-800: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%));
+    --nextra-primary-900: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
 
-    --sl-color-text-accent: var(--sl-color-accent-high);
-    --sl-color-bg-accent: var(--sl-color-accent-high);
+    --sl-color-accent-low: var(--nextra-primary-800);
+    --sl-color-accent: var(--nextra-primary-600);
+    --sl-color-accent-high: var(--nextra-primary-300);
+
+    --sl-color-text-accent: var(--nextra-primary-300);
+    --sl-color-bg-accent: var(--nextra-primary-300);
+    --sl-color-text-invert: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 15%);
 
     --sl-nav-height: 4rem;
     --sl-sidebar-width: 18.75rem;
@@ -19,12 +31,13 @@
 
   :root[data-theme='light'],
   [data-theme='light'] ::backdrop {
-    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.88), calc(var(--nextra-primary-lightness) + 43%));
-    --sl-color-accent: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.90), calc(var(--nextra-primary-lightness) + 13%));
-    --sl-color-accent-high: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.80), calc(var(--nextra-primary-lightness) - 17%));
+    --sl-color-accent-low: var(--nextra-primary-100);
+    --sl-color-accent: var(--nextra-primary-600);
+    --sl-color-accent-high: var(--nextra-primary-800);
 
-    --sl-color-text-accent: var(--sl-color-accent-high);
-    --sl-color-bg-accent: var(--sl-color-accent);
+    --sl-color-text-accent: var(--nextra-primary-800);
+    --sl-color-bg-accent: var(--nextra-primary-600);
+    --sl-color-text-invert: #fff;
   }
 }
 

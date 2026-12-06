@@ -1,19 +1,41 @@
 ---
-interface Props {
-  name?: string
-}
-const { name } = Astro.props
+const { name, defaultOpen = false } = Astro.props as { name: string; defaultOpen?: boolean }
 ---
 
-<span class="nextra-filetree-folder">{name}</span>
+<nextra-folder class="nextra-folder" data-open={defaultOpen ? 'true' : 'false'}>
+  <button class="nextra-folder-toggle" type="button" aria-expanded={defaultOpen ? 'true' : 'false'}>
+    <svg class="nextra-folder-arrow" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.06-1.06L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></svg>
+    <svg class="nextra-folder-icon-closed" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg>
+    <svg class="nextra-folder-icon-open" width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.216.784 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75ZM15 13.25a.25.25 0 0 1-.25.25H1.75a.25.25 0 0 1-.25-.25V2.75a.25.25 0 0 1 .25-.25H5c.138 0 .25.062.318.158l.9 1.2c.35.467.9.742 1.482.742h6.55a.25.25 0 0 1 .25.25Z"/></svg>
+    <span class="nextra-folder-name">{name}</span>
+  </button>
+  <ul class="nextra-folder-children">
+    <slot />
+  </ul>
+</nextra-folder>
 
-<style>
-  @layer starlight.components {
-    .nextra-filetree-folder {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.25rem;
-      font-weight: 500;
+<script>
+  class NextraFolder extends HTMLElement {
+    constructor() {
+      super()
+      const toggle = this.querySelector('.nextra-folder-toggle')
+      const children = this.querySelector('.nextra-folder-children')
+      const parentDefaultOpen = this.closest('[data-default-open="true"]') !== null
+      const isOpen = this.dataset.open === 'true' || parentDefaultOpen
+      if (isOpen) {
+        this.dataset.open = 'true'
+        if (toggle) toggle.setAttribute('aria-expanded', 'true')
+      }
+      if (!isOpen && children) {
+        children.style.display = 'none'
+      }
+      toggle?.addEventListener('click', () => {
+        const open = this.dataset.open === 'true'
+        this.dataset.open = open ? 'false' : 'true'
+        if (toggle) toggle.setAttribute('aria-expanded', open ? 'false' : 'true')
+        if (children) children.style.display = open ? 'none' : ''
+      })
     }
   }
-</style>
+  customElements.define('nextra-folder', NextraFolder)
+</script>

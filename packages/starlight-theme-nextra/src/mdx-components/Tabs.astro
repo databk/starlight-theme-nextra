@@ -1,21 +1,46 @@
 ---
-const { items = [] } = Astro.props as { items?: string[] }
+interface TabItem {
+  label: string
+  disabled?: boolean
+}
+
+const {
+  items = [],
+  storageKey,
+  defaultIndex = 0,
+} = Astro.props as {
+  items?: (string | TabItem)[]
+  storageKey?: string
+  defaultIndex?: number
+}
+
 const uid = Math.random().toString(36).slice(2, 9)
+const resolvedItems = items.map((item) =>
+  typeof item === 'string' ? { label: item, disabled: false } : { label: item.label, disabled: item.disabled ?? false }
+)
 ---
 
-<nextra-tabs class="nextra-tabs" data-tabs data-uid={uid}>
+<nextra-tabs
+  class="nextra-tabs"
+  data-tabs
+  data-uid={uid}
+  data-storage-key={storageKey ?? ''}
+  data-default-index={String(defaultIndex)}
+>
   <ul role="tablist">
-    {items.map((item, i) => (
+    {resolvedItems.map((item, i) => (
       <li>
         <button
           role="tab"
           id={`${uid}-tab-${i}`}
-          tabindex={i === 0 ? '0' : '-1'}
-          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === defaultIndex ? '0' : '-1'}
+          aria-selected={i === defaultIndex ? 'true' : 'false'}
           aria-controls={`${uid}-tabpanel-${i}`}
           data-tab-index={i}
-          data-active={i === 0 ? 'true' : 'false'}
-        >{item}</button>
+          data-active={i === defaultIndex ? 'true' : 'false'}
+          data-disabled={item.disabled ? 'true' : 'false'}
+          disabled={item.disabled}
+        >{item.label}</button>
       </li>
     ))}
   </ul>
@@ -29,38 +54,145 @@ const uid = Math.random().toString(36).slice(2, 9)
     constructor() {
       super()
       const uid = this.dataset.uid ?? ''
-      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      const storageKey = this.dataset.storageKey ?? ''
+      const defaultIndex = Number(this.dataset.defaultIndex ?? '0')
+      const buttons = Array.from(
+        this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? []
+      )
       const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
+
       contents.forEach((content, i) => {
         content.setAttribute('role', 'tabpanel')
         content.setAttribute('id', `${uid}-tabpanel-${i}`)
         content.setAttribute('aria-labelledby', `${uid}-tab-${i}`)
-        content.style.display = i === 0 ? '' : 'none'
+        content.style.display = i === defaultIndex ? '' : 'none'
       })
+
+      let currentIndex = defaultIndex
+      this.currentIndex = currentIndex
+
+      const ensureEnabled = (idx: number): number => {
+        if (buttons[idx]?.dataset.disabled === 'true') {
+          const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
+          if (firstEnabled !== -1) return firstEnabled
+        }
+        return idx
+      }
+
+      currentIndex = ensureEnabled(currentIndex)
+
+      if (storageKey) {
+        try {
+          const storedRaw = localStorage.getItem(storageKey)
+          const stored = storedRaw !== null ? Number(storedRaw) : NaN
+          if (!Number.isNaN(stored) && stored >= 0 && stored < buttons.length) {
+            currentIndex = ensureEnabled(stored)
+          }
+        } catch {}
+        this.activateTab(currentIndex)
+
+        window.addEventListener('storage', (event) => {
+          if (event.key === storageKey) {
+            const newIndex = Number(event.newValue)
+            if (!Number.isNaN(newIndex) && newIndex >= 0 && newIndex < buttons.length) {
+              this.activateTab(ensureEnabled(newIndex))
+            }
+          }
+        })
+      } else {
+        this.activateTab(currentIndex)
+      }
+
       buttons.forEach((button) => {
+        if (button.dataset.disabled === 'true') return
+
         button.addEventListener('click', () => {
           const index = Number(button.dataset.tabIndex)
           this.activateTab(index)
+          if (storageKey) {
+            try {
+              const value = String(index)
+              localStorage.setItem(storageKey, value)
+              window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            } catch {}
+          }
         })
+
         button.addEventListener('keydown', (e) => {
-          const currentIndex = Number(button.dataset.tabIndex)
+          if (button.dataset.disabled === 'true') return
+          const activeButtons = buttons.filter((b) => b.dataset.disabled !== 'true')
+          const currentActiveIdx = activeButtons.indexOf(button)
           if (e.key === 'ArrowRight') {
             e.preventDefault()
-            const nextIndex = (currentIndex + 1) % buttons.length
-            this.activateTab(nextIndex)
-            buttons[nextIndex]?.focus()
+            const nextIdx = (currentActiveIdx + 1) % activeButtons.length
+            const nextButton = activeButtons[nextIdx]
+            if (nextButton) {
+              const nextIndex = Number(nextButton.dataset.tabIndex)
+              this.activateTab(nextIndex)
+              if (storageKey) {
+                try {
+                  const value = String(nextIndex)
+                  localStorage.setItem(storageKey, value)
+                  window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                } catch {}
+              }
+              nextButton.focus()
+            }
           } else if (e.key === 'ArrowLeft') {
             e.preventDefault()
-            const prevIndex = (currentIndex - 1 + buttons.length) % buttons.length
-            this.activateTab(prevIndex)
-            buttons[prevIndex]?.focus()
+            const prevIdx = (currentActiveIdx - 1 + activeButtons.length) % activeButtons.length
+            const prevButton = activeButtons[prevIdx]
+            if (prevButton) {
+              const prevIndex = Number(prevButton.dataset.tabIndex)
+              this.activateTab(prevIndex)
+              if (storageKey) {
+                try {
+                  const value = String(prevIndex)
+                  localStorage.setItem(storageKey, value)
+                  window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+                } catch {}
+              }
+              prevButton.focus()
+            }
           }
         })
       })
+
+      const checkHash = () => {
+        const rawHash = window.location.hash.slice(1)
+        let hash: string
+        try {
+          hash = decodeURIComponent(rawHash)
+        } catch {
+          hash = rawHash
+        }
+        if (!hash) return
+        const target = this.querySelector(`[id="${CSS.escape(hash)}"]`)
+        if (!target) return
+        const tabpanel = target.closest('[role="tabpanel"]')
+        if (!tabpanel) return
+        const index = contents.indexOf(tabpanel as HTMLElement)
+        if (index !== -1 && index !== this.currentIndex) {
+          this.activateTab(ensureEnabled(index))
+          if (storageKey) {
+            try {
+              const value = String(index)
+              localStorage.setItem(storageKey, value)
+              window.dispatchEvent(new StorageEvent('storage', { key: storageKey, newValue: value }))
+            } catch {}
+          }
+        }
+      }
+
+      checkHash()
+      window.addEventListener('hashchange', checkHash)
     }
 
     activateTab(index: number) {
-      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      this.currentIndex = index
+      const buttons = Array.from(
+        this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? []
+      )
       const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
       buttons.forEach((btn, i) => {
         btn.setAttribute('data-active', i === index ? 'true' : 'false')
