@@ -16,6 +16,7 @@
     "starlight-theme-nextra": "workspace:*"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4"
+    "@astrojs/check": "^0.9.4",
+    "typescript": "^5.9.3"
   }
 }
