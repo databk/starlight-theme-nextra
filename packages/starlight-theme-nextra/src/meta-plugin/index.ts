@@ -44,7 +44,9 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             ...existingCustomCss,
           ],
           expressiveCode: {
+            ...((config.expressiveCode as Record<string, any>) ?? {}),
             styleOverrides: {
+              ...((config.expressiveCode as Record<string, any>)?.styleOverrides ?? {}),
               borderRadius: '0.5rem',
               codeLineHeight: '1.7',
               codeFontSize: 'var(--sl-text-code)',

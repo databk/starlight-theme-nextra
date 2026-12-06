@@ -188,7 +188,6 @@
 
 .expressive-code .ec-line .gutter {
   user-select: none;
-  color: var(--sl-color-gray-5);
   font-variant-numeric: tabular-nums;
   min-width: 2.5rem;
   padding-inline-end: 1rem;
@@ -253,6 +252,7 @@
   flex-direction: column;
   position: absolute;
   transition: opacity 0.3s;
+  opacity: 0;
   z-index: 10;
   margin-top: 1.5em;
   border-radius: 0.25rem;
@@ -261,6 +261,11 @@
   color: var(--twoslash-popup-color);
   border: 1px solid var(--twoslash-border-color);
   text-align: left;
+}
+
+.twoslash-hover:hover .twoslash-popup-container,
+.twoslash-query-presisted .twoslash-popup-container {
+  opacity: 1;
 }
 
 .twoslash-query-presisted .twoslash-popup-container {

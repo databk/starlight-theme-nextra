@@ -69,11 +69,22 @@ const resolvedItems = items.map((item) =>
       })
 
       let currentIndex = defaultIndex
+      this.currentIndex = currentIndex
+
+      if (buttons[currentIndex]?.dataset.disabled === 'true') {
+        const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
+        if (firstEnabled !== -1) currentIndex = firstEnabled
+      }
 
       if (storageKey) {
-        const stored = Number(localStorage.getItem(storageKey))
+        const storedRaw = localStorage.getItem(storageKey)
+        const stored = storedRaw !== null ? Number(storedRaw) : NaN
         if (!Number.isNaN(stored) && stored >= 0 && stored < buttons.length) {
           currentIndex = stored
+        }
+        if (buttons[currentIndex]?.dataset.disabled === 'true') {
+          const firstEnabled = buttons.findIndex((b) => b.dataset.disabled !== 'true')
+          if (firstEnabled !== -1) currentIndex = firstEnabled
         }
         this.activateTab(currentIndex)
 
@@ -137,14 +148,14 @@ const resolvedItems = items.map((item) =>
       })
 
       const checkHash = () => {
-        const hash = window.location.hash.slice(1)
+        const hash = decodeURIComponent(window.location.hash.slice(1))
         if (!hash) return
-        const target = this.querySelector(`[id="${hash}"]`)
+        const target = this.querySelector(`[id="${CSS.escape(hash)}"]`)
         if (!target) return
         const tabpanel = target.closest('[role="tabpanel"]')
         if (!tabpanel) return
         const index = contents.indexOf(tabpanel as HTMLElement)
-        if (index !== -1 && index !== currentIndex) {
+        if (index !== -1 && index !== this.currentIndex) {
           this.activateTab(index)
           if (storageKey) {
             const value = String(index)
@@ -159,6 +170,7 @@ const resolvedItems = items.map((item) =>
     }
 
     activateTab(index: number) {
+      this.currentIndex = index
       const buttons = Array.from(
         this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? []
       )

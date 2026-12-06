@@ -201,6 +201,7 @@ function buildSidebar(
   meta: NextraMetaRecord,
   contentDir: string,
   defaultMenuCollapseLevel: number,
+  dirPrefix: string = '',
 ): SidebarItem[] {
   const sidebar: SidebarItem[] = []
   const metaKeys = Object.keys(meta).filter(k => k !== '*')
@@ -255,7 +256,7 @@ function buildSidebar(
         if (typeof itemValue === 'string') {
           subItems.push({
             label: itemValue,
-            slug: itemKey,
+            slug: dirPrefix + itemKey,
           })
         } else if (itemValue && typeof itemValue === 'object') {
           if (itemValue.href) {
@@ -266,7 +267,7 @@ function buildSidebar(
           } else {
             subItems.push({
               label: typeof itemValue.title === 'string' ? itemValue.title : titleFromFilename(itemKey),
-              slug: itemKey,
+              slug: dirPrefix + itemKey,
             })
           }
         }
@@ -306,7 +307,7 @@ function buildSidebar(
             : {}
         const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
-        const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel)
+        const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel, entry.relativePath + '/')
 
         if (subItems.length > 0) {
           const label =
@@ -368,7 +369,7 @@ function buildSidebar(
           : {}
       const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
-      const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel)
+      const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel, entry.relativePath + '/')
 
       if (subItems.length > 0) {
         sidebar.push({
