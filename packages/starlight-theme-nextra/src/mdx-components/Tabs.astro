@@ -29,8 +29,8 @@ const uid = Math.random().toString(36).slice(2, 9)
     constructor() {
       super()
       const uid = this.dataset.uid ?? ''
-      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-tab-index]'))
-      const contents = Array.from(this.querySelectorAll<HTMLElement>('.nextra-tabs-content > *'))
+      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
       contents.forEach((content, i) => {
         content.setAttribute('role', 'tabpanel')
         content.setAttribute('id', `${uid}-tabpanel-${i}`)
@@ -60,8 +60,8 @@ const uid = Math.random().toString(36).slice(2, 9)
     }
 
     activateTab(index: number) {
-      const buttons = Array.from(this.querySelectorAll<HTMLButtonElement>('[data-tab-index]'))
-      const contents = Array.from(this.querySelectorAll<HTMLElement>('.nextra-tabs-content > *'))
+      const buttons = Array.from(this.querySelector('ul[role="tablist"]')?.querySelectorAll<HTMLButtonElement>('[data-tab-index]') ?? [])
+      const contents = Array.from(this.querySelector('.nextra-tabs-content')?.children ?? []) as HTMLElement[]
       buttons.forEach((btn, i) => {
         btn.setAttribute('data-active', i === index ? 'true' : 'false')
         btn.setAttribute('aria-selected', i === index ? 'true' : 'false')
