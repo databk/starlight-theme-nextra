@@ -1,5 +1,31 @@
 # starlight-theme-nextra
 
+## 0.2.0
+
+### Minor Changes
+
+- b04c716: Add Tailwind CSS v4 support and fix Copy Page button visibility
+
+  - Add Tailwind CSS v4 integration with `@tailwindcss/vite` plugin
+  - Create `tailwind.css` entry point with Nextra-compatible theme variables
+  - Fix Copy Page button not displaying by embedding it into PageTitle component
+  - Add Breadcrumb navigation to PageTitle for Nextra-style page headers
+  - Redesign CopyPage component with Nextra-style button group (copy + dropdown)
+  - Add `tailwind.css` export to package.json
+  - Update docs site with Tailwind Vite plugin configuration
+
+- f9cd078: Restyle all theme components to match Nextra's visual design
+
+  Update Header, Sidebar, TableOfContents, Pagination, Footer, Search,
+  ThemeSelect, LanguageSelect, SocialIcons, Banner, Hero, MarkdownContent,
+  PageFrame, and TwoColumnContent components with Nextra-inspired styling:
+  - Sidebar links with rounded corners, hover backgrounds, and active states
+  - TOC with grid layout, depth-based indentation, and thin scrollbar
+  - Pagination as simple text links with arrows instead of bordered cards
+  - Footer with gray background matching Nextra
+  - Header with semi-transparent backdrop blur and hover opacity
+  - Search, ThemeSelect, LanguageSelect with consistent border and hover styles
+
 ## 0.1.0
 
 ### Minor Changes
