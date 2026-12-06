@@ -3,8 +3,30 @@
   "version": "0.1.0",
   "description": "A Nextra-style theme for Astro Starlight",
   "type": "module",
+  "license": "MIT",
+  "author": "databk",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/databk/starlight-theme-nextra.git",
+    "directory": "packages/starlight-theme-nextra"
+  },
+  "homepage": "https://github.com/databk/starlight-theme-nextra",
+  "bugs": {
+    "url": "https://github.com/databk/starlight-theme-nextra/issues"
+  },
+  "keywords": [
+    "astro",
+    "starlight",
+    "nextra",
+    "theme",
+    "documentation",
+    "docs"
+  ],
   "exports": {
-    ".": "./src/index.ts",
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
     "./styles/theme.css": "./src/styles/theme.css",
     "./styles/markdown.css": "./src/styles/markdown.css",
     "./styles/components.css": "./src/styles/components.css",
@@ -13,12 +35,14 @@
   },
   "files": [
     "src",
-    "dist"
+    "dist",
+    "README.md"
   ],
   "scripts": {
     "build": "tsup src/index.ts --format esm --dts",
     "dev": "tsup src/index.ts --format esm --dts --watch",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.0"
@@ -30,5 +54,9 @@
   "peerDependencies": {
     "astro": "^7.0.0",
     "@astrojs/starlight": "^0.43.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }
