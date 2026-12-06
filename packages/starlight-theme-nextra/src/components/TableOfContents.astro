@@ -23,7 +23,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
 
     starlight-toc a {
       display: block;
-      padding: 0.25rem 0;
+      padding-block: 0.25rem;
       font-size: var(--sl-text-xs);
       font-weight: 500;
       color: var(--sl-color-gray-3);
@@ -36,7 +36,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       color: var(--sl-color-white);
     }
 
-    starlight-toc a[data-active='true'] {
+    starlight-toc a[aria-current='true'] {
       color: var(--sl-color-text-accent);
       font-weight: 600;
     }

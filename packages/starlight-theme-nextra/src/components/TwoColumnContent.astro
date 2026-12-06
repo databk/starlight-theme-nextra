@@ -33,7 +33,12 @@ const { toc } = Astro.locals.starlightRoute
         top: 0;
         border-inline-start: 1px solid var(--sl-color-hairline);
         padding-top: var(--sl-nav-height);
-        width: 100%;
+        width: max(
+          var(--sl-sidebar-width),
+          calc(
+            var(--sl-sidebar-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
+          )
+        );
         height: 100vh;
         overflow-y: auto;
         scrollbar-width: none;

@@ -50,7 +50,7 @@
   margin-bottom: 1.25rem;
 }
 
-.sl-markdown-content a {
+.sl-markdown-content a:not(.sl-link-button):not([class*='nextra']) {
   color: var(--sl-color-text-accent);
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -58,7 +58,7 @@
   transition: text-decoration-color 0.2s;
 }
 
-.sl-markdown-content a:hover {
+.sl-markdown-content a:not(.sl-link-button):not([class*='nextra']):hover {
   text-decoration-color: var(--sl-color-accent);
 }
 

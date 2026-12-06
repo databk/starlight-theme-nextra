@@ -2,9 +2,11 @@
 import Icon from '@astrojs/starlight/user-components/Icon.astro'
 ---
 
-<button class="nextra-copy-page" aria-label="Copy page link" type="button">
-  <Icon name="link" />
-</button>
+<nextra-copy-page>
+  <button aria-label="Copy page link" type="button">
+    <Icon name="link" />
+  </button>
+</nextra-copy-page>
 
 <script>
   class NextraCopyPage extends HTMLElement {

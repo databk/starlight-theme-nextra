@@ -14,8 +14,8 @@
 
     @media (min-width: 72rem) {
       .nextra-bleed {
-        margin-inline: calc(-1 * var(--sl-content-pad-x) - (100% - var(--sl-content-width)) / 2);
-        width: calc(100% + 2 * var(--sl-content-pad-x) + (100% - var(--sl-content-width)));
+        margin-inline: calc(-1 * var(--sl-content-pad-x) - max(0px, (100% - var(--sl-content-width)) / 2));
+        width: calc(100% + 2 * var(--sl-content-pad-x) + max(0px, 100% - var(--sl-content-width)));
       }
     }
   }

@@ -1,23 +1,26 @@
 ---
-interface Props {
-  items?: string[]
-}
-const { items = [] } = Astro.props
-const tabs = items.length > 0 ? items : Astro.slots.render().then(() => []).catch(() => [])
+const { items = [] } = Astro.props as { items?: string[] }
 ---
 
-<div class="nextra-tabs" data-tabs>
+<nextra-tabs class="nextra-tabs" data-tabs>
   <ul role="tablist">
     {items.map((item, i) => (
       <li>
-        <button data-tab-index={i} data-active={i === 0 ? 'true' : 'false'}>{item}</button>
+        <button
+          role="tab"
+          id={`nextra-tab-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          aria-controls={`nextra-tabpanel-${i}`}
+          data-tab-index={i}
+          data-active={i === 0 ? 'true' : 'false'}
+        >{item}</button>
       </li>
     ))}
   </ul>
   <div class="nextra-tabs-content">
     <slot />
   </div>
-</div>
+</nextra-tabs>
 
 <script>
   class NextraTabs extends HTMLElement {
@@ -25,18 +28,25 @@ const tabs = items.length > 0 ? items : Astro.slots.render().then(() => []).catc
       super()
       const buttons = this.querySelectorAll<HTMLButtonElement>('[data-tab-index]')
       const contents = this.querySelectorAll<HTMLElement>('.nextra-tabs-content > *')
+      contents.forEach((content, i) => {
+        content.setAttribute('role', 'tabpanel')
+        content.setAttribute('id', `nextra-tabpanel-${i}`)
+        content.setAttribute('aria-labelledby', `nextra-tab-${i}`)
+        content.style.display = i === 0 ? '' : 'none'
+      })
       buttons.forEach((button) => {
         button.addEventListener('click', () => {
           const index = Number(button.dataset.tabIndex)
-          buttons.forEach((btn) => btn.setAttribute('data-active', 'false'))
+          buttons.forEach((btn) => {
+            btn.setAttribute('data-active', 'false')
+            btn.setAttribute('aria-selected', 'false')
+          })
           button.setAttribute('data-active', 'true')
+          button.setAttribute('aria-selected', 'true')
           contents.forEach((content, i) => {
             content.style.display = i === index ? '' : 'none'
           })
         })
-      })
-      contents.forEach((content, i) => {
-        content.style.display = i === 0 ? '' : 'none'
       })
     }
   }

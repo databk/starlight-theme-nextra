@@ -2,9 +2,11 @@
 import Icon from '@astrojs/starlight/user-components/Icon.astro'
 ---
 
-<button class="nextra-back-to-top" aria-label="Back to top" type="button">
-  <Icon name="up-arrow" />
-</button>
+<nextra-back-to-top>
+  <button aria-label="Back to top" type="button">
+    <Icon name="up-arrow" />
+  </button>
+</nextra-back-to-top>
 
 <script>
   class NextraBackToTop extends HTMLElement {

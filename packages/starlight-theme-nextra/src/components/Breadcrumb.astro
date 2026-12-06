@@ -1,12 +1,13 @@
 ---
 import config from 'virtual:starlight/user-config'
 
-const { entry, locale } = Astro.locals.starlightRoute
+const { entry, locale, slug } = Astro.locals.starlightRoute
 const { title } = entry.data
 
-const segments = entry.id.split('/').filter(Boolean).slice(0, -1)
+const base = config.base ?? ''
+const segments = slug.split('/').filter(Boolean).slice(0, -1)
 
-const basePath = locale ? `/${locale}` : ''
+const basePath = locale ? `${base}/${locale}` : base
 const breadcrumbs = segments.map((segment, i) => {
   const href = `${basePath}/${segments.slice(0, i + 1).join('/')}/`
   const label = segment
