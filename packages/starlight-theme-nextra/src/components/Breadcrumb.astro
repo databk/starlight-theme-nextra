@@ -6,7 +6,7 @@ const base = (import.meta.env.BASE_URL ?? '').replace(/\/+$/, '')
 const routeId = locale ? id.replace(new RegExp(`^${locale}/`), '') : id
 const segments = routeId.split('/').filter(Boolean).slice(0, -1)
 
-const trailingSlash = Astro.config.trailingSlash
+const trailingSlash = (Astro.config as any)?.trailingSlash ?? 'always'
 const suffix = trailingSlash === 'never' ? '' : '/'
 
 const basePath = locale ? `${base}/${locale}` : base

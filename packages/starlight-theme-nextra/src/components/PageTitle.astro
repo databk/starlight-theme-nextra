@@ -1,14 +1,25 @@
 ---
-import Default from '@astrojs/starlight/components/PageTitle.astro'
+import CopyPage from './CopyPage.astro'
+import Breadcrumb from './Breadcrumb.astro'
 ---
 
-<Default>
-  <slot />
-</Default>
+<Breadcrumb />
+<div class="nextra-page-title-row">
+  <h1 id="_top">{Astro.locals.starlightRoute.entry.data.title}</h1>
+  <CopyPage />
+</div>
 
 <style is:global>
   @layer starlight.components {
-    h1 {
+    .nextra-page-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .nextra-page-title-row h1 {
       font-size: var(--sl-text-h1);
       font-weight: 700;
       letter-spacing: -0.025em;

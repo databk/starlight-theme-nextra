@@ -35,6 +35,7 @@
     "./styles/theme.css": "./src/styles/theme.css",
     "./styles/markdown.css": "./src/styles/markdown.css",
     "./styles/components.css": "./src/styles/components.css",
+    "./styles/tailwind.css": "./src/styles/tailwind.css",
     "./components/*": "./src/components/*",
     "./mdx-components/*": "./src/mdx-components/*"
   },
