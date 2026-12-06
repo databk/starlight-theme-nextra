@@ -47,4 +47,3 @@ jobs:
         with:
           publish-script: pnpm run release
           github-token: ${{ steps.app-token.outputs.token }}
-
