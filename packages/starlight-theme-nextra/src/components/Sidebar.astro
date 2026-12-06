@@ -1,6 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Sidebar.astro'
-import type { MarkdownHeading } from '@astrojs/starlight/utils/routing/types'
+import type { MarkdownHeading } from 'astro'
 
 const { headings } = Astro.locals.starlightRoute
 const anchorHeadings = (headings as MarkdownHeading[]).filter((h) => h.depth === 2)
@@ -123,15 +123,23 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
 
     if (headingEls.length === 0) return
 
+    let activeSlug = ''
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
+          const slug = entry.target.id
           if (entry.isIntersecting) {
-            const slug = entry.target.id
-            anchorLinks.forEach((link) => {
-              link.setAttribute('data-active', link.dataset.anchorSlug === slug ? 'true' : 'false')
-            })
+            activeSlug = slug
+          } else if (activeSlug === slug) {
+            const idx = headingEls.findIndex((h) => h.id === slug)
+            if (idx > 0) {
+              activeSlug = headingEls[idx - 1].id
+            }
           }
+        })
+        anchorLinks.forEach((link) => {
+          link.setAttribute('data-active', link.dataset.anchorSlug === activeSlug ? 'true' : 'false')
         })
       },
       { rootMargin: '-80px 0% -80% 0%' }

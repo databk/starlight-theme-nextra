@@ -24,6 +24,8 @@ import Icon from '@astrojs/starlight/user-components/Icon.astro'
 
 <script>
   class NextraCopyPage extends HTMLElement {
+    private closeMenu: () => void
+
     constructor() {
       super()
       const trigger = this.querySelector('.nextra-copy-trigger')!
@@ -40,9 +42,10 @@ import Icon from '@astrojs/starlight/user-components/Icon.astro'
         }
       })
 
-      document.addEventListener('click', () => {
+      this.closeMenu = () => {
         menu.setAttribute('hidden', '')
-      })
+      }
+      document.addEventListener('click', this.closeMenu)
 
       options.forEach((option) => {
         option.addEventListener('click', async () => {
@@ -51,8 +54,8 @@ import Icon from '@astrojs/starlight/user-components/Icon.astro'
 
           if (action === 'copy') {
             try {
-              const res = await fetch(window.location.href)
-              const text = await res.text()
+              const article = document.querySelector('article') || document.querySelector('.sl-markdown-content') || document.querySelector('main')
+              const text = article ? article.innerText : document.body.innerText
               await navigator.clipboard.writeText(text)
               trigger.setAttribute('data-copied', 'true')
               setTimeout(() => trigger.removeAttribute('data-copied'), 2000)
@@ -68,6 +71,10 @@ import Icon from '@astrojs/starlight/user-components/Icon.astro'
           }
         })
       })
+    }
+
+    disconnectedCallback() {
+      document.removeEventListener('click', this.closeMenu)
     }
   }
   customElements.define('nextra-copy-page', NextraCopyPage)
