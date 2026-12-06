@@ -5,9 +5,9 @@
     --nextra-primary-saturation: 100%;
     --nextra-primary-lightness: 47%;
 
-    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.54), 20%);
-    --sl-color-accent: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 60%);
-    --sl-color-accent-high: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 85%);
+    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.54), calc(var(--nextra-primary-lightness) * 0.43));
+    --sl-color-accent: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 13%));
+    --sl-color-accent-high: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 38%));
 
     --sl-color-text-accent: var(--sl-color-accent-high);
     --sl-color-bg-accent: var(--sl-color-accent-high);
@@ -19,9 +19,9 @@
 
   :root[data-theme='light'],
   [data-theme='light'] ::backdrop {
-    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.88), 90%);
-    --sl-color-accent: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.90), 60%);
-    --sl-color-accent-high: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.80), 30%);
+    --sl-color-accent-low: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.88), calc(var(--nextra-primary-lightness) + 43%));
+    --sl-color-accent: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.90), calc(var(--nextra-primary-lightness) + 13%));
+    --sl-color-accent-high: hsl(var(--nextra-primary-hue), calc(var(--nextra-primary-saturation) * 0.80), calc(var(--nextra-primary-lightness) - 17%));
 
     --sl-color-text-accent: var(--sl-color-accent-high);
     --sl-color-bg-accent: var(--sl-color-accent);

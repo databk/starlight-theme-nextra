@@ -22,7 +22,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
           if (hasMeta && metaSidebar.length > 0) {
             logger.info(`Loaded ${metaSidebar.length} sidebar entries from _meta files`)
             updateConfig({
-              sidebar: metaSidebar.map(item => item.type === 'group' ? { ...item, items: item.items ?? [] } : item) as any,
+              sidebar: metaSidebar.map(item => item.items ? { ...item, items: item.items ?? [] } : item) as any,
             })
           } else {
             logger.info('No _meta files found, using default Starlight sidebar')

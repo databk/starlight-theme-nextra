@@ -23,7 +23,7 @@ interface DirEntry {
 }
 
 interface SidebarItem {
-  type?: 'group' | 'link'
+
   label: string
   collapsed?: boolean
   items?: SidebarItem[]
@@ -37,8 +37,8 @@ interface ResolveResult {
 }
 
 function ensureItems(item: SidebarItem): SidebarItem {
-  if (item.type === 'group' && !item.items) {
-    return { ...item, items: [] }
+  if (item.items && item.items.length === 0) {
+    return item
   }
   return item
 }
@@ -289,7 +289,7 @@ function buildSidebar(
               : false
 
           sidebar.push({
-            type: 'group',
+
             label,
             collapsed,
             items: subItems,
@@ -338,7 +338,7 @@ function buildSidebar(
 
       if (subItems.length > 0) {
         sidebar.push({
-          type: 'group',
+
           label: titleFromFilename(entry.name),
           items: subItems,
         })

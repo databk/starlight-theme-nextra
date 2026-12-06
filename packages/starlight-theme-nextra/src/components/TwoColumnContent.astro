@@ -29,17 +29,17 @@ const { toc } = Astro.locals.starlightRoute
       }
 
       .right-sidebar {
-        position: fixed;
-        top: 0;
+        position: sticky;
+        top: var(--sl-nav-height);
         border-inline-start: 1px solid var(--sl-color-hairline);
-        padding-top: var(--sl-nav-height);
+        padding-top: 1rem;
         width: max(
           var(--sl-sidebar-width),
           calc(
             var(--sl-sidebar-width) + (100% - var(--sl-content-width) - var(--sl-sidebar-width)) / 2
           )
         );
-        height: 100vh;
+        max-height: calc(100vh - var(--sl-nav-height));
         overflow-y: auto;
         scrollbar-width: none;
       }
