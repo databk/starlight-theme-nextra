@@ -21,47 +21,57 @@ const breadcrumbs = segments.map((segment, i) => {
 })
 ---
 
-{breadcrumbs.length > 0 && (
-  <nav class="nextra-breadcrumb sl-flex" aria-label="Breadcrumb">
-    <a href={homeHref}>Home</a>
-    {breadcrumbs.map((crumb) => (
-      <>
-        <span class="separator" aria-hidden="true">/</span>
-        <a href={crumb.href}>{crumb.label}</a>
-      </>
-    ))}
-    <span class="separator" aria-hidden="true">/</span>
-    <span class="current" aria-current="page">{title}</span>
-  </nav>
-)}
+<nav class="nextra-breadcrumb sl-flex" aria-label="Breadcrumb">
+  <a href={homeHref}>Home</a>
+  {breadcrumbs.map((crumb) => (
+    <>
+      <svg class="nextra-breadcrumb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+      <a href={crumb.href}>{crumb.label}</a>
+    </>
+  ))}
+  <svg class="nextra-breadcrumb-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"></path>
+  </svg>
+  <span class="current" aria-current="page">{title}</span>
+</nav>
 
 <style>
   @layer starlight.components {
     .nextra-breadcrumb {
       align-items: center;
-      gap: 0.375rem;
+      gap: 0.25rem;
       font-size: var(--sl-text-sm);
       color: var(--sl-color-gray-3);
-      margin-bottom: 1rem;
+      margin-top: 0.375rem;
+      margin-bottom: 0.5rem;
     }
 
     .nextra-breadcrumb a {
       color: var(--sl-color-gray-3);
       text-decoration: none;
       transition: color 0.15s;
+      white-space: nowrap;
     }
 
     .nextra-breadcrumb a:hover {
-      color: var(--sl-color-text-accent);
+      color: var(--sl-color-white);
     }
 
-    .nextra-breadcrumb .separator {
+    .nextra-breadcrumb-arrow {
+      width: 0.875rem;
+      height: 0.875rem;
+      flex-shrink: 0;
       color: var(--sl-color-gray-4);
     }
 
     .nextra-breadcrumb .current {
       color: var(--sl-color-white);
       font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   }
 </style>

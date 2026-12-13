@@ -40,9 +40,14 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
     }
 
     .sidebar-content a[aria-current='page'] {
-      background-color: var(--sl-color-accent-low);
-      color: var(--sl-color-text-accent);
+      background-color: var(--nextra-primary-100);
+      color: var(--nextra-primary-800);
       font-weight: 600;
+    }
+
+    :root[data-theme='dark'] .sidebar-content a[aria-current='page'] {
+      background-color: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%) / 0.1);
+      color: var(--nextra-primary-600);
     }
 
     .sidebar-content li {

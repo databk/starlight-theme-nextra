@@ -1,44 +1,101 @@
-@layer starlight.base {
-  :root,
-  ::backdrop {
-    --nextra-primary-hue: 212;
-    --nextra-primary-saturation: 100%;
-    --nextra-primary-lightness: 47%;
+:root,
+::backdrop {
+  --nextra-primary-hue: 212;
+  --nextra-primary-saturation: 100%;
+  --nextra-primary-lightness: 45%;
 
-    --nextra-primary-50: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 52%));
-    --nextra-primary-100: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 49%));
-    --nextra-primary-200: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%));
-    --nextra-primary-300: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%));
-    --nextra-primary-400: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%));
-    --nextra-primary-500: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 5%));
-    --nextra-primary-600: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), var(--nextra-primary-lightness));
-    --nextra-primary-700: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 6%));
-    --nextra-primary-800: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%));
-    --nextra-primary-900: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
+  --nextra-primary-50: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 52%));
+  --nextra-primary-100: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 49%));
+  --nextra-primary-200: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%));
+  --nextra-primary-300: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%));
+  --nextra-primary-400: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%));
+  --nextra-primary-500: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 5%));
+  --nextra-primary-600: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), var(--nextra-primary-lightness));
+  --nextra-primary-700: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 6%));
+  --nextra-primary-800: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%));
+  --nextra-primary-900: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
 
-    --sl-color-accent-low: var(--nextra-primary-800);
-    --sl-color-accent: var(--nextra-primary-600);
-    --sl-color-accent-high: var(--nextra-primary-300);
+  --sl-color-accent-low: var(--nextra-primary-800);
+  --sl-color-accent: var(--nextra-primary-600);
+  --sl-color-accent-high: var(--nextra-primary-300);
 
-    --sl-color-text-accent: var(--nextra-primary-300);
-    --sl-color-bg-accent: var(--nextra-primary-300);
-    --sl-color-text-invert: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 15%);
+  --sl-color-text-accent: var(--nextra-primary-300);
+  --sl-color-bg-accent: var(--nextra-primary-300);
+  --sl-color-text-invert: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), 15%);
 
-    --sl-nav-height: 4rem;
-    --sl-sidebar-width: 18.75rem;
-    --sl-content-width: 45rem;
-  }
+  --sl-nav-height: 4rem;
+  --sl-sidebar-width: 18.75rem;
+  --sl-content-width: 45rem;
+  --sl-content-pad-x: 3rem;
 
-  :root[data-theme='light'],
-  [data-theme='light'] ::backdrop {
-    --sl-color-accent-low: var(--nextra-primary-100);
-    --sl-color-accent: var(--nextra-primary-600);
-    --sl-color-accent-high: var(--nextra-primary-800);
+  --sl-color-bg: rgb(250, 250, 250);
+  --sl-color-bg-nav: rgb(250, 250, 250);
+  --sl-color-bg-sidebar: rgb(250, 250, 250);
+  --sl-color-black: rgb(250, 250, 250);
+  --sl-color-white: hsl(224, 14%, 16%);
+  --sl-color-gray-1: hsl(224, 14%, 16%);
+  --sl-color-gray-2: hsl(224, 10%, 23%);
+  --sl-color-gray-3: hsl(224, 7%, 36%);
+  --sl-color-gray-4: hsl(224, 6%, 56%);
+  --sl-color-gray-5: hsl(224, 6%, 77%);
+  --sl-color-gray-6: hsl(224, 20%, 94%);
+  --sl-color-gray-7: hsl(224, 19%, 97%);
+  --sl-color-hairline: hsl(224, 20%, 94%);
+  --sl-color-hairline-light: hsl(224, 20%, 94%);
+  --sl-color-hairline-shade: hsl(224, 20%, 94%);
+}
 
-    --sl-color-text-accent: var(--nextra-primary-800);
-    --sl-color-bg-accent: var(--nextra-primary-600);
-    --sl-color-text-invert: #fff;
-  }
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+  --sl-color-accent-low: var(--nextra-primary-100);
+  --sl-color-accent: var(--nextra-primary-600);
+  --sl-color-accent-high: var(--nextra-primary-800);
+
+  --sl-color-text-accent: var(--nextra-primary-800);
+  --sl-color-bg-accent: var(--nextra-primary-600);
+  --sl-color-text-invert: #fff;
+}
+
+:root[data-theme='dark'],
+[data-theme='dark'] ::backdrop {
+  --nextra-primary-hue: 204;
+  --nextra-primary-saturation: 100%;
+  --nextra-primary-lightness: 55%;
+
+  --nextra-primary-50: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 52%));
+  --nextra-primary-100: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 49%));
+  --nextra-primary-200: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%));
+  --nextra-primary-300: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%));
+  --nextra-primary-400: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%));
+  --nextra-primary-500: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 5%));
+  --nextra-primary-600: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), var(--nextra-primary-lightness));
+  --nextra-primary-700: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 6%));
+  --nextra-primary-800: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%));
+  --nextra-primary-900: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
+
+  --sl-color-accent-low: var(--nextra-primary-800);
+  --sl-color-accent: var(--nextra-primary-600);
+  --sl-color-accent-high: var(--nextra-primary-300);
+
+  --sl-color-text-accent: var(--nextra-primary-600);
+  --sl-color-bg-accent: var(--nextra-primary-600);
+  --sl-color-text-invert: #fff;
+
+  --sl-color-bg: rgb(17, 17, 17);
+  --sl-color-bg-nav: rgb(17, 17, 17);
+  --sl-color-bg-sidebar: rgb(17, 17, 17);
+  --sl-color-black: rgb(17, 17, 17);
+  --sl-color-white: hsl(224, 10%, 90%);
+  --sl-color-gray-1: hsl(224, 10%, 90%);
+  --sl-color-gray-2: hsl(224, 10%, 80%);
+  --sl-color-gray-3: hsl(224, 5%, 64%);
+  --sl-color-gray-4: hsl(224, 5%, 48%);
+  --sl-color-gray-5: hsl(224, 5%, 32%);
+  --sl-color-gray-6: hsl(224, 5%, 24%);
+  --sl-color-gray-7: hsl(224, 5%, 18%);
+  --sl-color-hairline: hsl(224, 5%, 24%);
+  --sl-color-hairline-light: hsl(224, 5%, 24%);
+  --sl-color-hairline-shade: hsl(224, 5%, 24%);
 }
 
 html {
