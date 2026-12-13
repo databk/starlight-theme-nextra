@@ -143,3 +143,12 @@ body {
   0% { opacity: 0; }
   100% { opacity: 1; }
 }
+
+main > .content-panel:first-of-type {
+  padding-bottom: 0;
+}
+
+main > .content-panel:first-of-type + .content-panel {
+  padding-top: 0;
+  border-top: none;
+}
