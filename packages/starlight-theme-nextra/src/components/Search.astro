@@ -1,31 +1,415 @@
 ---
-import Default from '@astrojs/starlight/components/Search.astro'
+import project from 'virtual:starlight/project-context'
+
+const isMac = typeof navigator !== 'undefined' && /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform)
 ---
 
-<Default>
-  <slot />
-</Default>
+<div class="nextra-search" data-base-url={import.meta.env.BASE_URL}>
+  <input
+    type="search"
+    class="nextra-search-input"
+    placeholder="Search documentation…"
+    spellcheck="false"
+    autocomplete="off"
+    aria-label="Search"
+  />
+  <kbd class="nextra-search-kbd" aria-hidden="true">
+    {isMac ? <><span class="nextra-search-kbd-icon">⌘</span>K</> : 'CTRL K'}
+  </kbd>
+  <div class="nextra-search-results" hidden>
+    <div class="nextra-search-results-inner"></div>
+  </div>
+</div>
 
-<style is:global>
-  @layer starlight.components {
-    site-search button[data-open-modal] {
-      border-radius: 0.375rem;
-      color: var(--sl-color-gray-3);
-      font-size: var(--sl-text-sm);
-      transition: color 0.2s, border-color 0.2s;
+<style>
+  .nextra-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: var(--sl-color-gray-1);
+  }
+
+  .nextra-search-input {
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s;
+    width: 100%;
+    font-size: var(--sl-text-sm);
+    line-height: 1.25;
+    border: 1px solid transparent;
+    background-color: color-mix(in srgb, var(--sl-color-white) 5%, transparent);
+    color: var(--sl-color-gray-1);
+    outline: none;
+  }
+
+  .nextra-search-input::placeholder {
+    color: var(--sl-color-gray-3);
+  }
+
+  .nextra-search-input:focus {
+    background-color: transparent;
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--sl-color-accent) 30%, transparent);
+  }
+
+  .nextra-search-input::-webkit-search-cancel-button {
+    appearance: none;
+  }
+
+  .nextra-search-kbd {
+    position: absolute;
+    inset-inline-end: 0.375rem;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 1.25rem;
+    border-radius: 0.25rem;
+    background-color: var(--sl-color-bg);
+    padding-inline: 0.375rem;
+    font-family: var(--__sl-font);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--sl-color-gray-3);
+    border: 1px solid var(--sl-color-hairline-light);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    user-select: none;
+  }
+
+  .nextra-search-kbd-icon {
+    font-size: var(--sl-text-xs);
+  }
+
+  .nextra-search:focus-within .nextra-search-kbd {
+    opacity: 0;
+  }
+
+  .nextra-search-results {
+    position: absolute;
+    top: calc(100% + 0.625rem);
+    inset-inline-end: 0;
+    z-index: 30;
+    width: 100%;
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.75rem;
+    padding: 0.625rem;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+    backdrop-filter: blur(12px);
+    background-color: color-mix(in srgb, var(--sl-color-bg) 70%, transparent);
+    max-height: min(calc(100vh - 5rem), 400px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  .nextra-search-results-inner {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nextra-search-group-title {
+    margin: 0 0 0.5rem;
+    padding: 0 0.625rem 0.375rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--sl-color-white) 10%, transparent);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--sl-color-gray-3);
+    user-select: none;
+  }
+
+  .nextra-search-group-title:not(:first-child) {
+    margin-top: 1.5rem;
+  }
+
+  .nextra-search-result {
+    display: block;
+    margin: 0 0.625rem;
+    padding: 0.5rem 0.625rem;
+    border-radius: 0.375rem;
+    text-decoration: none;
+    color: var(--sl-color-gray-2);
+    transition: background-color 0.15s, color 0.15s;
+    break-words: break-word;
+  }
+
+  .nextra-search-result:hover,
+  .nextra-search-result[aria-selected='true'] {
+    color: var(--sl-color-text-accent);
+    background-color: color-mix(in srgb, var(--sl-color-accent) 10%, transparent);
+  }
+
+  .nextra-search-result-title {
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .nextra-search-result-excerpt {
+    margin-top: 0.25rem;
+    font-size: var(--sl-text-sm);
+    line-height: 1.35;
+    color: var(--sl-color-gray-3);
+  }
+
+  .nextra-search-result-excerpt mark {
+    background-color: var(--sl-color-accent);
+    color: var(--sl-color-text-invert);
+    border-radius: 0.125rem;
+    padding-inline: 0.125rem;
+  }
+
+  .nextra-search-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+
+  .nextra-search-status-error {
+    color: #ef4444;
+    align-items: flex-start;
+  }
+
+  .nextra-search-spinner {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--sl-color-gray-5);
+    border-top-color: var(--sl-color-accent);
+    border-radius: 50%;
+    animation: nextra-search-spin 0.6s linear infinite;
+  }
+
+  @keyframes nextra-search-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (min-width: 50rem) {
+    .nextra-search-input {
+      width: 16rem;
     }
 
-    @media (min-width: 50rem) {
-      site-search button[data-open-modal] {
-        border: 1px solid var(--sl-color-hairline-light);
-        background-color: transparent;
-        padding: 0.375rem 0.75rem;
-      }
-
-      site-search button[data-open-modal]:hover {
-        border-color: var(--sl-color-accent);
-        color: var(--sl-color-white);
-      }
+    .nextra-search-results {
+      width: 36rem;
     }
   }
 </style>
+
+<script>
+  class NextraSearch extends HTMLElement {
+    private input: HTMLInputElement | null = null
+    private resultsContainer: HTMLElement | null = null
+    private resultsInner: HTMLElement | null = null
+    private kbd: HTMLElement | null = null
+    private pagefind: any = null
+    private debounceTimer: ReturnType<typeof setTimeout> | null = null
+    private currentQuery = ''
+    private selectedIndex = -1
+    private resultLinks: HTMLAnchorElement[] = []
+
+    constructor() {
+      super()
+    }
+
+    connectedCallback() {
+      this.input = this.querySelector<HTMLInputElement>('.nextra-search-input')!
+      this.resultsContainer = this.querySelector<HTMLElement>('.nextra-search-results')!
+      this.resultsInner = this.querySelector<HTMLElement>('.nextra-search-results-inner')!
+      this.kbd = this.querySelector<HTMLElement>('.nextra-search-kbd')!
+
+      this.setupEventListeners()
+    }
+
+    private setupEventListeners() {
+      if (!this.input) return
+
+      this.input.addEventListener('input', () => {
+        this.currentQuery = this.input!.value
+        this.debouncedSearch(this.currentQuery)
+      })
+
+      this.input.addEventListener('focus', () => {
+        if (this.currentQuery) {
+          this.showResults()
+        }
+      })
+
+      this.input.addEventListener('blur', () => {
+        setTimeout(() => {
+          this.hideResults()
+        }, 150)
+      })
+
+      this.input.addEventListener('keydown', (e: KeyboardEvent) => {
+        if (e.key === 'ArrowDown') {
+          e.preventDefault()
+          this.navigateResults(1)
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault()
+          this.navigateResults(-1)
+        } else if (e.key === 'Enter') {
+          if (this.selectedIndex >= 0 && this.resultLinks[this.selectedIndex]) {
+            e.preventDefault()
+            this.resultLinks[this.selectedIndex].click()
+          }
+        } else if (e.key === 'Escape') {
+          this.input!.blur()
+          this.hideResults()
+        }
+      })
+
+      // Global keyboard shortcuts
+      window.addEventListener('keydown', (e: KeyboardEvent) => {
+        const el = document.activeElement
+        const INPUT_TAGS = new Set(['INPUT', 'SELECT', 'BUTTON', 'TEXTAREA'])
+        if (el && (INPUT_TAGS.has(el.tagName) || (el as HTMLElement).isContentEditable)) {
+          return
+        }
+        if (
+          e.key === '/' ||
+          (e.key === 'k' && !e.shiftKey &&
+            (navigator.userAgent.includes('Mac') ? e.metaKey : e.ctrlKey))
+        ) {
+          e.preventDefault()
+          this.input!.focus({ preventScroll: true })
+        }
+      })
+    }
+
+    private debouncedSearch(query: string) {
+      if (this.debounceTimer) clearTimeout(this.debounceTimer)
+      this.debounceTimer = setTimeout(() => {
+        this.performSearch(query)
+      }, 150)
+    }
+
+    private async performSearch(query: string) {
+      if (!query) {
+        this.resultsInner!.innerHTML = ''
+        this.hideResults()
+        return
+      }
+
+      this.showLoading()
+
+      try {
+        if (!this.pagefind) {
+          const baseUrl = this.dataset.baseUrl || '/'
+          this.pagefind = await import(/* @vite-ignore */ `${baseUrl}_pagefind/pagefind.js`)
+          await this.pagefind.options({ baseUrl })
+        }
+
+        const response = await this.pagefind.debouncedSearch(query)
+        if (!response) return
+
+        const data = await Promise.all(response.results.map((r: any) => r.data()))
+        this.renderResults(data)
+      } catch (err) {
+        this.showError(err)
+      }
+    }
+
+    private showLoading() {
+      if (!this.resultsInner) return
+      this.resultsInner.innerHTML = `
+        <div class="nextra-search-status">
+          <div class="nextra-search-spinner"></div>
+          Loading…
+        </div>
+      `
+      this.showResults()
+    }
+
+    private showError(err: any) {
+      if (!this.resultsInner) return
+      const message = err instanceof Error ? `${err.name}: ${err.message}` : String(err)
+      this.resultsInner.innerHTML = `
+        <div class="nextra-search-status nextra-search-status-error">
+          <div><b>Failed to load search index.</b><br/>${message}</div>
+        </div>
+      `
+      this.showResults()
+    }
+
+    private renderResults(results: any[]) {
+      if (!this.resultsInner) return
+
+      if (results.length === 0) {
+        this.resultsInner.innerHTML = `
+          <div class="nextra-search-status">No results found.</div>
+        `
+        this.showResults()
+        return
+      }
+
+      this.resultLinks = []
+      let html = ''
+
+      for (const result of results) {
+        const pageTitle = result.meta?.title || 'Untitled'
+        const subResults = result.sub_results || []
+
+        html += `<div class="nextra-search-group-title">${this.escapeHtml(pageTitle)}</div>`
+
+        for (const sub of subResults) {
+          const url = sub.url.replace(/\.html$/, '').replace(/\.html#/, '#')
+          const title = this.escapeHtml(sub.title || '')
+          const excerpt = sub.excerpt || ''
+
+          html += `
+            <a href="${url}" class="nextra-search-result">
+              <div class="nextra-search-result-title">${title}</div>
+              <div class="nextra-search-result-excerpt">${excerpt}</div>
+            </a>
+          `
+        }
+      }
+
+      this.resultsInner.innerHTML = html
+      this.resultLinks = Array.from(this.querySelectorAll<HTMLAnchorElement>('.nextra-search-result'))
+      this.selectedIndex = -1
+      this.showResults()
+    }
+
+    private navigateResults(direction: number) {
+      if (this.resultLinks.length === 0) return
+
+      this.selectedIndex += direction
+      if (this.selectedIndex < 0) this.selectedIndex = this.resultLinks.length - 1
+      if (this.selectedIndex >= this.resultLinks.length) this.selectedIndex = 0
+
+      this.resultLinks.forEach((link, i) => {
+        if (i === this.selectedIndex) {
+          link.setAttribute('aria-selected', 'true')
+          link.scrollIntoView({ block: 'nearest' })
+        } else {
+          link.removeAttribute('aria-selected')
+        }
+      })
+    }
+
+    private showResults() {
+      if (this.resultsContainer) {
+        this.resultsContainer.hidden = false
+      }
+    }
+
+    private hideResults() {
+      if (this.resultsContainer) {
+        this.resultsContainer.hidden = true
+      }
+    }
+
+    private escapeHtml(str: string): string {
+      const div = document.createElement('div')
+      div.textContent = str
+      return div.innerHTML
+    }
+  }
+
+  customElements.define('nextra-search', NextraSearch)
+</script>
