@@ -23,14 +23,17 @@ const { hasSidebar } = Astro.locals.starlightRoute
     .page {
       flex-direction: column;
       min-height: 100vh;
+      max-width: var(--sl-page-max-width);
+      margin-inline: auto;
     }
 
     .header {
       z-index: var(--sl-z-index-navbar);
       position: fixed;
-      inset-inline-start: 0;
       inset-block-start: 0;
-      width: 100%;
+      inset-inline: 0;
+      max-width: var(--sl-page-max-width);
+      margin-inline: auto;
       height: var(--sl-nav-height);
       border-bottom: 1px solid var(--sl-color-hairline-shade);
       padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
@@ -63,7 +66,7 @@ const { hasSidebar } = Astro.locals.starlightRoute
     .sidebar-content {
       height: 100%;
       min-height: max-content;
-      padding: 1rem var(--sl-sidebar-pad-x) 0;
+      padding: 1rem var(--sl-sidebar-pad-x);
       flex-direction: column;
       gap: 0.25rem;
     }
@@ -89,6 +92,7 @@ const { hasSidebar } = Astro.locals.starlightRoute
         width: var(--sl-sidebar-width);
         background-color: var(--sl-color-bg-sidebar);
         border-inline-end: 1px solid var(--sl-color-hairline-shade);
+        inset-inline-start: max(0px, calc((100vw - var(--sl-page-max-width)) / 2));
       }
     }
   }
