@@ -11,6 +11,7 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
   <slot />
 </Default>
 <aside data-nextra-anchors={anchorData} aria-hidden="true" style="display:none"></aside>
+<div class="nextra-sidebar-footer"></div>
 
 <style is:global>
   @layer starlight.components {
@@ -40,9 +41,14 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
     }
 
     .sidebar-content a[aria-current='page'] {
-      background-color: var(--sl-color-accent-low);
-      color: var(--sl-color-text-accent);
+      background-color: var(--nextra-primary-100);
+      color: var(--nextra-primary-800);
       font-weight: 600;
+    }
+
+    :root[data-theme='dark'] .sidebar-content a[aria-current='page'] {
+      background-color: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%) / 0.1);
+      color: var(--nextra-primary-600);
     }
 
     .sidebar-content li {
@@ -116,6 +122,18 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
 
     .nextra-anchor-link[data-active='true'] .nextra-anchor-hash {
       opacity: 0.6;
+    }
+
+    .nextra-sidebar-footer {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: auto;
+      padding: 1rem var(--sl-sidebar-pad-x);
+      border-top: 1px solid var(--sl-color-hairline-light);
+      background-color: var(--sl-color-bg-sidebar);
+      position: sticky;
+      bottom: 0;
     }
   }
 </style>
@@ -193,4 +211,19 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
 
   initNextraSidebarAnchors()
   document.addEventListener('astro:page-load', initNextraSidebarAnchors)
+
+  function initNextraSidebarFooter() {
+    const footer = document.querySelector<HTMLElement>('.nextra-sidebar-footer')
+    if (!footer) return
+    if (footer.querySelector('starlight-theme-select')) return
+
+    const themeSelect = document.querySelector<HTMLElement>('header starlight-theme-select')
+    if (!themeSelect) return
+
+    themeSelect.style.display = ''
+    footer.appendChild(themeSelect)
+  }
+
+  initNextraSidebarFooter()
+  document.addEventListener('astro:page-load', initNextraSidebarFooter)
 </script>
