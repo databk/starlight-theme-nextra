@@ -1,5 +1,6 @@
 ---
 import Default from '@astrojs/starlight/components/Sidebar.astro'
+import ThemeSelect from './ThemeSelect.astro'
 import type { MarkdownHeading } from 'astro'
 
 const { headings } = Astro.locals.starlightRoute
@@ -11,7 +12,9 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
   <slot />
 </Default>
 <aside data-nextra-anchors={anchorData} aria-hidden="true" style="display:none"></aside>
-<div class="nextra-sidebar-footer"></div>
+<div class="nextra-sidebar-footer">
+  <ThemeSelect />
+</div>
 
 <style is:global>
   @layer starlight.components {
@@ -129,7 +132,7 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
       align-items: center;
       gap: 0.5rem;
       margin-top: auto;
-      padding: 1rem var(--sl-sidebar-pad-x);
+      padding: 1rem 1rem;
       border-top: 1px solid var(--sl-color-hairline-light);
       background-color: var(--sl-color-bg-sidebar);
       position: sticky;
@@ -211,19 +214,4 @@ const anchorData = JSON.stringify(anchorHeadings.map((h) => ({ slug: h.slug, tex
 
   initNextraSidebarAnchors()
   document.addEventListener('astro:page-load', initNextraSidebarAnchors)
-
-  function initNextraSidebarFooter() {
-    const footer = document.querySelector<HTMLElement>('.nextra-sidebar-footer')
-    if (!footer) return
-    if (footer.querySelector('starlight-theme-select')) return
-
-    const themeSelect = document.querySelector<HTMLElement>('header starlight-theme-select')
-    if (!themeSelect) return
-
-    themeSelect.style.display = ''
-    footer.appendChild(themeSelect)
-  }
-
-  initNextraSidebarFooter()
-  document.addEventListener('astro:page-load', initNextraSidebarFooter)
 </script>
