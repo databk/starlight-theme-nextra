@@ -14,3 +14,5 @@ instead of wrapping the default Starlight Pagination. Key changes:
 - Add `focus-visible` outline for keyboard navigation
 - Add `print:hidden` via Starlight's existing container class
 - Maintain RTL support with conditional arrow rotation
+- Make Footer background transparent to match Nextra (no separate bg color)
+- Remove Footer extra padding/border to avoid double spacing with Pagination
