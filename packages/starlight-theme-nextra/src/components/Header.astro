@@ -11,10 +11,16 @@ import '../styles/components.css'
 
 <style is:global>
   @layer starlight.components {
-    .header {
+    header.header {
       backdrop-filter: blur(12px);
       background-color: color-mix(in srgb, var(--sl-color-bg-nav) 70%, transparent);
       border-bottom: 1px solid var(--sl-color-hairline-light);
+    }
+
+    header.header > .header {
+      backdrop-filter: none;
+      background-color: transparent;
+      border-bottom: none;
     }
 
     .title-wrapper a {
