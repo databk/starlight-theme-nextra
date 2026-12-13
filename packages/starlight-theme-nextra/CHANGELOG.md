@@ -1,5 +1,110 @@
 # starlight-theme-nextra
 
+## 0.2.0
+
+### Minor Changes
+
+- b04c716: Add Tailwind CSS v4 support and fix Copy Page button visibility
+
+  - Add Tailwind CSS v4 integration with `@tailwindcss/vite` plugin
+  - Create `tailwind.css` entry point with Nextra-compatible theme variables
+  - Fix Copy Page button not displaying by embedding it into PageTitle component
+  - Add Breadcrumb navigation to PageTitle for Nextra-style page headers
+  - Redesign CopyPage component with Nextra-style button group (copy + dropdown)
+  - Add `tailwind.css` export to package.json
+  - Update docs site with Tailwind Vite plugin configuration
+
+- 8148117: Replace Starlight ThemeSelect with Nextra-style custom theme switch
+
+  - Replace native `<select>` with custom button + dropdown component matching Nextra's ThemeSwitch
+  - Use Sun/Moon SVG icons (12px) that switch based on resolved theme
+  - Custom dropdown panel with backdrop-blur, semi-transparent background, shadow-lg, border
+  - Options: Light, Dark, System with checkmark icon for selected item
+  - Button: 28px height, 6px border-radius, 8px padding, 12px font-size (matching Nextra exactly)
+  - Sticky sidebar footer with border-top separator (matching Nextra layout)
+  - Hide duplicate theme switches in header and mobile-preferences
+  - Integrate with Starlight's theme system (localStorage key, data-theme attribute, auto mode)
+
+- f5c5fd5: Fix UI alignment to match Nextra visual design
+
+  - Remove unused Tailwind CSS v4 dependency that caused UI misalignment via its preflight CSS reset
+  - Align color system with Nextra: use rgb(250,250,250) light bg / rgb(17,17,17) dark bg, primary hue 212/204, lightness 45%/55%
+  - Fix sidebar active link colors to match Nextra (primary-100 bg / primary-800 text in light, primary-400/10 bg / primary-600 text in dark)
+  - Always show breadcrumb with arrow separators (matching Nextra style)
+  - Increase content padding to 3rem (matching Nextra's md:px-12)
+  - Move ThemeSelect from header to sidebar bottom footer (matching Nextra layout)
+  - Add sticky sidebar footer with border-top separator for ThemeSelect
+  - Adjust ThemeSelect to be more compact (28px height, xs font)
+  - Move CSS variables out of @layer to ensure they override Starlight defaults
+
+- f9cd078: Restyle all theme components to match Nextra's visual design
+
+  Update Header, Sidebar, TableOfContents, Pagination, Footer, Search,
+  ThemeSelect, LanguageSelect, SocialIcons, Banner, Hero, MarkdownContent,
+  PageFrame, and TwoColumnContent components with Nextra-inspired styling:
+  - Sidebar links with rounded corners, hover backgrounds, and active states
+  - TOC with grid layout, depth-based indentation, and thin scrollbar
+  - Pagination as simple text links with arrows instead of bordered cards
+  - Footer with gray background matching Nextra
+  - Header with semi-transparent backdrop blur and hover opacity
+  - Search, ThemeSelect, LanguageSelect with consistent border and hover styles
+
+### Patch Changes
+
+- 0f8e1ce: Fix opaque bar in semi-transparent header caused by nested backdrop-filter
+
+  The Starlight Header renders a nested `<div class="header">` inside the
+  outer `<header class="header">`. Both elements share the same `.header`
+  class, so the semi-transparent background (`color-mix 70%`) and
+  `backdrop-filter: blur(12px)` were applied to both layers. Two stacked
+  backdrop-filters with 70% opacity backgrounds resulted in ~91% opacity,
+  creating a visible opaque bar where scrolling text was completely hidden
+  instead of showing the expected blurred effect.
+
+  Fix: Use `header.header` selector for the outer header only, and reset
+  `backdrop-filter: none` and `background-color: transparent` on the inner
+  `div.header`. Also make the search button background transparent to
+  avoid a separate opaque region.
+
+- ee985d6: Align layout spacing with Nextra
+
+  Fix several layout parameter mismatches with Nextra:
+
+  - Sidebar width: 18.75rem -> 16rem (matching Nextra's w-64)
+  - Sidebar padding-bottom: 0 -> 1rem (matching Nextra's p-4)
+  - Content padding: fixed 3rem -> responsive 1rem (mobile) / 3rem (>=72rem)
+    (matching Nextra's px-4 md:px-12)
+  - Navbar padding: 1rem (mobile) -> 1.5rem all viewports
+    (matching Nextra's pl-[max(env(safe-area-inset-left),1.5rem)])
+
+- ee985d6: Add page max-width to match Nextra layout
+
+  Nextra constrains its entire layout (navbar, sidebar, content, footer)
+  within a max-width of 90rem (1440px) centered with mx-auto. Starlight
+  has no such constraint, causing the sidebar and header to stick to the
+  viewport edges on wide screens.
+
+  Add `--sl-page-max-width: 90rem` CSS variable and apply it to:
+  - `.page` container: max-width + margin-inline auto
+  - `.header` (fixed): inset-inline 0 + max-width + margin-inline auto
+  - `.sidebar-pane` (fixed, desktop): inset-inline-start offset to align
+    with the centered container's left edge
+
+- 0bb3585: Fix Pagination to match Nextra style and behavior
+
+  Rewrite the Pagination component to directly use Starlight route data
+  instead of wrapping the default Starlight Pagination. Key changes:
+
+  - Remove "Previous"/"Next" text labels, showing only page titles (like Nextra)
+  - Replace Starlight's solid filled arrows with Nextra's line-style arrow SVG
+    (stroke-based, `M9 5l7 7-7 7` path, 20px size)
+  - Add responsive font size: `--sl-text-base` on mobile, `--sl-text-lg` on md+
+  - Add `focus-visible` outline for keyboard navigation
+  - Add `print:hidden` via Starlight's existing container class
+  - Maintain RTL support with conditional arrow rotation
+  - Make Footer background transparent to match Nextra (no separate bg color)
+  - Remove Footer extra padding/border to avoid double spacing with Pagination
+
 ## 0.1.0
 
 ### Minor Changes
