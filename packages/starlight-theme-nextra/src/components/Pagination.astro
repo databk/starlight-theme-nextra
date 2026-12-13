@@ -1,10 +1,87 @@
 ---
-import Default from '@astrojs/starlight/components/Pagination.astro'
+const { dir, pagination } = Astro.locals.starlightRoute
+const { prev, next } = pagination
+const isRtl = dir === 'rtl'
 ---
 
-<Default>
-  <slot />
-</Default>
+{prev && next && (
+  <div class="pagination-links" dir={dir}>
+    <a href={prev.href} rel="prev">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        width="20"
+        height="20"
+        class="pagination-arrow"
+        style={isRtl ? '' : 'transform: rotate(180deg)'}
+      >
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {prev.label}
+    </a>
+    <a href={next.href} rel="next">
+      {next.label}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        width="20"
+        height="20"
+        class="pagination-arrow"
+        style={isRtl ? 'transform: rotate(180deg)' : ''}
+      >
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+)}
+
+{prev && !next && (
+  <div class="pagination-links" dir={dir}>
+    <a href={prev.href} rel="prev">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        width="20"
+        height="20"
+        class="pagination-arrow"
+        style={isRtl ? '' : 'transform: rotate(180deg)'}
+      >
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      {prev.label}
+    </a>
+  </div>
+)}
+
+{!prev && next && (
+  <div class="pagination-links" dir={dir}>
+    <a href={next.href} rel="next">
+      {next.label}
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        fill="none"
+        stroke-width="2"
+        width="20"
+        height="20"
+        class="pagination-arrow"
+        style={isRtl ? 'transform: rotate(180deg)' : ''}
+      >
+        <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
+)}
 
 <style is:global>
   @layer starlight.components {
@@ -38,6 +115,12 @@ import Default from '@astrojs/starlight/components/Pagination.astro'
       color: var(--sl-color-white);
     }
 
+    .pagination-links a:focus-visible {
+      outline: 2px solid var(--sl-color-accent);
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+
     .pagination-links a:first-child {
       padding-inline-end: 1rem;
     }
@@ -48,11 +131,15 @@ import Default from '@astrojs/starlight/components/Pagination.astro'
       text-align: end;
     }
 
-    .pagination-links .link-title {
-      color: inherit;
-      font-size: var(--sl-text-base);
-      font-weight: 500;
-      line-height: var(--sl-line-height-headings);
+    .pagination-arrow {
+      display: inline;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 768px) {
+      .pagination-links a {
+        font-size: var(--sl-text-lg);
+      }
     }
   }
 </style>
