@@ -1,10 +1,85 @@
 ---
-import Default from '@astrojs/starlight/components/LanguageSelect.astro'
+import context from 'virtual:starlight/project-context';
+import config from 'virtual:starlight/user-config';
+import Select from '@astrojs/starlight/components/Select.astro';
+
+function localizedUrl(url: URL, locale: string | undefined, trailingSlash: 'always' | 'never' | 'ignore'): URL {
+  url = new URL(url);
+  if (!config.locales) return url;
+  if (locale === 'root') locale = '';
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const hasBase = url.pathname.startsWith(base);
+  if (hasBase) url.pathname = url.pathname.replace(base, '');
+  const [_leadingSlash, baseSegment] = url.pathname.split('/');
+  const isRootHtml = baseSegment?.endsWith('.html');
+  const baseSlug = isRootHtml ? baseSegment?.slice(0, -5) : baseSegment;
+  if (baseSlug && Object.hasOwn(config.locales, baseSlug)) {
+    if (locale) url.pathname = url.pathname.replace(baseSlug, locale);
+    else if (isRootHtml) url.pathname = '/index.html';
+    else url.pathname = url.pathname.replace('/' + baseSlug, '');
+  } else if (locale) {
+    if (baseSegment === 'index.html') url.pathname = '/' + locale + '.html';
+    else url.pathname = '/' + locale + url.pathname;
+  }
+  if (hasBase) url.pathname = base + url.pathname;
+  if (trailingSlash === 'never') url.pathname = url.pathname.replace(/\/$/, '');
+  return url;
+}
+
+function localizedPathname(locale: string | undefined): string {
+  return localizedUrl(Astro.url, locale, context.trailingSlash).pathname;
+}
 ---
 
-<Default>
-  <slot />
-</Default>
+{config.isMultilingual && <starlight-lang-select>
+  <Select
+    label={Astro.locals.t('languageSelect.accessibleLabel')}
+    options={Object.entries(config.locales).map(([code, locale]) => ({
+      value: localizedPathname(code),
+      selected: code === Astro.locals.starlightRoute.locale,
+      label: locale!.label,
+    }))}
+    width="7em"
+  >
+    <svg
+      slot="icon"
+      viewBox="2 2 16 16"
+      fill="currentColor"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M4.083 9h1.946c.089-1.546.383-2.97.837-4.118A6.004 6.004 0 004.083 9zM10 2a8 8 0 100 16 8 8 0 000-16zm0 2c-.076 0-.232.032-.465.262-.238.234-.497.623-.737 1.182-.389.907-.673 2.142-.766 3.556h3.936c-.093-1.414-.377-2.649-.766-3.556-.24-.56-.5-.948-.737-1.182C10.232 4.032 10.076 4 10 4zm3.971 5c-.089-1.546-.383-2.97-.837-4.118A6.004 6.004 0 0115.917 9h-1.946zm-2.003 2H8.032c.093 1.414.377 2.649.766 3.556.24.56.5.948.737 1.182.233.23.389.262.465.262.076 0 .232-.032.465-.262.238-.234.498-.623.737-1.182.389-.907.673-2.142.766-3.556zm1.166 4.118c.454-1.147.748-2.572.837-4.118h1.946a6.004 6.004 0 01-2.783 4.118zm-6.268 0C6.412 13.97 6.118 12.546 6.03 11H4.083a6.004 6.004 0 002.783 4.118z"
+      />
+    </svg>
+  </Select>
+</starlight-lang-select>}
+
+<script>
+  class StarlightLanguageSelect extends HTMLElement {
+    constructor() {
+      super();
+      const select = this.querySelector('select');
+      if (select) {
+        select.addEventListener('change', (e) => {
+          if (e.currentTarget instanceof HTMLSelectElement) {
+            window.location.pathname = e.currentTarget.value;
+          }
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (!event.persisted) return;
+          const markupSelectedIndex =
+            select.querySelector<HTMLOptionElement>('option[selected]')?.index;
+          if (markupSelectedIndex !== select.selectedIndex) {
+            select.selectedIndex = markupSelectedIndex ?? 0;
+          }
+        });
+      }
+    }
+  }
+  customElements.define('starlight-lang-select', StarlightLanguageSelect);
+</script>
 
 <style is:global>
   @layer starlight.components {
@@ -22,6 +97,11 @@ import Default from '@astrojs/starlight/components/LanguageSelect.astro'
     starlight-lang-select select:hover {
       border-color: var(--sl-color-accent);
       color: var(--sl-color-white);
+    }
+
+    starlight-lang-select .label-icon svg {
+      width: 0.75rem;
+      height: 0.75rem;
     }
   }
 </style>
