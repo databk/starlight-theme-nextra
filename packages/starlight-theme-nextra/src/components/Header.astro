@@ -50,6 +50,17 @@ import '../styles/components.css'
     .header .right-group button:hover {
       color: var(--sl-color-white);
     }
+
+    @media (min-width: 50rem) {
+      .header {
+        grid-template-columns: auto 1fr auto;
+      }
+
+      .header > :nth-child(2) {
+        display: flex;
+        justify-content: flex-end;
+      }
+    }
   }
 
   .header nextra-theme-switch,
