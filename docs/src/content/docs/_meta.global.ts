@@ -5,26 +5,18 @@ export default {
   },
   'getting-started': '',
   configuration: '',
-  _: {
-    type: 'separator',
-    title: 'Guide',
-  },
   'guide': '',
   'file-conventions': '',
   'components': '',
-  __: {
+  _: {
     type: 'separator',
     title: 'Customization',
   },
   'theme-system': '',
   'component-overrides': '',
   'migrating-from-nextra': '',
-  ___: {
-    type: 'separator',
-    title: 'Advanced',
-  },
   'advanced': '',
-  ____: {
+  __: {
     type: 'separator',
     title: 'More',
   },
