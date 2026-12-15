@@ -24,6 +24,8 @@ Aextra overrides several Starlight components to achieve the Nextra visual style
 | `Pagination` | Previous/next page navigation |
 | `SocialIcons` | Social media links |
 | `Search` | Search button and modal |
+| `PageFrame` | Overall page frame layout |
+| `TwoColumnContent` | Two-column content layout |
 
 ## How Overrides Work
 
@@ -75,3 +77,19 @@ starlight({
   },
 })
 ```
+
+## Component Override Priority
+
+When you specify custom components in Starlight's config, they take priority over Aextra's overrides:
+
+```js
+starlight({
+  plugins: [nextra()],
+  components: {
+    // This will be used instead of Aextra's Header override
+    Header: './src/components/MyHeader.astro',
+  },
+})
+```
+
+Aextra only overrides components that you haven't explicitly customized. This ensures your custom components always take precedence.

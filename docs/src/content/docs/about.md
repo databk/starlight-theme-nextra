@@ -25,6 +25,7 @@ Aextra bridges the gap by providing Nextra's visual style on top of Starlight's 
 - **CSS variable theming** — customize colors with HSL variables
 - **Full Starlight power** — search, i18n, code highlighting, and more
 - **Zero client JS** — built with Astro's island architecture
+- **Nextra-style components** — Callout, Tabs, Steps, FileTree, Cards
 
 ## License
 

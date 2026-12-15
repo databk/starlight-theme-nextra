@@ -1,43 +1,23 @@
 ---
 title: Configuration
-description: How to configure the Aextra theme
+description: How to configure the Aextra theme plugin
 ---
 
-## Theme Configuration
+## Plugin Options
 
-Aextra supports the following configuration options:
-
-### Primary Color
-
-Customize the primary color by setting CSS variables in your custom CSS:
-
-```css
-:root {
-  --nextra-primary-hue: 212;
-  --nextra-primary-saturation: 100%;
-  --nextra-primary-lightness: 47%;
-}
-```
-
-### Navbar Height
-
-Adjust the navbar height:
-
-```css
-:root {
-  --nextra-navbar-height: 64px;
-}
-```
-
-### Sidebar
-
-Control sidebar behavior through the plugin options:
+Aextra accepts the following configuration options:
 
 ```js
 nextra({
+  contentDir: 'src/content/docs',
   defaultMenuCollapseLevel: 2,
 })
 ```
+
+| Option | Default | Description |
+|--------|---------|-------------|
+| `contentDir` | `'src/content/docs'` | Directory where your content and `_meta` files live |
+| `defaultMenuCollapseLevel` | `2` | Sidebar groups below this level start collapsed |
 
 ## _meta File Format
 
@@ -100,7 +80,23 @@ export default {
 
 ### Menu
 
-> **Note:** The `menu` type is not yet supported. It will be implemented in a future version.
+```ts
+export default {
+  'menu-item': {
+    type: 'menu',
+    title: 'Menu Title',
+    items: {
+      'sub-item': 'Sub Item Title',
+      'external': {
+        title: 'External',
+        href: 'https://example.com',
+      },
+    },
+  },
+}
+```
+
+> **Note:** The `menu` type creates a sidebar group with nested items.
 
 ## Page Theme
 
@@ -112,10 +108,38 @@ Each page can have its own theme configuration through the `theme` property in _
 | `breadcrumb` | `true` | Show/hide breadcrumb navigation | Not yet supported |
 | `copyPage` | `true` | Show/hide copy page button | Not yet supported |
 | `footer` | `true` | Show/hide footer | Not yet supported |
-| `layout` | `'default'` | Layout style (`'default'` or `'full'`) | Not yet supported |
+| `layout` | `'default'` | Layout style (`'default'` or `'full'`) | Supported |
 | `navbar` | `true` | Show/hide navbar | Not yet supported |
 | `pagination` | `true` | Show/hide pagination | Not yet supported |
 | `sidebar` | `true` | Show/hide sidebar | Not yet supported |
 | `timestamp` | `true` | Show/hide last updated timestamp | Not yet supported |
 | `toc` | `true` | Show/hide table of contents | Not yet supported |
 | `typesetting` | `'default'` | Typesetting style (`'default'` or `'article'`) | Not yet supported |
+
+### Layout: Full
+
+The `layout: 'full'` option maps to Starlight's splash template, which renders the page with full container width:
+
+```ts
+export default {
+  'landing-page': {
+    theme: {
+      layout: 'full',
+    },
+  },
+}
+```
+
+## Fallbacks
+
+Use the `'*'` key to define fallback configuration for all items in a folder:
+
+```ts
+export default {
+  '*': {
+    type: 'page',
+  },
+  index: 'Home',
+  about: 'About',
+}
+```

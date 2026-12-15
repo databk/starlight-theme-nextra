@@ -10,7 +10,7 @@ hero:
       link: /getting-started/
       icon: right-arrow
     - text: View on GitHub
-      link: https://github.com/yu/starlight-theme-nextra
+      link: https://github.com/databk/starlight-theme-nextra
       icon: external
 ---
 
