@@ -3,6 +3,10 @@ title: FileTree
 description: Interactive file and folder tree component
 ---
 
+import FileTree from 'starlight-theme-nextra/mdx-components/FileTree.astro'
+import Folder from 'starlight-theme-nextra/mdx-components/Folder.astro'
+import File from 'starlight-theme-nextra/mdx-components/File.astro'
+
 ## Overview
 
 The `<FileTree>` component renders an interactive folder/file tree with collapsible folders, arrow icons, and file-type icons.
@@ -10,7 +14,9 @@ The `<FileTree>` component renders an interactive folder/file tree with collapsi
 ## Usage
 
 ```mdx
-import { FileTree } from 'starlight-theme-nextra/mdx-components'
+import FileTree from 'starlight-theme-nextra/mdx-components/FileTree.astro'
+import Folder from 'starlight-theme-nextra/mdx-components/Folder.astro'
+import File from 'starlight-theme-nextra/mdx-components/File.astro'
 
 <FileTree>
   <Folder name="src" defaultOpen>
@@ -22,6 +28,23 @@ import { FileTree } from 'starlight-theme-nextra/mdx-components'
   <File name="package.json" />
 </FileTree>
 ```
+
+## Live Example
+
+<FileTree>
+  <Folder name="src" defaultOpen>
+    <Folder name="content" defaultOpen>
+      <Folder name="docs" defaultOpen>
+        <File name="_meta.global.ts" active />
+        <File name="index.md" />
+        <File name="getting-started.mdx" />
+      </Folder>
+    </Folder>
+    <File name="content.config.ts" />
+  </Folder>
+  <File name="astro.config.mjs" />
+  <File name="package.json" />
+</FileTree>
 
 ## Components
 
@@ -38,22 +61,3 @@ import { FileTree } from 'starlight-theme-nextra/mdx-components'
 |------|------|---------|-------------|
 | `name` | `string` | — | File name |
 | `active` | `boolean` | `false` | Highlight the file as active |
-
-## Example
-
-```mdx
-<FileTree>
-  <Folder name="src" defaultOpen>
-    <Folder name="content" defaultOpen>
-      <Folder name="docs" defaultOpen>
-        <File name="_meta.global.ts" active />
-        <File name="index.md" />
-        <File name="getting-started.md" />
-      </Folder>
-    </Folder>
-    <File name="content.config.ts" />
-  </Folder>
-  <File name="astro.config.mjs" />
-  <File name="package.json" />
-</FileTree>
-```
