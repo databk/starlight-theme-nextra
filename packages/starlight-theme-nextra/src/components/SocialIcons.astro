@@ -9,18 +9,17 @@ import Default from '@astrojs/starlight/components/SocialIcons.astro'
 <style is:global>
   @layer starlight.components {
     .social-icons a {
-      color: var(--sl-color-gray-3);
+      color: inherit;
       padding: 0.5em;
       margin: -0.5em;
-      transition: color 0.2s;
     }
 
-    .social-icons a:hover {
-      color: var(--sl-color-white);
+    .social-icons a svg {
+      font-size: 1.5em;
     }
 
     .social-icons::after {
-      border-inline-end-color: var(--sl-color-hairline-light);
+      content: none;
     }
   }
 </style>
