@@ -1,5 +1,82 @@
 # starlight-theme-nextra
 
+## 0.3.0
+
+### Minor Changes
+
+- 2caa5f5: Replace search with Nextra-style inline search component
+
+  Replace Starlight's default button+dialog search with Nextra-style
+  inline search input and dropdown results. The new search component
+  uses Pagefind's JavaScript API directly (instead of Pagefind UI)
+  to render results matching Nextra's visual style.
+
+  Key changes:
+  - Inline search input in the navbar (replaces button+dialog modal)
+  - Dropdown search results panel below the input
+  - Results grouped by page title with uppercase section headers
+  - Search result excerpts with highlighted match terms
+  - Keyboard navigation (Arrow Up/Down, Enter, Escape)
+  - Global shortcuts: `/` to focus search, `Cmd+K`/`Ctrl+K` to focus
+  - Loading spinner and error states
+  - Backdrop-blur translucent results panel
+
+### Patch Changes
+
+- 406b09d: Align GitHub icon style with Nextra navbar
+
+  - Increase GitHub icon size from 1em (~16px) to 1.5em (~24px) to match
+    Nextra's `height="24"` icon
+  - Remove hover color transition on social icon links (Nextra has none)
+  - Remove `.social-icons::after` divider line (Nextra has none)
+  - Inherit parent color for social icons instead of forcing gray-3
+  - Keep hover effect only for theme/language buttons in right group
+
+- c751206: Fix heading anchor link style to match Nextra
+
+  Replace Starlight's default SVG link icon with Nextra-style `#` symbol
+  for heading anchor links. Align color, hover behavior, and `:target`
+  state with Nextra's `subheading-anchor` implementation.
+
+- c662d2c: Fix page title to content spacing to match Nextra
+
+  Align the spacing between the page title (h1) and the body content
+  with Nextra's implementation. In Nextra, h1 has no margin-bottom and
+  the first paragraph's margin-top (1.25em) provides the gap. In
+  starlight-theme-nextra, h1 and body content are in separate content
+  panels with large padding, causing excessive spacing.
+
+  Changes:
+  - Remove h1 margin-bottom (was 1rem, Nextra has none)
+  - Remove padding-bottom on the title content-panel
+  - Remove padding-top and border-top on the body content-panel
+  - Let the first paragraph's margin-top (1.25rem) provide the spacing,
+    matching Nextra's 1.25em gap
+
+- e4ea7e0: Align search box position with Nextra navbar layout
+
+  Adjust the desktop header grid to `auto 1fr auto` and right-align
+  the search container, matching Nextra's navbar where the search box
+  sits to the right (after nav links, before social icons) rather than
+  filling the center column.
+
+- 6f06d82: Align Sidebar styling with Nextra
+
+  - Category headers (.large): override Starlight's larger font and white
+    color to use text-sm + font-semibold + gray-1, matching Nextra's
+    Separator component
+  - Category group spacing: add mt-1.25rem for group items and mb-0.5rem
+    for group labels, matching Nextra's not-first:mt-5 mb-2
+  - Nested list margin-inline-start: add 0.75rem, matching Nextra's ms-3
+  - Anchor link padding: 0.2em 0.5rem -> 0.375rem 0.5rem, matching
+    Nextra's py-1.5 px-2
+  - Anchor active state: add primary background color (matching Nextra's
+    bg-primary-100) instead of only text color change
+  - Anchor hash opacity: 0.4/0.6 -> 0.25, matching Nextra's before:opacity-25
+  - Sidebar footer padding: 1rem 1rem -> 1rem 0 + margin-inline 1rem,
+    matching Nextra's py-4 mx-4
+  - Remove sidebar right border, matching Nextra (no border-inline-end)
+
 ## 0.2.0
 
 ### Minor Changes
