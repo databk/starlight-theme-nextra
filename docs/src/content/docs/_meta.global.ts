@@ -7,21 +7,33 @@ export default {
   configuration: '',
   _: {
     type: 'separator',
-    title: 'Features',
+    title: 'Guide',
   },
-  'meta-files': 'Meta Files',
-  'theme-system': 'Theme System',
-  'component-overrides': 'Component Overrides',
+  'guide': '',
+  'file-conventions': '',
+  'components': '',
   __: {
+    type: 'separator',
+    title: 'Customization',
+  },
+  'theme-system': '',
+  'component-overrides': '',
+  'migrating-from-nextra': '',
+  ___: {
+    type: 'separator',
+    title: 'Advanced',
+  },
+  'advanced': '',
+  ____: {
     type: 'separator',
     title: 'More',
   },
   'about-link': {
-    title: 'About Aextra',
+    title: 'About Nexstar',
     href: '/about',
   },
   'github-link': {
     title: 'GitHub',
-    href: 'https://github.com/yu/starlight-theme-nextra',
+    href: 'https://github.com/databk/starlight-theme-nextra',
   },
 }

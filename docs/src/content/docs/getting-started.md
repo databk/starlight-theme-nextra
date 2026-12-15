@@ -1,23 +1,34 @@
 ---
 title: Getting Started
-description: How to install and configure the Aextra theme
+description: How to install and configure the Nexstar theme
 ---
 
 ## Installation
 
-First, make sure you have an Astro project with Starlight set up. If not, create one:
+### Prerequisites
+
+Nexstar requires:
+
+- Astro 7.0+
+- @astrojs/starlight 0.43+
+
+### Create a New Project
+
+If you don't have an Astro Starlight project yet, create one:
 
 ```bash
 npm create astro@latest -- --template starlight
 ```
 
-Then install the Aextra theme:
+### Install Nexstar
+
+Then install the Nexstar theme:
 
 ```bash
 npm install starlight-theme-nextra
 ```
 
-## Configuration
+### Configure Your Site
 
 Add the theme plugin to your `astro.config.mjs`:
 
@@ -36,9 +47,11 @@ export default defineConfig({
 })
 ```
 
+That's it — your Starlight site now has the Nextra look and feel.
+
 ## Using _meta Files
 
-Aextra supports Nextra's `_meta.ts` file system for sidebar configuration. Place `_meta.ts` files in your `src/content/docs/` directories:
+Nexstar supports Nextra's `_meta.ts` file system for sidebar configuration. Place `_meta.ts` files in your `src/content/docs/` directories:
 
 ```ts
 // src/content/docs/_meta.ts
@@ -53,3 +66,15 @@ export default {
 ```
 
 The theme will automatically read these files and convert them to Starlight's sidebar configuration.
+
+## Using MDX Components
+
+Nexstar registers Nextra-style MDX components automatically. Use them directly in your `.mdx` files:
+
+```mdx
+<Callout type="warning">
+  This feature is experimental and may change.
+</Callout>
+```
+
+See the [Components](/components/) section for all available components.

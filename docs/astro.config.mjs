@@ -6,10 +6,10 @@ import nextra from 'starlight-theme-nextra'
 export default defineConfig({
   integrations: [
     starlight({
-      title: 'Aextra Docs',
+      title: 'Nexstar Docs',
       plugins: [nextra()],
       social: [
-        { icon: 'github', label: 'GitHub', href: 'https://github.com/yu/starlight-theme-nextra' },
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/databk/starlight-theme-nextra' },
       ],
     }),
     mdx(),

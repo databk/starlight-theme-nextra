@@ -1,22 +1,22 @@
 ---
-title: Welcome to Aextra
+title: Welcome to Nexstar
 description: A Nextra-style theme for Astro Starlight
 template: splash
 hero:
-  title: Aextra
+  title: Nexstar
   tagline: A Nextra-style theme for Astro Starlight — beautiful docs, zero client JS.
   actions:
     - text: Get Started
       link: /getting-started/
       icon: right-arrow
     - text: View on GitHub
-      link: https://github.com/yu/starlight-theme-nextra
+      link: https://github.com/databk/starlight-theme-nextra
       icon: external
 ---
 
-## What is Aextra?
+## What is Nexstar?
 
-Aextra brings the beloved Nextra documentation theme to Astro's Starlight ecosystem. It provides:
+Nexstar brings the beloved Nextra documentation theme to Astro's Starlight ecosystem. It provides:
 
 - **Nextra's visual style** — the clean, modern look you know and love
 - **Zero client-side JavaScript** — built with Astro's island architecture

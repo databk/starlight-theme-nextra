@@ -1,5 +1,5 @@
 ---
-title: Meta Files
+title: _meta Files
 description: Understanding the _meta file system for sidebar navigation
 ---
 
@@ -13,6 +13,7 @@ description: Understanding the _meta file system for sidebar navigation
 - **Add separators** and section headers
 - **Create external links** in the sidebar
 - **Configure page-level theme** options
+- **Create menus** with nested items
 
 ## File Types
 
@@ -49,7 +50,8 @@ export default {
     theme: {
       sidebar: true,
       toc: true,
-      // ... more theme options
+      layout: 'default', // or 'full'
+      collapsed: false,
     },
   },
 }
@@ -81,6 +83,29 @@ export default {
 }
 ```
 
+### Menu Entry
+
+Creates a menu with nested items:
+
+```ts
+export default {
+  'company': {
+    type: 'menu',
+    title: 'Company',
+    items: {
+      'about': {
+        title: 'About',
+        href: '/about',
+      },
+      'contact': {
+        title: 'Contact Us',
+        href: 'mailto:hi@example.com',
+      },
+    },
+  },
+}
+```
+
 ## Sorting
 
 Pages are sorted based on their order in the `_meta` file. Pages not listed in `_meta` are sorted alphabetically and placed after listed pages.
@@ -92,3 +117,68 @@ The special `index` page is always placed first unless explicitly ordered in `_m
 - **`normal`** — The default behavior, item is displayed in the sidebar
 - **`hidden`** — The item is completely hidden from the sidebar
 - **`children`** — For folders: the folder itself is hidden, but its children are shown
+
+## Fallbacks
+
+Use the `'*'` key to define fallback configuration for all items in a folder:
+
+```ts
+export default {
+  '*': {
+    type: 'page',
+  },
+  index: 'Home',
+  about: 'About',
+}
+```
+
+## `_meta.global` vs `_meta` Files
+
+You can use either `_meta.global.ts` or individual `_meta.ts` files in each directory, but not both.
+
+With `_meta.global.ts`, folder items must include an `items` field:
+
+```ts
+// _meta.global.ts
+export default {
+  fruits: {
+    type: 'page',
+    title: 'Fruits',
+    items: {
+      apple: 'Apple',
+      banana: 'Banana',
+    },
+  },
+}
+```
+
+With individual `_meta.ts` files:
+
+```ts
+// src/content/docs/_meta.ts
+export default {
+  fruits: {
+    type: 'page',
+    title: 'Fruits',
+  },
+}
+
+// src/content/docs/fruits/_meta.ts
+export default {
+  apple: 'Apple',
+  banana: 'Banana',
+}
+```
+
+## How Nexstar Processes _meta Files
+
+Nexstar's meta plugin (`resolveMetaFiles`) performs the following steps:
+
+1. Scans the content directory for all `.md`/`.mdx` files and subdirectories
+2. Loads `_meta.global.ts` and local `_meta.ts` files
+3. Merges global and local meta configurations
+4. Builds a sidebar structure with proper ordering, separators, and nesting
+5. Collects layout mappings (e.g., `theme.layout: 'full'` → splash template)
+6. Passes the sidebar configuration to Starlight via `updateConfig`
+
+This all happens at build time, so there is zero runtime overhead.
