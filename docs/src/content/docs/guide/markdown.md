@@ -1,11 +1,11 @@
 ---
 title: Markdown & MDX
-description: Writing content with Markdown and MDX in Aextra
+description: Writing content with Markdown and MDX in Nexstar
 ---
 
 ## MDX Support
 
-Aextra uses Astro's built-in MDX support. All `.mdx` files under `src/content/docs/` are rendered with [MDX](https://mdxjs.com/about), an advanced Markdown format with component support.
+Nexstar uses Astro's built-in MDX support. All `.mdx` files under `src/content/docs/` are rendered with [MDX](https://mdxjs.com/about), an advanced Markdown format with component support.
 
 For example, you can import and use components inside your MDX files:
 
@@ -72,7 +72,7 @@ Visit https://astro.build.
 You can specify custom heading id using the format `## My heading [#custom-id]`:
 
 ```md
-## Long heading about Aextra [#about-aextra]
+## Long heading about Nexstar [#about-aextra]
 ```
 
 In this example, `#about-aextra` will be used as the heading link, replacing the default `#long-heading-about-aextra`.

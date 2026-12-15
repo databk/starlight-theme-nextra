@@ -1,11 +1,11 @@
 ---
 title: Images
-description: Using images in your Aextra documentation
+description: Using images in your Nexstar documentation
 ---
 
 ## Overview
 
-Aextra inherits Astro's powerful image handling capabilities. Astro provides built-in image optimization for supported formats.
+Nexstar inherits Astro's powerful image handling capabilities. Astro provides built-in image optimization for supported formats.
 
 ## Using Images in Markdown
 

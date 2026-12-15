@@ -5,7 +5,7 @@ description: Using GitHub-style alert callouts in your docs
 
 ## Overview
 
-Aextra supports [GitHub alert syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) in `.md`/`.mdx` files. These are automatically rendered as Nextra-style `<Callout>` components.
+Nexstar supports [GitHub alert syntax](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#alerts) in `.md`/`.mdx` files. These are automatically rendered as Nextra-style `<Callout>` components.
 
 ## Usage
 

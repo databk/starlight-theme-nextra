@@ -1,11 +1,11 @@
 ---
 title: Configuration
-description: How to configure the Aextra theme plugin
+description: How to configure the Nexstar theme plugin
 ---
 
 ## Plugin Options
 
-Aextra accepts the following configuration options:
+Nexstar accepts the following configuration options:
 
 ```js
 nextra({

@@ -29,7 +29,7 @@ export default {
     title: 'More',
   },
   'about-link': {
-    title: 'About Aextra',
+    title: 'About Nexstar',
     href: '/about',
   },
   'github-link': {

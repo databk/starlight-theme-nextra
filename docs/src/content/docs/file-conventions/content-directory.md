@@ -5,7 +5,7 @@ description: Organizing content in the src/content/docs directory
 
 ## Content Directory
 
-In Aextra, all documentation content lives under `src/content/docs/`. This is the standard Starlight content directory.
+In Nexstar, all documentation content lives under `src/content/docs/`. This is the standard Starlight content directory.
 
 ## Structure
 

@@ -1,6 +1,6 @@
 ---
 title: Tailwind CSS
-description: Using Tailwind CSS with Aextra
+description: Using Tailwind CSS with Nexstar
 ---
 
 ## Overview

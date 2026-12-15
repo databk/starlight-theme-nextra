@@ -1,13 +1,13 @@
 ---
-title: About Aextra
-description: About the Aextra theme project
+title: About Nexstar
+description: About the Nexstar theme project
 ---
 
-## What is Aextra?
+## What is Nexstar?
 
-Aextra is a Starlight theme that brings the beloved Nextra documentation aesthetic to the Astro ecosystem. It allows developers who are familiar with Nextra's clean, modern design to use Astro Starlight as their documentation framework while maintaining the visual style they know and love.
+Nexstar is a Starlight theme that brings the beloved Nextra documentation aesthetic to the Astro ecosystem. It allows developers who are familiar with Nextra's clean, modern design to use Astro Starlight as their documentation framework while maintaining the visual style they know and love.
 
-## Why Aextra?
+## Why Nexstar?
 
 Nextra is a fantastic documentation framework built on Next.js. However, Astro Starlight offers several advantages:
 
@@ -16,7 +16,7 @@ Nextra is a fantastic documentation framework built on Next.js. However, Astro S
 - **Astro ecosystem** — access to all Astro integrations
 - **Islands architecture** — opt-in interactivity only where needed
 
-Aextra bridges the gap by providing Nextra's visual style on top of Starlight's powerful foundation.
+Nexstar bridges the gap by providing Nextra's visual style on top of Starlight's powerful foundation.
 
 ## Key Features
 

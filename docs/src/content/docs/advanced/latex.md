@@ -5,7 +5,7 @@ description: Rendering LaTeX math equations in your docs
 
 ## Overview
 
-Aextra supports LaTeX math rendering through Astro's remark/rehype plugins.
+Nexstar supports LaTeX math rendering through Astro's remark/rehype plugins.
 
 ## Setup
 

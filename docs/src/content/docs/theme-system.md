@@ -5,7 +5,7 @@ description: Understanding the Nextra-style CSS variable theme system
 
 ## CSS Variables
 
-Aextra uses a CSS variable-based theming system inspired by Nextra. All theme colors are derived from three primary variables:
+Nexstar uses a CSS variable-based theming system inspired by Nextra. All theme colors are derived from three primary variables:
 
 ```css
 :root {
@@ -86,10 +86,10 @@ You can override these with custom fonts using Starlight's `customCss` option.
 
 ## CSS Cascade Layers
 
-Aextra properly layers its styles using CSS cascade layers, respecting Starlight's cascade order. This ensures that:
+Nexstar properly layers its styles using CSS cascade layers, respecting Starlight's cascade order. This ensures that:
 
 1. Starlight's base styles come first
-2. Aextra's theme styles override Starlight's defaults
+2. Nexstar's theme styles override Starlight's defaults
 3. Your custom CSS can override both
 
 The layer order is:

@@ -1,6 +1,6 @@
 ---
 title: Links
-description: Linking between pages in Aextra
+description: Linking between pages in Nexstar
 ---
 
 ## Internal Links

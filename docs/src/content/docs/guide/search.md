@@ -1,11 +1,11 @@
 ---
 title: Search
-description: Built-in search functionality in Aextra
+description: Built-in search functionality in Nexstar
 ---
 
 ## Overview
 
-Aextra inherits Starlight's built-in search functionality. Starlight uses [Pagefind](https://pagefind.app), a static search library that indexes your HTML files and provides lightning-fast, client-side full-text search — all with no server required.
+Nexstar inherits Starlight's built-in search functionality. Starlight uses [Pagefind](https://pagefind.app), a static search library that indexes your HTML files and provides lightning-fast, client-side full-text search — all with no server required.
 
 ## Setup
 
@@ -46,4 +46,4 @@ starlight({
 
 ## Nextra-style Search UI
 
-Aextra overrides Starlight's search component with a Nextra-style search button and modal. The search behavior remains the same — only the visual presentation changes.
+Nexstar overrides Starlight's search component with a Nextra-style search button and modal. The search behavior remains the same — only the visual presentation changes.

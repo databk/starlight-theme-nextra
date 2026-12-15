@@ -5,7 +5,7 @@ description: Code block syntax highlighting with Shiki
 
 ## Overview
 
-Aextra uses [Shiki](https://shiki.style) via Starlight's built-in [Expressive Code](https://expressive-code.com/) integration for syntax highlighting at build time. It's very reliable and performant.
+Nexstar uses [Shiki](https://shiki.style) via Starlight's built-in [Expressive Code](https://expressive-code.com/) integration for syntax highlighting at build time. It's very reliable and performant.
 
 ```js
 console.log('hello, world')
@@ -93,7 +93,7 @@ console.log('hello, world')
 
 ## Nextra-style Code Blocks
 
-Aextra applies Nextra-style visual treatment to code blocks through Expressive Code:
+Nexstar applies Nextra-style visual treatment to code blocks through Expressive Code:
 
 - Rounded corners (`border-radius: 0.5rem`)
 - Nextra-style line height and font size
@@ -102,7 +102,7 @@ Aextra applies Nextra-style visual treatment to code blocks through Expressive C
 
 ## Twoslash Support
 
-Aextra includes full Twoslash CSS support for TypeScript code blocks, including popups, completions, error lines, and tags.
+Nexstar includes full Twoslash CSS support for TypeScript code blocks, including popups, completions, error lines, and tags.
 
 ## Supported languages
 
@@ -125,4 +125,4 @@ starlight({
 })
 ```
 
-Aextra automatically sets sensible defaults for these options to match the Nextra look.
+Nexstar automatically sets sensible defaults for these options to match the Nextra look.

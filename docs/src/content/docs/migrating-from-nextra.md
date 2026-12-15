@@ -1,11 +1,11 @@
 ---
 title: Migrating from Nextra
-description: How to migrate your Nextra documentation site to Aextra
+description: How to migrate your Nextra documentation site to Nexstar
 ---
 
 ## Overview
 
-Aextra is designed to make migrating from Nextra as smooth as possible. The core migration features are:
+Nexstar is designed to make migrating from Nextra as smooth as possible. The core migration features are:
 
 1. **_meta file compatibility** — Keep your existing `_meta.ts` / `_meta.json` files
 2. **Nextra-style components** — Use familiar `<Callout>`, `<Tabs>`, `<Steps>`, `<FileTree>` components
@@ -19,7 +19,7 @@ Aextra is designed to make migrating from Nextra as smooth as possible. The core
 npm create astro@latest -- --template starlight
 ```
 
-### 2. Install Aextra
+### 2. Install Nexstar
 
 ```bash
 npm install starlight-theme-nextra
@@ -27,7 +27,7 @@ npm install starlight-theme-nextra
 
 ### 3. Configure Astro
 
-Replace your Nextra config with the Aextra plugin:
+Replace your Nextra config with the Nexstar plugin:
 
 ```js
 // astro.config.mjs
@@ -49,7 +49,7 @@ export default defineConfig({
 
 Move your Markdown/MDX files from Nextra's directory structure to Starlight's:
 
-| Nextra | Aextra |
+| Nextra | Nexstar |
 |--------|--------|
 | `content/*.mdx` | `src/content/docs/*.mdx` |
 | `app/docs/**/page.mdx` | `src/content/docs/**/*.md` |
@@ -60,16 +60,16 @@ Move your Markdown/MDX files from Nextra's directory structure to Starlight's:
 
 Nextra uses `page.mdx` as the convention for each route. In Starlight, the file name is the route:
 
-| Nextra | Aextra |
+| Nextra | Nexstar |
 |--------|--------|
 | `app/docs/guide/page.mdx` | `src/content/docs/guide/index.md` |
 | `app/docs/guide/markdown/page.mdx` | `src/content/docs/guide/markdown.md` |
 
 ### 6. Update Component Imports
 
-Replace Nextra component imports with Aextra equivalents:
+Replace Nextra component imports with Nexstar equivalents:
 
-| Nextra | Aextra |
+| Nextra | Nexstar |
 |--------|--------|
 | `import { Callout } from 'nextra/components'` | `import { Callout } from 'starlight-theme-nextra/mdx-components'` |
 | `import { Tabs } from 'nextra/components'` | `import { Tabs } from 'starlight-theme-nextra/mdx-components'` |
@@ -85,7 +85,7 @@ Your `_meta.ts` files should work as-is. Just move them to the correct location:
 content/_meta.js
 content/guide/_meta.js
 
-# Aextra structure
+# Nexstar structure
 src/content/docs/_meta.ts
 src/content/docs/guide/_meta.ts
 ```
@@ -101,7 +101,7 @@ Remove any Next.js-specific imports and patterns:
 
 ## What Works Automatically
 
-- **_meta file parsing** — Aextra's meta plugin reads `_meta.ts` / `_meta.json` files and converts them to Starlight sidebar entries
+- **_meta file parsing** — Nexstar's meta plugin reads `_meta.ts` / `_meta.json` files and converts them to Starlight sidebar entries
 - **GitHub alert syntax** — `> [!NOTE]` etc. are automatically rendered as callouts
 - **Nextra visual style** — The entire UI is styled to match Nextra's look
 
@@ -115,7 +115,7 @@ Remove any Next.js-specific imports and patterns:
 
 ## Key Differences
 
-| Feature | Nextra | Aextra |
+| Feature | Nextra | Nexstar |
 |---------|--------|--------|
 | Framework | Next.js | Astro |
 | Rendering | SSR/SSG | Static by default |

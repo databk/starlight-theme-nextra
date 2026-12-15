@@ -1,11 +1,11 @@
 ---
 title: Custom CSS
-description: Adding custom CSS to your Aextra site
+description: Adding custom CSS to your Nexstar site
 ---
 
 ## Custom CSS Support
 
-Aextra is built on Astro Starlight, which supports custom CSS through the `customCss` option. You can add your own CSS files to customize the appearance of your site.
+Nexstar is built on Astro Starlight, which supports custom CSS through the `customCss` option. You can add your own CSS files to customize the appearance of your site.
 
 ### Adding Custom CSS
 
@@ -32,7 +32,7 @@ export default defineConfig({
 
 ### Overriding CSS Variables
 
-Aextra uses CSS variables for theming. You can override them in your custom CSS:
+Nexstar uses CSS variables for theming. You can override them in your custom CSS:
 
 ```css
 /* src/styles/my-theme.css */
@@ -51,7 +51,7 @@ Astro has excellent Tailwind CSS support. See the [Tailwind CSS](/advanced/tailw
 
 ### Astro CSS Features
 
-Since Aextra runs on Astro, you have access to all of Astro's CSS features:
+Since Nexstar runs on Astro, you have access to all of Astro's CSS features:
 
 - CSS Modules (`.module.css`)
 - Sass/SCSS (`.scss`, `.sass`)

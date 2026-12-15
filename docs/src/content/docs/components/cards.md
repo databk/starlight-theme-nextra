@@ -14,7 +14,7 @@ import { Cards, Card } from 'starlight-theme-nextra/mdx-components'
 
 <Cards>
   <Card title="Getting Started" href="/getting-started/">
-    Learn how to install and configure Aextra.
+    Learn how to install and configure Nexstar.
   </Card>
   <Card title="Configuration" href="/configuration/">
     Explore all available configuration options.

@@ -46,7 +46,7 @@ The `<Steps>` component wraps heading elements (`###` by default) and their cont
 
 ```mdx
 <Steps>
-  ### Install Aextra
+  ### Install Nexstar
 
   ```bash
   npm install starlight-theme-nextra

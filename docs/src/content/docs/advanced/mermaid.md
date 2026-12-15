@@ -5,7 +5,7 @@ description: Rendering Mermaid diagrams in your docs
 
 ## Overview
 
-[Mermaid](https://mermaid.js.org) is a popular tool for generating diagrams from text. With Aextra, you can render Mermaid diagrams in your documentation.
+[Mermaid](https://mermaid.js.org) is a popular tool for generating diagrams from text. With Nexstar, you can render Mermaid diagrams in your documentation.
 
 ## Setup
 

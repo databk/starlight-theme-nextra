@@ -1,11 +1,11 @@
 ---
 title: Component Overrides
-description: How Aextra overrides Starlight components to achieve the Nextra look
+description: How Nexstar overrides Starlight components to achieve the Nextra look
 ---
 
 ## Overview
 
-Aextra overrides several Starlight components to achieve the Nextra visual style. Each override wraps the default Starlight component and applies Nextra-style CSS.
+Nexstar overrides several Starlight components to achieve the Nextra visual style. Each override wraps the default Starlight component and applies Nextra-style CSS.
 
 ## Overridden Components
 
@@ -53,7 +53,7 @@ const { ...rest } = Astro.props
 
 ## Customizing Overrides
 
-You can further customize any component by creating your own override that wraps the Aextra version:
+You can further customize any component by creating your own override that wraps the Nexstar version:
 
 ```astro
 ---
@@ -80,16 +80,16 @@ starlight({
 
 ## Component Override Priority
 
-When you specify custom components in Starlight's config, they take priority over Aextra's overrides:
+When you specify custom components in Starlight's config, they take priority over Nexstar's overrides:
 
 ```js
 starlight({
   plugins: [nextra()],
   components: {
-    // This will be used instead of Aextra's Header override
+    // This will be used instead of Nexstar's Header override
     Header: './src/components/MyHeader.astro',
   },
 })
 ```
 
-Aextra only overrides components that you haven't explicitly customized. This ensures your custom components always take precedence.
+Nexstar only overrides components that you haven't explicitly customized. This ensures your custom components always take precedence.

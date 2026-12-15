@@ -1,11 +1,11 @@
 ---
 title: Page Files
-description: How page files work in Aextra
+description: How page files work in Nexstar
 ---
 
 ## Page Files in Starlight
 
-Unlike Nextra, which uses Next.js App Router conventions (`page.mdx` files), Aextra runs on Astro Starlight, which uses a simpler file-based routing system.
+Unlike Nextra, which uses Next.js App Router conventions (`page.mdx` files), Nexstar runs on Astro Starlight, which uses a simpler file-based routing system.
 
 In Starlight, any `.md` or `.mdx` file in `src/content/docs/` becomes a page. The file name (without extension) becomes the URL slug.
 
@@ -52,6 +52,6 @@ If you're migrating from Nextra, you'll need to:
 1. Rename `page.mdx` files to `index.md` or `<name>.md`
 2. Move files from `app/docs/` directory structure to `src/content/docs/`
 3. Remove Next.js-specific imports and components
-4. Replace Nextra components with Aextra equivalents
+4. Replace Nextra components with Nexstar equivalents
 
 See the [Migration Guide](/migrating-from-nextra/) for detailed instructions.

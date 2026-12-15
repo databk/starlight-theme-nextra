@@ -170,9 +170,9 @@ export default {
 }
 ```
 
-## How Aextra Processes _meta Files
+## How Nexstar Processes _meta Files
 
-Aextra's meta plugin (`resolveMetaFiles`) performs the following steps:
+Nexstar's meta plugin (`resolveMetaFiles`) performs the following steps:
 
 1. Scans the content directory for all `.md`/`.mdx` files and subdirectories
 2. Loads `_meta.global.ts` and local `_meta.ts` files
