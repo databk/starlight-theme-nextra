@@ -1,0 +1,91 @@
+---
+title: Callout
+description: Highlight important information with callout boxes
+---
+
+import Callout from 'starlight-theme-nextra/mdx-components/Callout.astro'
+
+## Overview
+
+The `<Callout>` component is a Nextra-style callout box for highlighting important information. It supports 5 types with GitHub-style SVG icons and custom emoji support.
+
+## Usage
+
+```mdx
+import Callout from 'starlight-theme-nextra/mdx-components/Callout.astro'
+
+<Callout type="warning">
+  This feature is experimental and may change.
+</Callout>
+
+<Callout type="info" emoji="💡">
+  Pro tip: Use the emoji prop for custom icons.
+</Callout>
+```
+
+## Live Examples
+
+<Callout type="default">
+  This is a default callout. Use it for general information.
+</Callout>
+
+<Callout type="info">
+  This is an info callout. Use it for informational notes.
+</Callout>
+
+<Callout type="warning">
+  This is a warning callout. Use it for warning messages.
+</Callout>
+
+<Callout type="error">
+  This is an error callout. Use it for error or critical messages.
+</Callout>
+
+<Callout type="important">
+  This is an important callout. Use it for important information.
+</Callout>
+
+<Callout type="info" emoji="💡">
+  Pro tip: Use the emoji prop to replace the default icon with a custom emoji.
+</Callout>
+
+## Types
+
+| Type | Default Icon | Description |
+|------|-------------|-------------|
+| `default` | Check icon | General information |
+| `info` | Info icon | Informational note |
+| `warning` | Warning icon | Warning message |
+| `error` | Error icon | Error or critical message |
+| `important` | Important icon | Important information |
+
+## Props
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `type` | `'default' \| 'info' \| 'warning' \| 'error' \| 'important'` | `'default'` | Callout type |
+| `emoji` | `string` | — | Custom emoji to replace the default icon |
+
+## Aside Syntax Alternative
+
+You can also use Starlight's aside syntax in `.md`/`.mdx` files for a simpler callout experience:
+
+```md
+:::note
+Useful information that users should know.
+:::
+
+:::tip
+Helpful advice for doing things better.
+:::
+
+:::caution
+Urgent info that needs immediate user attention.
+:::
+
+:::danger
+Advises about risks or negative outcomes.
+:::
+```
+
+See [Callouts & Alerts](/guide/github-alert-syntax/) for more details on the aside syntax.

@@ -1,0 +1,118 @@
+---
+title: Callouts & Alerts
+description: Using callout boxes and alert syntax in your docs
+---
+
+import Callout from 'starlight-theme-nextra/mdx-components/Callout.astro'
+
+## Overview
+
+Nexstar supports two ways to create callout boxes in your documentation:
+
+1. **Starlight aside syntax** — Use `:::note`, `:::tip`, `:::caution`, `:::danger` directives
+2. **`<Callout>` component** — Use the Nextra-style `<Callout>` component directly in MDX
+
+Both are styled to match the Nextra callout appearance.
+
+## Starlight Aside Syntax
+
+Use the `:::` directive syntax in any `.md` or `.mdx` file:
+
+```md
+:::note
+Useful information that users should know, even when skimming content.
+:::
+
+:::tip
+Helpful advice for doing things better or more easily.
+:::
+
+:::caution
+Urgent info that needs immediate user attention to avoid problems.
+:::
+
+:::danger
+Advises about risks or negative outcomes of certain actions.
+:::
+```
+
+### Live Examples
+
+:::note
+Useful information that users should know, even when skimming content.
+:::
+
+:::tip
+Helpful advice for doing things better or more easily.
+:::
+
+:::caution
+Urgent info that needs immediate user attention to avoid problems.
+:::
+
+:::danger
+Advises about risks or negative outcomes of certain actions.
+:::
+
+### Aside Types
+
+| Syntax | Description |
+|--------|-------------|
+| `:::note` | General informational note |
+| `:::tip` | Helpful advice or tip |
+| `:::caution` | Warning or caution message |
+| `:::danger` | Critical or dangerous information |
+
+### Custom Titles
+
+You can add a custom title to an aside:
+
+```md
+:::tip[Did you know?]
+Nexstar is built on Astro Starlight.
+:::
+```
+
+:::tip[Did you know?]
+Nexstar is built on Astro Starlight.
+:::
+
+## Using the `<Callout>` Component
+
+For more control over the callout appearance, use the `<Callout>` component directly in MDX:
+
+```mdx
+import Callout from 'starlight-theme-nextra/mdx-components/Callout.astro'
+
+<Callout type="warning">
+  This feature is experimental and may change.
+</Callout>
+
+<Callout type="info" emoji="💡">
+  Pro tip: Use the emoji prop for custom icons.
+</Callout>
+```
+
+Renders:
+
+<Callout type="warning">
+  This feature is experimental and may change.
+</Callout>
+
+<Callout type="info" emoji="💡">
+  Pro tip: Use the emoji prop for custom icons.
+</Callout>
+
+### Callout Types
+
+The `<Callout>` component supports 5 types:
+
+| Type | Description |
+|------|-------------|
+| `default` | General information (green) |
+| `info` | Informational note (blue) |
+| `warning` | Warning message (yellow) |
+| `error` | Error or critical message (red) |
+| `important` | Important information (purple) |
+
+See the [Callout component](/components/callout/) page for all available props.

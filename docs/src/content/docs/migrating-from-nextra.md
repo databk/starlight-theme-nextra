@@ -71,10 +71,10 @@ Replace Nextra component imports with Nexstar equivalents:
 
 | Nextra | Nexstar |
 |--------|--------|
-| `import { Callout } from 'nextra/components'` | `import { Callout } from 'starlight-theme-nextra/mdx-components'` |
-| `import { Tabs } from 'nextra/components'` | `import { Tabs } from 'starlight-theme-nextra/mdx-components'` |
-| `import { Steps } from 'nextra/components'` | `import { Steps } from 'starlight-theme-nextra/mdx-components'` |
-| `import { FileTree } from 'nextra/components'` | `import { FileTree } from 'starlight-theme-nextra/mdx-components'` |
+| `import { Callout } from 'nextra/components'` | `import Callout from 'starlight-theme-nextra/mdx-components/Callout.astro'` |
+| `import { Tabs } from 'nextra/components'` | `import Tabs from 'starlight-theme-nextra/mdx-components/Tabs.astro'` |
+| `import { Steps } from 'nextra/components'` | `import Steps from 'starlight-theme-nextra/mdx-components/Steps.astro'` |
+| `import { FileTree } from 'nextra/components'` | `import FileTree from 'starlight-theme-nextra/mdx-components/FileTree.astro'` |
 
 ### 7. Update _meta Files
 

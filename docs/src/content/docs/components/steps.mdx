@@ -3,6 +3,8 @@ title: Steps
 description: Connected step indicators for tutorials
 ---
 
+import Steps from 'starlight-theme-nextra/mdx-components/Steps.astro'
+
 ## Overview
 
 The `<Steps>` component creates connected step indicators with a left border line — the signature Nextra style for tutorials and guides.
@@ -10,7 +12,7 @@ The `<Steps>` component creates connected step indicators with a left border lin
 ## Usage
 
 ```mdx
-import { Steps } from 'starlight-theme-nextra/mdx-components'
+import Steps from 'starlight-theme-nextra/mdx-components/Steps.astro'
 
 <Steps>
   ### Install the package
@@ -27,24 +29,8 @@ import { Steps } from 'starlight-theme-nextra/mdx-components'
 </Steps>
 ```
 
-## How It Works
+## Live Example
 
-The `<Steps>` component wraps heading elements (`###` by default) and their content into visually connected steps. Each step has:
-
-- A numbered indicator on the left
-- A connecting line between steps
-- Content indented from the step marker
-
-## Best Practices
-
-- Use `###` (h3) headings for each step
-- Keep step titles concise and action-oriented
-- Add descriptive content below each step heading
-- Use code blocks within steps for commands
-
-## Example
-
-```mdx
 <Steps>
   ### Install Nexstar
 
@@ -65,4 +51,18 @@ The `<Steps>` component wraps heading elements (`###` by default) and their cont
 
   Create `.md` or `.mdx` files in `src/content/docs/`.
 </Steps>
-```
+
+## How It Works
+
+The `<Steps>` component wraps heading elements (`###` by default) and their content into visually connected steps. Each step has:
+
+- A numbered indicator on the left
+- A connecting line between steps
+- Content indented from the step marker
+
+## Best Practices
+
+- Use `###` (h3) headings for each step
+- Keep step titles concise and action-oriented
+- Add descriptive content below each step heading
+- Use code blocks within steps for commands

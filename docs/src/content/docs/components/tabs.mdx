@@ -1,0 +1,53 @@
+---
+title: Tabs
+description: Tabbed content sections with persistence
+---
+
+import Tabs from 'starlight-theme-nextra/mdx-components/Tabs.astro'
+import Tab from 'starlight-theme-nextra/mdx-components/Tab.astro'
+
+## Overview
+
+The `<Tabs>` component creates tabbed content sections with localStorage persistence and URL hash anchor switching.
+
+## Usage
+
+```mdx
+import Tabs from 'starlight-theme-nextra/mdx-components/Tabs.astro'
+import Tab from 'starlight-theme-nextra/mdx-components/Tab.astro'
+
+<Tabs items={['pnpm', 'npm', 'yarn']} storageKey="package-manager">
+  <Tab>**pnpm**: Fast, disk space efficient package manager.</Tab>
+  <Tab>**npm** is a package manager for the JavaScript programming language.</Tab>
+  <Tab>**Yarn** is a software packaging system.</Tab>
+</Tabs>
+```
+
+## Live Example
+
+<Tabs items={['pnpm', 'npm', 'yarn']} storageKey="package-manager">
+  <Tab>pnpm add starlight-theme-nextra</Tab>
+  <Tab>npm install starlight-theme-nextra</Tab>
+  <Tab>yarn add starlight-theme-nextra</Tab>
+</Tabs>
+
+## Props
+
+### `<Tabs>`
+
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `items` | `(string \| { label: string; disabled?: boolean })[]` | — | Array of tab labels |
+| `storageKey` | `string` | — | localStorage key for persisting active tab |
+| `defaultIndex` | `number` | `0` | Default active tab index |
+
+### `<Tab>`
+
+No props — it's a container for tab panel content. Place one `<Tab>` for each item in the `items` array.
+
+## Features
+
+- **localStorage persistence** — The active tab is saved to localStorage and restored on page reload
+- **URL hash anchor switching** — Tabs can be linked to directly via URL hash
+- **Disabled tab state** — Individual tabs can be disabled
+- **Keyboard navigation** — Arrow keys switch between tabs
