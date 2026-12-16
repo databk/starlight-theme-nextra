@@ -23,7 +23,6 @@ interface DirEntry {
 }
 
 interface SidebarItem {
-
   label: string
   collapsed?: boolean
   items?: SidebarItem[]
@@ -35,13 +34,6 @@ interface ResolveResult {
   sidebar: SidebarItem[]
   hasMeta: boolean
   layoutMap: Record<string, string>
-}
-
-function ensureItems(item: SidebarItem): SidebarItem {
-  if (item.items && item.items.length === 0) {
-    return item
-  }
-  return item
 }
 
 export function resolveMetaFiles(
@@ -126,7 +118,6 @@ function parseMetaFile(metaPath: string): NextraMetaRecord {
     return JSON.parse(content)
   }
 
-  // Match: export default { ... }
   const directExportMatch = content.match(/export\s+default\s+({[\s\S]*?})\s*(?:;|$)/)
   if (directExportMatch) {
     try {
@@ -136,7 +127,6 @@ function parseMetaFile(metaPath: string): NextraMetaRecord {
     }
   }
 
-  // Match: const meta = { ... }; export default meta
   const constExportMatch = content.match(
     /(?:const|let|var)\s+(\w+)\s*=\s*({[\s\S]*?})\s*(?:;|$)[\s\S]*?export\s+default\s+\1/
   )
@@ -148,7 +138,6 @@ function parseMetaFile(metaPath: string): NextraMetaRecord {
     }
   }
 
-  // Match: export { ... } or other patterns - try to extract any object literal
   const anyObjectMatch = content.match(/=\s*({[\s\S]*?})\s*(?:;|$)/)
   if (anyObjectMatch) {
     try {
@@ -205,12 +194,8 @@ function buildSidebar(
 ): SidebarItem[] {
   const sidebar: SidebarItem[] = []
   const metaKeys = Object.keys(meta).filter(k => k !== '*')
-  const wildcardMeta =
-    meta['*'] && typeof meta['*'] === 'object' ? (meta['*'] as NextraMetaRecord) : {}
-
   const processedNames = new Set<string>()
 
-  // First pass: process meta keys in order (includes metadata-only entries)
   for (const metaKey of metaKeys) {
     const metaValue = meta[metaKey]
 
@@ -222,32 +207,13 @@ function buildSidebar(
     if (metaValue && typeof metaValue === 'object' && metaValue.type === 'separator') {
       sidebar.push({
         label: typeof metaValue.title === 'string' ? metaValue.title : '',
-        collapsed: true,
+        collapsed: false,
         items: [],
       })
       processedNames.add(metaKey)
       continue
     }
 
-    // Check if this meta key corresponds to a filesystem entry
-    const matchingEntry = entries.find(e => e.name === metaKey)
-    if (matchingEntry) {
-      processedNames.add(metaKey)
-      // Will be processed in second pass
-      continue
-    }
-
-    // Metadata-only entry (e.g., external link, separator with no matching file)
-    if (metaValue && typeof metaValue === 'object' && metaValue.href) {
-      sidebar.push({
-        label: typeof metaValue.title === 'string' ? metaValue.title : titleFromFilename(metaKey),
-        link: metaValue.href,
-      })
-      processedNames.add(metaKey)
-      continue
-    }
-
-    // Menu type - create a sidebar group with items from the menu definition
     if (metaValue && typeof metaValue === 'object' && metaValue.type === 'menu') {
       const menuItems = metaValue.items ?? {}
       const subItems: SidebarItem[] = []
@@ -284,36 +250,29 @@ function buildSidebar(
       processedNames.add(metaKey)
       continue
     }
-  }
 
-  // Second pass: process filesystem entries sorted by meta order
-  const sortedEntries = sortEntries(entries, meta)
+    const matchingEntry = entries.find(e => e.name === metaKey)
+    if (matchingEntry) {
+      processedNames.add(metaKey)
 
-  for (const entry of sortedEntries) {
-    if (processedNames.has(entry.name)) {
-      // Already processed via meta key in first pass - find and add it
-      const metaValue = meta[entry.name]
-
-      if (metaValue && typeof metaValue === 'object' && metaValue.display === 'hidden') {
-        continue
-      }
-
-      if (entry.isDirectory) {
-        const subEntries = scanDirectory(contentDir, entry.relativePath)
-        const localMeta = loadLocalMeta(entry.fullPath)
+      if (matchingEntry.isDirectory) {
+        const subEntries = scanDirectory(contentDir, matchingEntry.relativePath)
+        const localMeta = loadLocalMeta(matchingEntry.fullPath)
         const dirWildcardMeta =
           localMeta['*'] && typeof localMeta['*'] === 'object'
             ? (localMeta['*'] as NextraMetaRecord)
             : {}
         const mergedLocalMeta = { ...dirWildcardMeta, ...localMeta }
 
-        const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel, entry.relativePath + '/')
+        const subItems = buildSidebar(subEntries, mergedLocalMeta, contentDir, defaultMenuCollapseLevel, matchingEntry.relativePath + '/')
 
         if (subItems.length > 0) {
           const label =
             metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string'
               ? metaValue.title
-              : titleFromFilename(entry.name)
+              : typeof metaValue === 'string' && metaValue
+                ? metaValue
+                : titleFromFilename(matchingEntry.name)
 
           const collapsed =
             metaValue &&
@@ -324,25 +283,24 @@ function buildSidebar(
               : false
 
           sidebar.push({
-
             label,
             collapsed,
             items: subItems,
           })
         }
-      } else if (entry.isMdxFile) {
-        if (entry.name === 'index' && !relativePathHasParent(entry.relativePath)) {
+      } else if (matchingEntry.isMdxFile) {
+        if (matchingEntry.name === 'index' && !relativePathHasParent(matchingEntry.relativePath)) {
           continue
         }
 
         const label =
-          metaValue && typeof metaValue === 'string'
+          typeof metaValue === 'string' && metaValue
             ? metaValue
             : metaValue && typeof metaValue === 'object' && typeof metaValue.title === 'string'
               ? metaValue.title
-              : titleFromFilename(entry.name)
+              : titleFromFilename(matchingEntry.name)
 
-        const slug = computeSlug(entry.relativePath)
+        const slug = computeSlug(matchingEntry.relativePath)
 
         if (metaValue && typeof metaValue === 'object' && metaValue.href) {
           sidebar.push({
@@ -359,7 +317,20 @@ function buildSidebar(
       continue
     }
 
-    // Entry not in meta - process with wildcard defaults
+    if (metaValue && typeof metaValue === 'object' && metaValue.href) {
+      sidebar.push({
+        label: typeof metaValue.title === 'string' ? metaValue.title : titleFromFilename(metaKey),
+        link: metaValue.href,
+      })
+      processedNames.add(metaKey)
+      continue
+    }
+  }
+
+  const sortedEntries = sortEntries(entries, meta)
+  for (const entry of sortedEntries) {
+    if (processedNames.has(entry.name)) continue
+
     if (entry.isDirectory) {
       const subEntries = scanDirectory(contentDir, entry.relativePath)
       const localMeta = loadLocalMeta(entry.fullPath)
@@ -373,7 +344,6 @@ function buildSidebar(
 
       if (subItems.length > 0) {
         sidebar.push({
-
           label: titleFromFilename(entry.name),
           items: subItems,
         })
@@ -394,10 +364,7 @@ function buildSidebar(
 }
 
 function computeSlug(relativePath: string): string {
-  // Convert Windows path separators to forward slashes
   let slug = relativePath.replace(/\\/g, '/').replace(/^\//, '')
-  // Starlight uses the directory name as the ID for index files
-  // e.g., "guide/index" -> "guide"
   slug = slug.replace(/\/index$/, '')
   return slug
 }
