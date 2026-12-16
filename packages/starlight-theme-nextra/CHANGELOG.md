@@ -1,5 +1,23 @@
 # starlight-theme-nextra
 
+## 0.3.1
+
+### Patch Changes
+
+- 1677efe: Fix MDX component display in docs: rename .md to .mdx for files using components, fix import paths, add live component examples, and style Starlight asides with Nextra callout appearance.
+- 7ccda03: Replace placeholder docs with comprehensive documentation migrated from Nextra, covering guides, file conventions, components, theme system, migration guide, and advanced topics. Use "Nexstar" as the project display name.
+- 517434d: Align navbar icon styles with Nextra
+
+  - Replace language select icon from Starlight's Translate to Nextra's
+    Globe icon (viewBox 2 2 16 16, 12px)
+  - Increase mobile hamburger menu icon size from 1em (~16px) to 1.5rem
+    (24px) to match Nextra's MenuIcon height
+  - Increase mobile menu button size from 2rem to 2.5rem to accommodate
+    the larger icon
+
+- 37cc4af: Remove sidebar anchor links (should only appear in On this page) and fix theme switch sticky position jitter
+- e52fef1: Fix sidebar issues: remove duplicate separator labels, fix theme switch width and sidebar overflow
+
 ## 0.3.0
 
 ### Minor Changes
