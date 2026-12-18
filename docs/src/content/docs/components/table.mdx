@@ -3,11 +3,19 @@ title: Table
 description: Display tabular data with Nextra-style tables
 ---
 
+import Table from 'starlight-theme-nextra/mdx-components/Table.astro'
+import TableTh from 'starlight-theme-nextra/mdx-components/TableTh.astro'
+import TableTr from 'starlight-theme-nextra/mdx-components/TableTr.astro'
+import TableTd from 'starlight-theme-nextra/mdx-components/TableTd.astro'
+
 ## Overview
 
-Tables in Nexstar follow the Nextra style with bordered cells, striped rows, and horizontal scrolling for wide tables.
+Nexstar supports two ways to create tables, just like Nextra:
 
-## Usage
+1. **Markdown tables** — Use standard `| | |` syntax for simple tables
+2. **`<Table>` component** — Use the component API for more control over structure
+
+## Markdown Tables
 
 Tables are created using standard Markdown syntax:
 
@@ -22,6 +30,70 @@ Tables are created using standard Markdown syntax:
 | Table         | Yes       | Yes    |
 ```
 
+| Feature       | Starlight | Nextra |
+| ------------- | --------- | ------ |
+| Callout       | Yes       | Yes    |
+| FileTree      | Yes       | Yes    |
+| Cards         | Yes       | Yes    |
+| Tabs          | Yes       | Yes    |
+| Steps         | Yes       | Yes    |
+| Table         | Yes       | Yes    |
+
+## `<Table>` Component
+
+For more control over table structure, use the `<Table>` component with `<TableTr>`, `<TableTh>`, and `<TableTd>` sub-components:
+
+```mdx
+import Table from 'starlight-theme-nextra/mdx-components/Table.astro'
+import TableTh from 'starlight-theme-nextra/mdx-components/TableTh.astro'
+import TableTr from 'starlight-theme-nextra/mdx-components/TableTr.astro'
+import TableTd from 'starlight-theme-nextra/mdx-components/TableTd.astro'
+
+<Table>
+  <thead>
+    <TableTr>
+      <TableTh>Property</TableTh>
+      <TableTh>Type</TableTh>
+      <TableTh>Default</TableTh>
+    </TableTr>
+  </thead>
+  <tbody>
+    <TableTr>
+      <TableTd>`type`</TableTd>
+      <TableTd>`string`</TableTd>
+      <TableTd>`info`</TableTd>
+    </TableTr>
+    <TableTr>
+      <TableTd>`emoji`</TableTd>
+      <TableTd>`string`</TableTd>
+      <TableTd>-</TableTd>
+    </TableTr>
+  </tbody>
+</Table>
+```
+
+<Table>
+  <thead>
+    <TableTr>
+      <TableTh>Property</TableTh>
+      <TableTh>Type</TableTh>
+      <TableTh>Default</TableTh>
+    </TableTr>
+  </thead>
+  <tbody>
+    <TableTr>
+      <TableTd>`type`</TableTd>
+      <TableTd>`string`</TableTd>
+      <TableTd>`info`</TableTd>
+    </TableTr>
+    <TableTr>
+      <TableTd>`emoji`</TableTd>
+      <TableTd>`string`</TableTd>
+      <TableTd>-</TableTd>
+    </TableTr>
+  </tbody>
+</Table>
+
 ## Styling
 
 - **Borders**: All cells have `1px solid #d1d5db` borders (light) / `#4b5563` (dark)
@@ -29,11 +101,3 @@ Tables are created using standard Markdown syntax:
 - **Striped rows**: Even rows have `#f3f4f6` background (light) / `rgba(75, 85, 99, 0.2)` (dark)
 - **Horizontal scroll**: Wide tables scroll horizontally with `overflow-x: auto`
 - **Header**: Bold text with `font-weight: 600`
-
-## Example
-
-| Property | Type     | Default | Description                |
-| -------- | -------- | ------- | -------------------------- |
-| `type`   | `string` | `info`  | The callout type           |
-| `emoji`  | `string` | -       | Custom emoji for the icon  |
-| `class`  | `string` | -       | Additional CSS classes     |
