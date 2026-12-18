@@ -1,0 +1,39 @@
+---
+title: Table
+description: Display tabular data with Nextra-style tables
+---
+
+## Overview
+
+Tables in Nexstar follow the Nextra style with bordered cells, striped rows, and horizontal scrolling for wide tables.
+
+## Usage
+
+Tables are created using standard Markdown syntax:
+
+```mdx
+| Feature       | Starlight | Nextra |
+| ------------- | --------- | ------ |
+| Callout       | Yes       | Yes    |
+| FileTree      | Yes       | Yes    |
+| Cards         | Yes       | Yes    |
+| Tabs          | Yes       | Yes    |
+| Steps         | Yes       | Yes    |
+| Table         | Yes       | Yes    |
+```
+
+## Styling
+
+- **Borders**: All cells have `1px solid #d1d5db` borders (light) / `#4b5563` (dark)
+- **Padding**: `0.5rem 1rem` on all cells
+- **Striped rows**: Even rows have `#f3f4f6` background (light) / `rgba(75, 85, 99, 0.2)` (dark)
+- **Horizontal scroll**: Wide tables scroll horizontally with `overflow-x: auto`
+- **Header**: Bold text with `font-weight: 600`
+
+## Example
+
+| Property | Type     | Default | Description                |
+| -------- | -------- | ------- | -------------------------- |
+| `type`   | `string` | `info`  | The callout type           |
+| `emoji`  | `string` | -       | Custom emoji for the icon  |
+| `class`  | `string` | -       | Additional CSS classes     |
