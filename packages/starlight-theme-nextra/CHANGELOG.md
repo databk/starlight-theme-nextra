@@ -1,5 +1,15 @@
 # starlight-theme-nextra
 
+## 0.3.2
+
+### Patch Changes
+
+- 95ab145: Align Table styling with Nextra: bordered cells, striped rows, dark mode, horizontal scroll
+- 91c9436: Align Callout component with Nextra: fix icons, colors, spacing, and structure
+- 9f40422: Align Cards component with Nextra: structure, styles, animations, and arrow prop
+- f0c569c: Align FileTree component with Nextra: replace icons, remove arrow, fix spacing
+- 94e9955: Align Tabs component with Nextra: exact colors, spacing, border, and animations
+
 ## 0.3.1
 
 ### Patch Changes
