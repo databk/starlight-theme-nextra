@@ -58,13 +58,17 @@ import Card from 'starlight-theme-nextra/mdx-components/Card.astro'
   </Card>
 </Cards>
 
+Single card with arrow:
+
+<Card title="About Nexstar" href="/getting-started/" arrow />
+
 ## Props
 
 ### `<Cards>`
 
 | Prop | Type | Default | Description |
 |------|------|---------|-------------|
-| `rows` | `number` | `2` | Number of columns in the grid |
+| `rows` | `number` | `3` | Number of columns in the grid |
 
 ### `<Card>`
 
@@ -73,3 +77,4 @@ import Card from 'starlight-theme-nextra/mdx-components/Card.astro'
 | `title` | `string` | — | Card title |
 | `href` | `string` | — | Link URL |
 | `icon` | `string` | — | Optional icon SVG string |
+| `arrow` | `boolean` | `false` | Show arrow indicator |
