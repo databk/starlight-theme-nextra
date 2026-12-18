@@ -386,6 +386,21 @@
   color: var(--sl-color-text-accent);
 }
 
+/* Override markdown.css margins/padding that affect FileTree internals */
+.sl-markdown-content .nextra-filetree {
+  margin: 1.25em 0;
+  padding: 0.75rem 1rem;
+}
+
+.sl-markdown-content .nextra-filetree ul {
+  margin: 0;
+  padding-inline-start: 1rem;
+}
+
+.sl-markdown-content .nextra-filetree li {
+  margin: 0;
+}
+
 .starlight-aside {
   display: flex;
   gap: 0.75rem;
