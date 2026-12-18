@@ -319,12 +319,14 @@
 
 .nextra-filetree ul {
   list-style: none;
-  padding-left: 1rem;
   margin: 0;
 }
 
 .nextra-folder {
   list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .nextra-folder-toggle {
@@ -337,15 +339,16 @@
   color: inherit;
   font: inherit;
   padding: 0;
+  text-align: start;
+  transition: opacity 0.2s;
 }
 
-.nextra-folder-arrow {
-  transition: transform 0.15s;
+.nextra-folder-toggle:hover {
+  opacity: 0.6;
+}
+
+.nextra-folder-toggle svg {
   flex-shrink: 0;
-}
-
-.nextra-folder[data-open='true'] > .nextra-folder-toggle > .nextra-folder-arrow {
-  transform: rotate(90deg);
 }
 
 .nextra-folder-icon-open {
@@ -360,12 +363,11 @@
   display: inline;
 }
 
-.nextra-folder-name {
-  font-weight: 500;
-}
-
 .nextra-folder-children {
-  padding-left: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-inline-start: 1rem;
 }
 
 .nextra-file {
@@ -378,12 +380,10 @@
 
 .nextra-file-icon {
   flex-shrink: 0;
-  color: var(--sl-color-gray-4);
 }
 
-.nextra-file[data-active='true'] .nextra-file-name {
+.nextra-file[data-active='true'] {
   color: var(--sl-color-text-accent);
-  font-weight: 500;
 }
 
 .starlight-aside {
