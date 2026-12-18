@@ -25,7 +25,7 @@
 
   --sl-nav-height: 4rem;
   --sl-sidebar-width: 16rem;
-  --sl-content-width: 45rem;
+  --sl-content-width: 58rem;
   --sl-content-pad-x: 1rem;
   --sl-nav-pad-x: 1.5rem;
   --sl-page-max-width: 90rem;
@@ -100,7 +100,7 @@
   --sl-color-hairline-shade: hsl(224, 5%, 24%);
 }
 
-@media (min-width: 72rem) {
+@media (min-width: 48rem) {
   :root,
   ::backdrop {
     --sl-content-pad-x: 3rem;
