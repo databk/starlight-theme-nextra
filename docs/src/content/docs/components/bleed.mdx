@@ -1,0 +1,55 @@
+---
+title: Bleed
+description: Extend content beyond the container's width
+---
+
+import Bleed from 'starlight-theme-nextra/mdx-components/Bleed.astro'
+
+## Overview
+
+The `<Bleed>` component allows content to slightly expand beyond the container's width, overflowing on both sides. It's ideal for enhancing the presentation of graphical elements like images, videos, or code blocks.
+
+## Usage
+
+```mdx
+import Bleed from 'starlight-theme-nextra/mdx-components/Bleed.astro'
+
+<Bleed>
+  ![Wide image](/image.png)
+</Bleed>
+```
+
+## Full Bleed
+
+Use the `full` prop to extend content to the very edges of the page:
+
+```mdx
+<Bleed full>
+  ![Full width image](/image.png)
+</Bleed>
+```
+
+## Examples
+
+### Text
+
+<Bleed class="px-16 py-10 text-center border" style="background-color: #f3f4f6;">
+  _There is nothing to writing. All you do is sit down at a typewriter and **bleed**._
+
+  — Ernest Hemingway
+</Bleed>
+
+### Full Bleed
+
+<Bleed full>
+  <div style="background-color: #e5e7eb; padding: 2rem; text-align: center;">
+    Full bleed content extends to the edges of the page.
+  </div>
+</Bleed>
+
+## Styling
+
+- **Default**: Content overflows by `-1rem` on each side (mobile), `-2rem` (md), `-6rem` (2xl)
+- **Full**: Content extends to the page edges on `xl` screens and above
+- **Position**: `relative` with `z-index: 1` (for Firefox compatibility)
+- **Margin top**: `1.25em` (matches Nextra `mt-[1.25em]`)
