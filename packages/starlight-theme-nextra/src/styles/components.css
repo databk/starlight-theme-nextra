@@ -348,16 +348,25 @@
 }
 
 .nextra-tabs {
-  margin: 1.5rem 0;
+  margin-top: 1rem;
 }
 
 .nextra-tabs ul {
   display: flex;
-  gap: 0.25rem;
-  border-bottom: 1px solid var(--sl-color-hairline-light);
+  width: 100%;
+  gap: 0.5rem;
+  border-bottom: 1px solid #e5e7eb;
   padding-left: 0;
+  padding-bottom: 1px;
   margin-bottom: 0;
   list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  overflow-y: hidden;
+}
+
+:root[data-theme='dark'] .nextra-tabs ul {
+  border-bottom-color: #262626;
 }
 
 .nextra-tabs li {
@@ -365,35 +374,56 @@
 }
 
 .nextra-tabs button {
-  padding: 0.5rem 0.875rem;
-  font-size: var(--sl-text-sm);
+  padding: 0.5rem;
   font-weight: 500;
+  line-height: 1.25rem;
   border: none;
   background: none;
   cursor: pointer;
-  color: var(--sl-color-gray-3);
+  color: #4b5563;
   border-bottom: 2px solid transparent;
-  transition: color 0.2s, border-color 0.2s;
+  border-radius: 0.25rem 0.25rem 0 0;
+  margin-bottom: -0.125rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+:root[data-theme='dark'] .nextra-tabs button {
+  color: #e5e7eb;
 }
 
 .nextra-tabs button[data-active='true'] {
-  color: var(--sl-color-text-accent);
-  border-bottom-color: var(--sl-color-accent);
-  font-weight: 600;
+  color: var(--nextra-primary-600);
+  border-bottom-color: var(--nextra-primary-600);
+  outline: none;
 }
 
 .nextra-tabs button:not([data-active='true']):not([data-disabled='true']):hover {
-  color: var(--sl-color-text);
+  color: #000;
+  border-bottom-color: #e5e7eb;
+}
+
+:root[data-theme='dark'] .nextra-tabs button:not([data-active='true']):not([data-disabled='true']):hover {
+  color: #fff;
+  border-bottom-color: #262626;
 }
 
 .nextra-tabs button[data-disabled='true'] {
-  color: var(--sl-color-gray-5);
+  color: #9ca3af;
   pointer-events: none;
-  cursor: default;
+}
+
+:root[data-theme='dark'] .nextra-tabs button[data-disabled='true'] {
+  color: #525252;
 }
 
 .nextra-tabs .nextra-tabs-content {
-  padding-top: 1rem;
+  margin-top: 1.25em;
+}
+
+.nextra-tabs [data-tab-content] {
+  border-radius: 0.25rem;
 }
 
 .nextra-filetree {
