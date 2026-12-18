@@ -1,0 +1,10 @@
+---
+interface Props {
+  class?: string
+}
+const { class: className = '' } = Astro.props
+---
+
+<th class={`nextra-th ${className}`}>
+  <slot />
+</th>

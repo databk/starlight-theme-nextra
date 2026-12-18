@@ -618,3 +618,49 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+
+.nextra-table {
+  display: block;
+  overflow-x: auto;
+  border-spacing: 0;
+  margin-top: 1.25em;
+  padding: 0;
+}
+
+.nextra-th {
+  margin: 0;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  vertical-align: baseline;
+}
+
+.nextra-td {
+  margin: 0;
+  border: 1px solid #d1d5db;
+  padding: 0.5rem 1rem;
+  vertical-align: baseline;
+}
+
+.nextra-tr {
+  margin: 0;
+  border-top: 1px solid #d1d5db;
+  padding: 0;
+}
+
+.nextra-tr:nth-child(even) {
+  background-color: #f3f4f6;
+}
+
+:root[data-theme='dark'] .nextra-th,
+:root[data-theme='dark'] .nextra-td {
+  border-color: #4b5563;
+}
+
+:root[data-theme='dark'] .nextra-tr {
+  border-top-color: #4b5563;
+}
+
+:root[data-theme='dark'] .nextra-tr:nth-child(even) {
+  background-color: rgba(75, 85, 99, 0.2);
+}

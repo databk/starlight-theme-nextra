@@ -4,4 +4,5 @@ export default {
   'steps': 'Steps',
   'filetree': 'FileTree',
   'cards': 'Cards',
+  'table': 'Table',
 }
