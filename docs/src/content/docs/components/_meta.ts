@@ -5,4 +5,5 @@ export default {
   'filetree': 'FileTree',
   'cards': 'Cards',
   'table': 'Table',
+  'bleed': 'Bleed',
 }

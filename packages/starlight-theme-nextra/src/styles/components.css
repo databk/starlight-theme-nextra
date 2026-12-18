@@ -664,3 +664,37 @@
 :root[data-theme='dark'] .nextra-tr:nth-child(even) {
   background-color: rgba(75, 85, 99, 0.2);
 }
+
+.nextra-bleed {
+  position: relative;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  margin-top: 1.25em;
+  z-index: 1;
+}
+
+@media (min-width: 48rem) {
+  .nextra-bleed {
+    margin-left: -2rem;
+    margin-right: -2rem;
+  }
+}
+
+@media (min-width: 96rem) {
+  .nextra-bleed {
+    margin-left: -6rem;
+    margin-right: -6rem;
+  }
+}
+
+.nextra-bleed-full {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media (min-width: 80rem) {
+  .nextra-bleed-full {
+    margin-inline-end: calc(50% - 50vw);
+    margin-inline-start: calc(50% - 50vw + 16rem);
+  }
+}

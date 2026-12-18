@@ -1,22 +1,11 @@
 ---
+interface Props {
+  full?: boolean
+  class?: string
+}
+const { full = false, class: className = '' } = Astro.props
 ---
 
-<div class="nextra-bleed">
+<div class={`nextra-bleed ${full ? 'nextra-bleed-full' : ''} ${className}`}>
   <slot />
 </div>
-
-<style>
-  @layer starlight.components {
-    .nextra-bleed {
-      margin-inline: calc(-1 * var(--sl-content-pad-x));
-      width: calc(100% + 2 * var(--sl-content-pad-x));
-    }
-
-    @media (min-width: 72rem) {
-      .nextra-bleed {
-        margin-inline: calc(-1 * var(--sl-content-pad-x) - max(0px, (100% - var(--sl-content-width)) / 2));
-        width: calc(100% + 2 * var(--sl-content-pad-x) + max(0px, 100% - var(--sl-content-width)));
-      }
-    }
-  }
-</style>
