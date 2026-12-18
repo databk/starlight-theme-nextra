@@ -3,14 +3,16 @@ interface Props {
   title?: string
   icon?: string
   href?: string
+  arrow?: boolean
 }
-const { title, icon, href } = Astro.props
+const { title, icon, href, arrow = false } = Astro.props
+const hasContent = Astro.slots.has('default')
 ---
 
-<a class="nextra-card" href={href}>
-  {icon && <span class="nextra-card-icon" set:html={icon} />}
-  <div>
-    {title && <h3>{title}</h3>}
-    <slot />
-  </div>
+<a class="nextra-card" href={href} data-has-content={hasContent ? 'true' : 'false'} data-arrow={arrow ? 'true' : 'false'}>
+  <slot />
+  <span class="nextra-card-title">
+    {icon && <span class="nextra-card-icon" set:html={icon} />}
+    <span class="nextra-card-name">{title}</span>
+  </span>
 </a>
