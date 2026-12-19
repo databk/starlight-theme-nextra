@@ -1,106 +1,285 @@
 ---
-import Default from '@astrojs/starlight/components/TableOfContents.astro'
+const { toc } = Astro.locals.starlightRoute
+
+interface FlatTocItem {
+  depth: number
+  slug: string
+  text: string
+}
+
+function flattenToc(items: any[], depth: number = 2): FlatTocItem[] {
+  const result: FlatTocItem[] = []
+  for (const item of items) {
+    if (item.slug === '_top') continue
+    result.push({ depth, slug: item.slug, text: item.text })
+    if (item.children && item.children.length > 0) {
+      result.push(...flattenToc(item.children, depth + 1))
+    }
+  }
+  return result
+}
+
+const flatItems = toc ? flattenToc(toc.items) : []
+const hasHeadings = flatItems.length > 0
 ---
 
-<Default>
-  <slot />
-</Default>
+{toc && (
+  <starlight-toc data-min-h={toc.minHeadingLevel} data-max-h={toc.maxHeadingLevel}>
+    <nav aria-label="On This Page">
+      {hasHeadings && (
+        <>
+          <p class="nextra-toc-title">On This Page</p>
+          <ul class="nextra-toc-list">
+            {flatItems.map((item) => (
+              <li class="nextra-toc-item" data-depth={item.depth}>
+                <a href={`#${item.slug}`} class="nextra-toc-link">
+                  {item.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div class="nextra-toc-footer">
+        <button class="nextra-back-to-top" type="button" aria-label="Scroll to top" disabled>
+          <span>Scroll to top</span>
+          <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" class="nextra-back-to-top-icon">
+            <path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </starlight-toc>
+)}
 
 <style is:global>
   @layer starlight.components {
+    /* Override PageSidebar conflicting styles */
+    .right-sidebar-panel :global(h2) {
+      all: unset;
+    }
+
+    .right-sidebar-panel :global(:where(a)) {
+      all: unset;
+    }
+
+    /* TOC container — Nextra grid layout */
     starlight-toc nav {
-      font-size: var(--sl-text-sm);
-      padding: 1.5rem 1rem;
+      font-size: 0.875rem;
       display: grid;
       grid-template-rows: min-content 1fr min-content;
       max-height: calc(100vh - var(--sl-nav-height, 4rem));
     }
 
-    starlight-toc h2 {
-      font-size: var(--sl-text-sm);
+    /* TOC title — Nextra: <p> with pt-6 px-4 font-semibold tracking-tight */
+    .nextra-toc-title {
+      font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: -0.025em;
-      margin-bottom: 0.75rem;
-      color: var(--sl-color-white);
-      padding-top: 1.5rem;
+      padding: 1.5rem 1rem 0;
+      margin: 0;
+      color: inherit;
+      line-height: 1.5;
     }
 
-    starlight-toc ul {
+    /* TOC list — Nextra: p-4 nextra-scrollbar overscroll-y-contain overflow-y-auto hyphens-auto nextra-mask */
+    .nextra-toc-list {
+      padding: 1rem;
       overflow-y: auto;
       scrollbar-width: thin;
+      scrollbar-gutter: stable;
       overscroll-behavior: contain;
       hyphens: auto;
+      mask-image:
+        linear-gradient(to bottom, transparent, #000 20px, transparent 100%),
+        linear-gradient(to top, transparent, #000 20px, transparent 100%);
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent, #000 20px, transparent 100%),
+        linear-gradient(to top, transparent, #000 20px, transparent 100%);
+      list-style: none;
+      margin: 0;
     }
 
-    starlight-toc li {
+    /* TOC items — Nextra: my-2 scroll-my-6 */
+    .nextra-toc-item {
       margin: 0.5rem 0;
       scroll-margin-top: 1.5rem;
     }
 
-    starlight-toc a {
+    /* TOC links — Nextra: block transition-colors subpixel-antialiased */
+    .nextra-toc-link {
       display: block;
-      padding-block: 0.25rem;
-      font-size: var(--sl-text-xs);
-      font-weight: 500;
-      color: var(--sl-color-gray-3);
+      font-size: 0.75rem;
+      color: #4b5563;
       text-decoration: none;
       transition: color 0.15s;
       word-break: break-word;
     }
 
-    starlight-toc a:hover {
-      color: var(--sl-color-white);
+    .nextra-toc-link:hover {
+      color: #111827;
     }
 
-    starlight-toc a[aria-current='true'] {
-      color: var(--sl-color-text-accent);
+    :root[data-theme='dark'] .nextra-toc-link {
+      color: #9ca3af;
+    }
+
+    :root[data-theme='dark'] .nextra-toc-link:hover {
+      color: #d1d5db;
+    }
+
+    .nextra-toc-link[aria-current='true'] {
+      color: var(--nextra-primary-600);
+    }
+
+    /* Depth-based styles — Nextra: depth 2 = font-semibold, depth 3 = ms-3, etc. */
+    .nextra-toc-item[data-depth='2'] > .nextra-toc-link {
       font-weight: 600;
     }
 
-    starlight-toc li[data-depth='3'] a {
-      padding-inline-start: 0.75rem;
+    .nextra-toc-item[data-depth='3'] > .nextra-toc-link {
+      margin-inline-start: 0.75rem;
     }
 
-    starlight-toc li[data-depth='4'] a {
-      padding-inline-start: 1.5rem;
+    .nextra-toc-item[data-depth='4'] > .nextra-toc-link {
+      margin-inline-start: 1.5rem;
     }
 
-    starlight-toc li[data-depth='5'] a {
-      padding-inline-start: 2.25rem;
+    .nextra-toc-item[data-depth='5'] > .nextra-toc-link {
+      margin-inline-start: 2.25rem;
     }
 
-    starlight-toc li[data-depth='6'] a {
-      padding-inline-start: 3rem;
+    .nextra-toc-item[data-depth='6'] > .nextra-toc-link {
+      margin-inline-start: 3rem;
     }
 
+    /* TOC footer — Nextra: grid gap-2 py-4 mx-4 border-t nextra-border */
+    .nextra-toc-footer {
+      display: grid;
+      gap: 0.5rem;
+      padding-block: 1rem;
+      margin-inline: 1rem;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    :root[data-theme='dark'] .nextra-toc-footer {
+      border-top-color: #262626;
+    }
+
+    /* BackToTop button — Nextra: flex items-center gap-1.5 whitespace-nowrap */
     .nextra-back-to-top {
       display: flex;
       align-items: center;
       gap: 0.375rem;
-      margin-top: 1rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--sl-color-hairline-light);
-      font-size: var(--sl-text-xs);
+      white-space: nowrap;
+      font-size: 0.75rem;
       font-weight: 500;
-      color: var(--sl-color-gray-3);
+      color: #4b5563;
       cursor: pointer;
       background: none;
-      border-left: none;
-      border-right: none;
-      border-bottom: none;
+      border: none;
       width: 100%;
       text-align: start;
-      transition: color 0.15s;
+      transition: opacity 0.2s, color 0.15s;
+      opacity: 0;
+    }
+
+    .nextra-back-to-top:not([disabled]) {
+      opacity: 1;
     }
 
     .nextra-back-to-top:hover {
-      color: var(--sl-color-text);
+      color: #111827;
     }
 
-    .nextra-back-to-top svg {
-      width: 0.9em;
-      height: 0.9em;
+    :root[data-theme='dark'] .nextra-back-to-top {
+      color: #9ca3af;
+    }
+
+    :root[data-theme='dark'] .nextra-back-to-top:hover {
+      color: #d1d5db;
+    }
+
+    .nextra-back-to-top[disabled] {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* BackToTop icon — Nextra: -rotate-90 border rounded-full border-current, height=1.1em */
+    .nextra-back-to-top-icon {
+      width: 1.1em;
+      height: 1.1em;
+      transform: rotate(-90deg);
+      border: 1px solid currentColor;
+      border-radius: 9999px;
       flex-shrink: 0;
+    }
+
+    /* Mobile TOC — hide #_top (Overview) */
+    mobile-starlight-toc a[href='#_top'] {
+      display: none !important;
+    }
+
+    mobile-starlight-toc .toggle {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #111827;
+      border-color: #e5e7eb;
+      background-color: #f3f4f6;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .toggle {
+      color: #f3f4f6;
+      border-color: #262626;
+      background-color: #171717;
+    }
+
+    mobile-starlight-toc details[open] .toggle {
+      color: var(--nextra-primary-600);
+      border-color: var(--nextra-primary-600);
+    }
+
+    mobile-starlight-toc .display-current {
+      color: #4b5563;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .display-current {
+      color: #9ca3af;
+    }
+
+    mobile-starlight-toc .dropdown {
+      border-color: #e5e7eb;
+      background-color: #fafafa;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .dropdown {
+      border-color: #262626;
+      background-color: #111111;
+    }
+
+    mobile-starlight-toc .isMobile a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #4b5563;
+      border-color: #e5e7eb;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .isMobile a {
+      color: #9ca3af;
+      border-color: #262626;
+    }
+
+    mobile-starlight-toc .isMobile a:hover {
+      color: #111827;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .isMobile a:hover {
+      color: #d1d5db;
+    }
+
+    mobile-starlight-toc .isMobile a[aria-current='true'] {
+      color: var(--nextra-primary-600);
     }
   }
 </style>
@@ -110,24 +289,58 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     const toc = document.querySelector('starlight-toc')
     if (!toc) return
 
-    const existing = toc.querySelector('.nextra-back-to-top')
-    if (existing) return
+    const button = toc.querySelector('.nextra-back-to-top')
+    if (!button) return
 
-    const nav = toc.querySelector('nav')
-    if (!nav) return
+    let scrollingToTop = false
 
-    const button = document.createElement('button')
-    button.className = 'nextra-back-to-top'
-    button.type = 'button'
-    button.setAttribute('aria-label', 'Back to top')
+    function updateBackToTopVisibility() {
+      if (scrollingToTop) return
+      const links = [...toc.querySelectorAll('.nextra-toc-link')]
+      const current = toc.querySelector('.nextra-toc-link[aria-current="true"]')
+      if (!current) {
+        button.disabled = true
+        return
+      }
+      const activeIndex = links.indexOf(current)
+      button.disabled = activeIndex < 2
+    }
 
-    button.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8 12 4-4 4 4"/><path d="M12 8v8"/></svg><span>Back to top</span>`
+    updateBackToTopVisibility()
+
+    const observer = new MutationObserver(() => {
+      updateBackToTopVisibility()
+    })
+    observer.observe(toc, { attributes: true, subtree: true, attributeFilter: ['aria-current'] })
 
     button.addEventListener('click', () => {
+      scrollingToTop = true
+      button.disabled = true
       window.scrollTo({ top: 0, behavior: 'smooth' })
-    })
+      const tocList = toc.querySelector('.nextra-toc-list')
+      if (tocList) tocList.scrollTo({ top: 0, behavior: 'smooth' })
 
-    nav.appendChild(button)
+      function onScrollEnd() {
+        scrollingToTop = false
+        updateBackToTopVisibility()
+        window.removeEventListener('scrollend', onScrollEnd)
+        window.removeEventListener('scroll', onScrollCheck)
+      }
+
+      function onScrollCheck() {
+        if (window.scrollY === 0) {
+          onScrollEnd()
+        }
+      }
+
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', onScrollEnd)
+      } else {
+        window.addEventListener('scroll', onScrollCheck)
+      }
+
+      setTimeout(onScrollEnd, 1000)
+    })
   }
 
   initNextraBackToTop()
