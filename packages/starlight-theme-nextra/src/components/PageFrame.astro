@@ -39,11 +39,6 @@ const { hasSidebar } = Astro.locals.starlightRoute
       backdrop-filter: blur(12px);
     }
 
-    .header > :first-child {
-      max-width: var(--sl-page-max-width);
-      margin-inline: auto;
-    }
-
     :global([data-has-sidebar]) .header {
       padding-inline-end: calc(
         var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
