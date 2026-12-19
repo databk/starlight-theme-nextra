@@ -60,14 +60,14 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
     background-color: transparent;
     border-color: transparent;
     box-shadow:
-      0 0 0 2px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%)),
-      0 0 0 4px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%));
+      0 0 0 1px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 32%)),
+      0 0 0 3px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 41%));
   }
 
   :root[data-theme='dark'] .nextra-search-input:focus {
     box-shadow:
-      0 0 0 2px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%)),
-      0 0 0 4px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
+      0 0 0 1px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 13%)),
+      0 0 0 3px hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) - 21%));
   }
 
   .nextra-search-input::-webkit-search-cancel-button {
