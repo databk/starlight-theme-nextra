@@ -292,7 +292,10 @@ const hasHeadings = flatItems.length > 0
     const button = toc.querySelector('.nextra-back-to-top')
     if (!button) return
 
+    let scrollingToTop = false
+
     function updateBackToTopVisibility() {
+      if (scrollingToTop) return
       const links = [...toc.querySelectorAll('.nextra-toc-link')]
       const current = toc.querySelector('.nextra-toc-link[aria-current="true"]')
       if (!current) {
@@ -311,18 +314,32 @@ const hasHeadings = flatItems.length > 0
     observer.observe(toc, { attributes: true, subtree: true, attributeFilter: ['aria-current'] })
 
     button.addEventListener('click', () => {
+      scrollingToTop = true
+      button.disabled = true
       window.scrollTo({ top: 0, behavior: 'smooth' })
       const tocList = toc.querySelector('.nextra-toc-list')
       if (tocList) tocList.scrollTo({ top: 0, behavior: 'smooth' })
-      button.disabled = true
-      setTimeout(() => {
-        const links = [...toc.querySelectorAll('.nextra-toc-link')]
-        const current = toc.querySelector('.nextra-toc-link[aria-current="true"]')
-        if (current) {
-          const activeIndex = links.indexOf(current)
-          button.disabled = activeIndex < 2
+
+      function onScrollEnd() {
+        scrollingToTop = false
+        updateBackToTopVisibility()
+        window.removeEventListener('scrollend', onScrollEnd)
+        window.removeEventListener('scroll', onScrollCheck)
+      }
+
+      function onScrollCheck() {
+        if (window.scrollY === 0) {
+          onScrollEnd()
         }
-      }, 500)
+      }
+
+      if ('onscrollend' in window) {
+        window.addEventListener('scrollend', onScrollEnd)
+      } else {
+        window.addEventListener('scroll', onScrollCheck)
+      }
+
+      setTimeout(onScrollEnd, 1000)
     })
   }
 
