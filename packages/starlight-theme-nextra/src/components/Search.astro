@@ -355,7 +355,7 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
       try {
         if (!this.pagefind) {
           const baseUrl = this.dataset.baseUrl || '/'
-          this.pagefind = await import(/* @vite-ignore */ `${baseUrl}_pagefind/pagefind.js`)
+          this.pagefind = await import(/* @vite-ignore */ `${baseUrl}pagefind/pagefind.js`)
           await this.pagefind.options({ baseUrl })
         }
 
