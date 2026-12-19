@@ -372,7 +372,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     button.setAttribute('aria-label', 'Scroll to top')
     button.disabled = true
 
-    button.innerHTML = `<span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Scroll to top</span>`
+    button.innerHTML = `<span>Scroll to top</span><span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
 
     button.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
