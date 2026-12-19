@@ -25,19 +25,15 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       max-height: calc(100vh - var(--sl-nav-height, 4rem));
     }
 
-    /* TOC title — "On This Page" */
+    /* TOC title — "On This Page" (Nextra uses <p>, no explicit color) */
     starlight-toc h2 {
       font-size: 0.875rem;
       font-weight: 600;
       letter-spacing: -0.025em;
       padding: 1.5rem 1rem 0;
       margin: 0;
-      color: #111827;
+      color: inherit;
       line-height: 1.5;
-    }
-
-    :root[data-theme='dark'] starlight-toc h2 {
-      color: #f3f4f6;
     }
 
     /* TOC list — Nextra uses single flat ul with nextra-mask */
@@ -73,17 +69,15 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       scroll-margin-top: 1.5rem;
     }
 
-    /* TOC links — Nextra exact colors */
+    /* TOC links — Nextra exact colors, no padding-block or line-height */
     starlight-toc a {
       display: block;
-      padding-block: 0.25rem;
       font-size: 0.75rem;
       font-weight: 500;
       color: #4b5563;
       text-decoration: none;
       transition: color 0.15s;
       word-break: break-word;
-      line-height: 1.25;
     }
 
     starlight-toc a:hover {
@@ -200,12 +194,12 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       color: var(--nextra-primary-600);
     }
 
-    /* TOC footer — Nexact border + grid layout */
+    /* TOC footer — Nextra border + grid layout (py-4 mx-4) */
     .nextra-toc-footer {
       display: grid;
       gap: 0.5rem;
-      padding: 1rem;
-      margin: 0 1rem;
+      padding-block: 1rem;
+      margin-inline: 1rem;
       border-top: 1px solid #e5e7eb;
     }
 
@@ -256,17 +250,15 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.1em;
-      height: 1.1em;
-      border: 1px solid currentColor;
-      border-radius: 9999px;
       flex-shrink: 0;
     }
 
     .nextra-back-to-top .nextra-back-to-top-icon svg {
-      width: 0.65em;
-      height: 0.65em;
+      width: 1.1em;
+      height: 1.1em;
       transform: rotate(-90deg);
+      border: 1px solid currentColor;
+      border-radius: 9999px;
     }
   }
 </style>
@@ -381,7 +373,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     button.setAttribute('aria-label', 'Scroll to top')
     button.disabled = true
 
-    button.innerHTML = `<span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Scroll to top</span>`
+    button.innerHTML = `<span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Scroll to top</span>`
 
     button.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
