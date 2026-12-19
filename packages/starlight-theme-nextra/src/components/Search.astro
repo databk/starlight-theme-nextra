@@ -14,12 +14,9 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
   <kbd class="nextra-search-kbd" aria-hidden="true">
     {isMac ? <><span class="nextra-search-kbd-icon">⌘</span>K</> : 'CTRL K'}
   </kbd>
-  <div class="nextra-search-results" hidden>
-    <div class="nextra-search-results-inner"></div>
-  </div>
 </nextra-search>
 
-<style>
+<style is:global>
   .nextra-search {
     position: relative;
     display: flex;
@@ -111,16 +108,15 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
   }
 
   .nextra-search-results {
-    position: absolute;
-    top: calc(100% + 0.625rem);
-    inset-inline-end: 0;
-    z-index: 30;
+    position: fixed;
+    z-index: 50;
     width: 100%;
     border: 1px solid #e5e7eb;
     border-radius: 0.75rem;
     padding: 0.625rem 0;
     box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     background-color: rgba(255, 255, 255, 0.7);
     max-height: min(calc(100vh - 5rem), 400px);
     overflow-y: auto;
@@ -258,9 +254,9 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
 <script>
   class NextraSearch extends HTMLElement {
     private input: HTMLInputElement | null = null
+    private kbd: HTMLElement | null = null
     private resultsContainer: HTMLElement | null = null
     private resultsInner: HTMLElement | null = null
-    private kbd: HTMLElement | null = null
     private pagefind: any = null
     private debounceTimer: ReturnType<typeof setTimeout> | null = null
     private currentQuery = ''
@@ -274,11 +270,30 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
 
     connectedCallback() {
       this.input = this.querySelector<HTMLInputElement>('.nextra-search-input')!
-      this.resultsContainer = this.querySelector<HTMLElement>('.nextra-search-results')!
-      this.resultsInner = this.querySelector<HTMLElement>('.nextra-search-results-inner')!
       this.kbd = this.querySelector<HTMLElement>('.nextra-search-kbd')!
 
+      this.resultsContainer = document.createElement('div')
+      this.resultsContainer.className = 'nextra-search-results'
+      this.resultsContainer.hidden = true
+      this.resultsInner = document.createElement('div')
+      this.resultsInner.className = 'nextra-search-results-inner'
+      this.resultsContainer.appendChild(this.resultsInner)
+      document.body.appendChild(this.resultsContainer)
+
       this.setupEventListeners()
+    }
+
+    disconnectedCallback() {
+      if (this.resultsContainer && this.resultsContainer.parentNode) {
+        this.resultsContainer.parentNode.removeChild(this.resultsContainer)
+      }
+    }
+
+    private updateResultsPosition() {
+      if (!this.input || !this.resultsContainer) return
+      const rect = this.input.getBoundingClientRect()
+      this.resultsContainer.style.top = `${rect.bottom + 10}px`
+      this.resultsContainer.style.right = `${window.innerWidth - rect.right}px`
     }
 
     private setupEventListeners() {
@@ -426,7 +441,7 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
       }
 
       this.resultsInner.innerHTML = html
-      this.resultLinks = Array.from(this.querySelectorAll<HTMLAnchorElement>('.nextra-search-result'))
+      this.resultLinks = Array.from(this.resultsContainer!.querySelectorAll<HTMLAnchorElement>('.nextra-search-result'))
       this.selectedIndex = -1
       this.showResults()
     }
@@ -455,6 +470,7 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
           this.closingTimer = null
         }
         this.resultsContainer.removeAttribute('data-closing')
+        this.updateResultsPosition()
         this.resultsContainer.hidden = false
       }
     }
