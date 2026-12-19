@@ -1,5 +1,14 @@
 # starlight-theme-nextra
 
+## 0.3.3
+
+### Patch Changes
+
+- 33b4451: Align page layout with Nextra: full-width header, wider content area, fixed TOC width
+- 0ea787a: Align Search component with Nextra: replace Starlight CSS variables with exact Tailwind color values, add focus ring effect, match input font sizes, add dropdown transition animation, fix result padding and group title styles
+- ed7148f: Align TOC component with Nextra: exact colors, mask effect, depth indentation, BackToTop button with circular icon and opacity animation
+- 560fb61: Fix CopyPage dropdown option heights: use fixed line-height for title (1.25rem) and description (1rem), remove gap to ensure consistent spacing across items with and without link-arrow icons
+
 ## 0.3.2
 
 ### Patch Changes
