@@ -8,6 +8,7 @@ export default {
   'guide': '',
   'file-conventions': '',
   'components': '',
+  'built-ins': '',
   _: {
     type: 'separator',
     title: 'Customization',
