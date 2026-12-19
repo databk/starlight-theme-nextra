@@ -8,6 +8,16 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
 
 <style is:global>
   @layer starlight.components {
+    /* Override PageSidebar conflicting styles */
+    .right-sidebar-panel :global(h2) {
+      all: unset;
+    }
+
+    .right-sidebar-panel :global(:where(a)) {
+      all: unset;
+    }
+
+    /* TOC container — match Nextra grid layout */
     starlight-toc nav {
       font-size: 0.875rem;
       display: grid;
@@ -15,6 +25,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       max-height: calc(100vh - var(--sl-nav-height, 4rem));
     }
 
+    /* TOC title — "On This Page" */
     starlight-toc h2 {
       font-size: 0.875rem;
       font-weight: 600;
@@ -22,12 +33,14 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       padding: 1.5rem 1rem 0;
       margin: 0;
       color: #111827;
+      line-height: 1.5;
     }
 
     :root[data-theme='dark'] starlight-toc h2 {
       color: #f3f4f6;
     }
 
+    /* TOC list — Nextra uses single flat ul with nextra-mask */
     starlight-toc ul {
       padding: 1rem;
       overflow-y: auto;
@@ -44,11 +57,23 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       list-style: none;
     }
 
+    /* Flatten nested ul — hide inner ul padding/margins */
+    starlight-toc ul ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+      overflow: visible;
+      mask-image: none;
+      -webkit-mask-image: none;
+      scrollbar-width: none;
+    }
+
     starlight-toc li {
       margin: 0.5rem 0;
       scroll-margin-top: 1.5rem;
     }
 
+    /* TOC links — Nextra exact colors */
     starlight-toc a {
       display: block;
       padding-block: 0.25rem;
@@ -58,6 +83,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       text-decoration: none;
       transition: color 0.15s;
       word-break: break-word;
+      line-height: 1.25;
     }
 
     starlight-toc a:hover {
@@ -76,6 +102,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       color: var(--nextra-primary-600);
     }
 
+    /* Depth-based styles — applied via JS data-depth attribute */
     starlight-toc li[data-depth='2'] > a {
       font-weight: 600;
     }
@@ -96,10 +123,88 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       margin-inline-start: 3rem;
     }
 
+    /* Hide Overview (#_top) link — Nextra doesn't show h1 in TOC */
+    starlight-toc a[href='#_top'] {
+      display: none !important;
+    }
+
+    /* Mobile TOC — align with Nextra */
+    mobile-starlight-toc a[href='#_top'] {
+      display: none !important;
+    }
+
+    mobile-starlight-toc .toggle {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #111827;
+      border-color: #e5e7eb;
+      background-color: #f3f4f6;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .toggle {
+      color: #f3f4f6;
+      border-color: #262626;
+      background-color: #171717;
+    }
+
+    mobile-starlight-toc details[open] .toggle {
+      color: var(--nextra-primary-600);
+      border-color: var(--nextra-primary-600);
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc details[open] .toggle {
+      color: var(--nextra-primary-600);
+      border-color: var(--nextra-primary-600);
+    }
+
+    mobile-starlight-toc .display-current {
+      color: #4b5563;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .display-current {
+      color: #9ca3af;
+    }
+
+    mobile-starlight-toc .dropdown {
+      border-color: #e5e7eb;
+      background-color: #fafafa;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .dropdown {
+      border-color: #262626;
+      background-color: #111111;
+    }
+
+    mobile-starlight-toc .isMobile a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #4b5563;
+      border-color: #e5e7eb;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .isMobile a {
+      color: #9ca3af;
+      border-color: #262626;
+    }
+
+    mobile-starlight-toc .isMobile a:hover {
+      color: #111827;
+    }
+
+    :root[data-theme='dark'] mobile-starlight-toc .isMobile a:hover {
+      color: #d1d5db;
+    }
+
+    mobile-starlight-toc .isMobile a[aria-current='true'] {
+      color: var(--nextra-primary-600);
+    }
+
+    /* TOC footer — Nexact border + grid layout */
     .nextra-toc-footer {
       display: grid;
       gap: 0.5rem;
-      padding: 1rem 1rem;
+      padding: 1rem;
       margin: 0 1rem;
       border-top: 1px solid #e5e7eb;
     }
@@ -108,6 +213,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       border-top-color: #262626;
     }
 
+    /* BackToTop button — Nextra style */
     .nextra-back-to-top {
       display: flex;
       align-items: center;
@@ -166,13 +272,103 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
 </style>
 
 <script>
-  function initNextraBackToTop() {
+  function initNextraTOC() {
+    // === Desktop TOC (starlight-toc) ===
     const toc = document.querySelector('starlight-toc')
-    if (!toc) return
+    if (toc) {
+      // 1. Change title text to "On This Page" (Nextra capitalization)
+      const h2 = toc.querySelector('h2')
+      if (h2) {
+        h2.textContent = 'On This Page'
+      }
 
-    const existing = toc.querySelector('.nextra-toc-footer')
-    if (existing) return
+      // 2. Flatten nested ul structure and add data-depth attributes
+      const topUl = toc.querySelector('nav > ul')
+      if (topUl) {
+        flattenToc(topUl, 2)
+      }
 
+      // 3. Remove Overview (#_top) link — Nextra doesn't show h1 in TOC
+      removeOverview(toc)
+
+      // 4. Add BackToTop button
+      if (!toc.querySelector('.nextra-toc-footer')) {
+        addBackToTop(toc)
+      }
+    }
+
+    // === Mobile TOC (mobile-starlight-toc) ===
+    const mobileToc = document.querySelector('mobile-starlight-toc')
+    if (mobileToc) {
+      // Change mobile title to "On This Page"
+      const mobileToggle = mobileToc.querySelector('.toggle')
+      if (mobileToggle) {
+        const firstText = mobileToggle.firstChild
+        if (firstText && firstText.nodeType === Node.TEXT_NODE) {
+          firstText.textContent = 'On This Page'
+        }
+      }
+
+      // Remove Overview from mobile TOC
+      removeOverview(mobileToc)
+    }
+  }
+
+  function flattenToc(ul, depth) {
+    const items = [...ul.children].filter(el => el.tagName === 'LI')
+    for (const li of items) {
+      li.setAttribute('data-depth', String(depth))
+      const nestedUl = li.querySelector(':scope > ul')
+      if (nestedUl) {
+        const nestedItems = [...nestedUl.children]
+        for (const nestedItem of nestedItems) {
+          li.after(nestedItem)
+        }
+        nestedUl.remove()
+        for (const nestedItem of nestedItems) {
+          if (nestedItem.tagName === 'LI') {
+            nestedItem.setAttribute('data-depth', String(depth + 1))
+            const deeperUl = nestedItem.querySelector(':scope > ul')
+            if (deeperUl) {
+              const deeperItems = [...deeperUl.children]
+              for (const deeperItem of deeperItems) {
+                nestedItem.after(deeperItem)
+              }
+              deeperUl.remove()
+              for (const deeperItem of deeperItems) {
+                if (deeperItem.tagName === 'LI') {
+                  deeperItem.setAttribute('data-depth', String(depth + 2))
+                  const evenDeeperUl = deeperItem.querySelector(':scope > ul')
+                  if (evenDeeperUl) {
+                    const evenDeeperItems = [...evenDeeperUl.children]
+                    for (const ed of evenDeeperItems) {
+                      deeperItem.after(ed)
+                    }
+                    evenDeeperUl.remove()
+                    for (const ed of evenDeeperItems) {
+                      if (ed.tagName === 'LI') {
+                        ed.setAttribute('data-depth', String(depth + 3))
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  function removeOverview(container) {
+    const overviewLink = container.querySelector('a[href="#_top"]')
+    if (overviewLink) {
+      const overviewLi = overviewLink.closest('li')
+      if (overviewLi) overviewLi.remove()
+    }
+  }
+
+  function addBackToTop(toc) {
     const nav = toc.querySelector('nav')
     if (!nav) return
 
@@ -182,10 +378,10 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     const button = document.createElement('button')
     button.className = 'nextra-back-to-top'
     button.type = 'button'
-    button.setAttribute('aria-label', 'Back to top')
+    button.setAttribute('aria-label', 'Scroll to top')
     button.disabled = true
 
-    button.innerHTML = `<span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Back to top</span>`
+    button.innerHTML = `<span class="nextra-back-to-top-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span><span>Scroll to top</span>`
 
     button.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' })
@@ -193,9 +389,11 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
       if (tocEl) tocEl.scrollTo({ top: 0, behavior: 'smooth' })
       button.disabled = true
       setTimeout(() => {
-        const headings = document.querySelectorAll('main h1, main h2, main h3, main h4, main h5, main h6')
-        if (headings.length >= 2) {
-          button.disabled = false
+        const links = [...toc.querySelectorAll('a:not([href="#_top"])')]
+        const current = toc.querySelector('a[aria-current="true"]')
+        if (current) {
+          const activeIndex = links.indexOf(current)
+          button.disabled = activeIndex < 2
         }
       }, 500)
     })
@@ -204,7 +402,7 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     nav.appendChild(footer)
 
     function updateBackToTopVisibility() {
-      const links = [...toc.querySelectorAll('a')]
+      const links = [...toc.querySelectorAll('a:not([href="#_top"])')]
       const current = toc.querySelector('a[aria-current="true"]')
       if (!current) {
         button.disabled = true
@@ -222,6 +420,6 @@ import Default from '@astrojs/starlight/components/TableOfContents.astro'
     observer.observe(toc, { attributes: true, subtree: true, attributeFilter: ['aria-current'] })
   }
 
-  initNextraBackToTop()
-  document.addEventListener('astro:page-load', initNextraBackToTop)
+  initNextraTOC()
+  document.addEventListener('astro:page-load', initNextraTOC)
 </script>
