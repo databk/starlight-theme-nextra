@@ -2,7 +2,7 @@
 const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('Mac')
 ---
 
-<div class="nextra-search" data-base-url={import.meta.env.BASE_URL}>
+<nextra-search class="nextra-search" data-base-url={import.meta.env.BASE_URL}>
   <input
     type="search"
     class="nextra-search-input"
@@ -17,7 +17,7 @@ const isMac = typeof navigator !== 'undefined' && navigator.userAgent.includes('
   <div class="nextra-search-results" hidden>
     <div class="nextra-search-results-inner"></div>
   </div>
-</div>
+</nextra-search>
 
 <style>
   .nextra-search {
