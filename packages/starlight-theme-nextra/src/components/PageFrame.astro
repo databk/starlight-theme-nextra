@@ -32,20 +32,11 @@ const { hasSidebar } = Astro.locals.starlightRoute
       position: fixed;
       inset-block-start: 0;
       inset-inline: 0;
-      max-width: var(--sl-page-max-width);
-      margin-inline: auto;
       height: var(--sl-nav-height);
       border-bottom: 1px solid var(--sl-color-hairline-shade);
-      padding: var(--sl-nav-pad-y) var(--sl-nav-pad-x);
-      padding-inline-end: var(--sl-nav-pad-x);
+      padding: var(--sl-nav-pad-y) 0;
       background-color: var(--sl-color-bg-nav);
       backdrop-filter: blur(12px);
-    }
-
-    :global([data-has-sidebar]) .header {
-      padding-inline-end: calc(
-        var(--sl-nav-gap) + var(--sl-nav-pad-x) + var(--sl-menu-button-size)
-      );
     }
 
     .sidebar-pane {
@@ -84,9 +75,6 @@ const { hasSidebar } = Astro.locals.starlightRoute
     }
 
     @media (min-width: 50rem) {
-      :global([data-has-sidebar]) .header {
-        padding-inline-end: var(--sl-nav-pad-x);
-      }
       .sidebar-pane {
         display: block;
         width: var(--sl-sidebar-width);
