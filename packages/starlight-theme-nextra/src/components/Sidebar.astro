@@ -13,30 +13,35 @@ import ThemeSelect from './ThemeSelect.astro'
 <style is:global>
   @layer starlight.components {
     .sidebar-pane {
-      font-size: var(--sl-text-sm);
+      font-size: 0.875rem;
     }
 
     .sidebar-content .large {
-      font-size: var(--sl-text-sm);
+      font-size: 0.875rem;
       font-weight: 600;
-      color: var(--sl-color-gray-1);
+      color: #111827;
+    }
+
+    :root[data-theme='dark'] .sidebar-content .large {
+      color: #f3f4f6;
     }
 
     .sidebar-content .top-level > li + li {
-      margin-top: 0.5rem;
+      margin-top: 0;
     }
 
     .sidebar-content .top-level > li:has(details) {
-      margin-top: 1.25rem;
+      margin-top: 0;
     }
 
     .sidebar-content .top-level > li:has(details) .group-label {
-      margin-bottom: 0.5rem;
+      margin-bottom: 0;
     }
 
     .sidebar-content {
+      display: grid;
       gap: 0.25rem;
-      padding: 1rem var(--sl-sidebar-pad-x) 0;
+      padding: 1rem;
     }
 
     .sidebar-content::after {
@@ -44,6 +49,7 @@ import ThemeSelect from './ThemeSelect.astro'
     }
 
     .sidebar-content a {
+      display: flex;
       border-radius: 0.25rem;
       padding: 0.375rem 0.5rem;
       transition: color 0.2s, background-color 0.2s;
@@ -51,12 +57,21 @@ import ThemeSelect from './ThemeSelect.astro'
     }
 
     .sidebar-content a:not([aria-current='page']) {
-      color: var(--sl-color-gray-3);
+      color: #4b5563;
+    }
+
+    :root[data-theme='dark'] .sidebar-content a:not([aria-current='page']) {
+      color: #a3a3a3;
     }
 
     .sidebar-content a:not([aria-current='page']):hover {
-      background-color: var(--sl-color-gray-6);
-      color: var(--sl-color-white);
+      background-color: #f3f4f6;
+      color: #111827;
+    }
+
+    :root[data-theme='dark'] .sidebar-content a:not([aria-current='page']):hover {
+      background-color: color-mix(in srgb, var(--nextra-primary-100) 5%, transparent);
+      color: #f9fafb;
     }
 
     .sidebar-content a[aria-current='page'] {
@@ -66,7 +81,7 @@ import ThemeSelect from './ThemeSelect.astro'
     }
 
     :root[data-theme='dark'] .sidebar-content a[aria-current='page'] {
-      background-color: hsl(var(--nextra-primary-hue), var(--nextra-primary-saturation), calc(var(--nextra-primary-lightness) + 21%) / 0.1);
+      background-color: color-mix(in srgb, var(--nextra-primary-400) 10%, transparent);
       color: var(--nextra-primary-600);
     }
 
@@ -76,6 +91,8 @@ import ThemeSelect from './ThemeSelect.astro'
 
     .sidebar-content ul ul {
       position: relative;
+      display: grid;
+      gap: 0.25rem;
       padding-inline-start: 0.75rem;
       margin-block-start: 0.25rem;
       margin-inline-start: 0.75rem;
@@ -87,19 +104,23 @@ import ThemeSelect from './ThemeSelect.astro'
       inset-block: 0.25rem;
       inset-inline-start: 0;
       width: 1px;
-      background-color: var(--sl-color-hairline-light);
+      background-color: #e5e7eb;
+    }
+
+    :root[data-theme='dark'] .sidebar-content ul ul::before {
+      background-color: #262626;
     }
 
     .sidebar-content details:not(:has(ul > li)) {
       margin-top: 1.25rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--sl-color-hairline-light);
+      padding-top: 0;
+      border-top: none;
     }
 
     .sidebar-content details:not(:has(ul > li)) > summary {
       cursor: default;
       list-style: none;
-      padding: 0 0.5rem;
+      padding: 0.375rem 0.5rem;
     }
 
     .sidebar-content details:not(:has(ul > li)) > summary::-webkit-details-marker {
@@ -111,11 +132,29 @@ import ThemeSelect from './ThemeSelect.astro'
     }
 
     .sidebar-content details:not(:has(ul > li)) > summary .large {
-      font-size: var(--sl-text-xs);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--sl-color-gray-4);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    :root[data-theme='dark'] .sidebar-content details:not(:has(ul > li)) > summary .large {
+      color: #f3f4f6;
+    }
+
+    .sidebar-content .caret {
+      width: 18px;
+      height: 18px;
+      padding: 2px;
+      border-radius: 2px;
+      transition: transform 0.2s ease-in-out, background-color 0.2s;
+    }
+
+    .sidebar-content summary:hover .caret {
+      background-color: rgba(31, 41, 55, 0.05);
+    }
+
+    :root[data-theme='dark'] .sidebar-content summary:hover .caret {
+      background-color: rgba(243, 244, 246, 0.05);
     }
 
     .nextra-sidebar-footer {
@@ -123,12 +162,17 @@ import ThemeSelect from './ThemeSelect.astro'
       align-items: center;
       gap: 0.5rem;
       margin-top: auto;
-      padding: 0.75rem 0.5rem;
-      border-top: 1px solid var(--sl-color-hairline-light);
-      background-color: var(--sl-color-bg-sidebar);
+      padding: 1rem 0;
+      margin-inline: 1rem;
+      border-top: 1px solid #e5e7eb;
+      background-color: #fafafa;
       position: sticky;
       bottom: 0;
-      z-index: 1;
+    }
+
+    :root[data-theme='dark'] .nextra-sidebar-footer {
+      border-top-color: #262626;
+      background-color: #171717;
     }
   }
 </style>
