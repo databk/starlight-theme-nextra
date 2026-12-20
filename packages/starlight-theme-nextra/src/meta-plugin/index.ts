@@ -49,7 +49,7 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
             : {
                 expressiveCode: {
                   ...((config.expressiveCode as Record<string, any>) ?? {}),
-                  themes: ((config.expressiveCode as Record<string, any>)?.themes) ?? ['github-dark', 'github-light'],
+                  themes: ((config.expressiveCode as Record<string, any>)?.themes) ?? ['github-light', 'github-dark'],
                   plugins: [
                     pluginLineNumbers(),
                     ...(((config.expressiveCode as Record<string, any>)?.plugins) ?? []),
