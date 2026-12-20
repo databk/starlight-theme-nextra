@@ -140,21 +140,29 @@
   border-color: var(--sl-color-hairline-light);
 }
 
-.sl-markdown-content code {
+.sl-markdown-content :not(pre) > code {
   font-family: var(--__sl-font-mono);
   font-size: 0.9em;
   padding: 0.12em 0.25em;
   border-radius: 0.375em;
-  background-color: var(--sl-color-bg-inline-code);
+  background-color: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   word-break: break-word;
+  box-decoration-break: slice;
+  font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
+}
+
+:root[data-theme='dark'] .sl-markdown-content :not(pre) > code {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .sl-markdown-content pre {
   font-family: var(--__sl-font-mono);
-  font-size: var(--sl-text-code);
+  font-size: 0.9em;
   line-height: 1.7;
   margin: 1.5rem 0;
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
   overflow-x: auto;
 }
 
@@ -213,8 +221,8 @@
 /* ===== Code Blocks (Expressive Code) ===== */
 
 .expressive-code pre {
-  border-radius: 0.5rem;
-  font-size: var(--sl-text-code);
+  border-radius: 0.375rem;
+  font-size: 0.9em;
   line-height: 1.7;
 }
 
@@ -225,15 +233,39 @@
 .expressive-code .ec-line .gutter {
   user-select: none;
   font-variant-numeric: tabular-nums;
-  min-width: 2.5rem;
+  min-width: 2.6rem;
   padding-inline-end: 1rem;
   text-align: end;
+  color: #4b5563;
+}
+
+:root[data-theme='dark'] .expressive-code .ec-line .gutter {
+  color: #9ca3af;
 }
 
 .expressive-code .ec-line.mark .code,
 .expressive-code .ec-line.ins .code,
 .expressive-code .ec-line.del .code {
   box-shadow: inset 2px 0 0 0 var(--ecLineBrdCol, var(--sl-color-accent));
+}
+
+.expressive-code .ec-line.mark {
+  background-color: rgba(0, 102, 204, 0.1);
+}
+
+:root[data-theme='dark'] .expressive-code .ec-line.mark {
+  background-color: rgba(0, 140, 255, 0.2);
+}
+
+.expressive-code [data-highlighted-chars] {
+  border-radius: 0.125rem;
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+  background-color: rgba(0, 102, 204, 0.2);
+}
+
+:root[data-theme='dark'] .expressive-code [data-highlighted-chars] {
+  box-shadow: 0 0 0 2px rgba(0, 140, 255, 0.4);
+  background-color: rgba(0, 140, 255, 0.4);
 }
 
 /* ===== Twoslash ===== */
