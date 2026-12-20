@@ -77,17 +77,17 @@ function Counter() {
 
 ### Filenames and titles
 
-You can add a filename to your code blocks with the `filename` attribute:
+You can add a filename to your code blocks with the `title` attribute:
 
 ````md
-```js filename="example.js"
+```js title="example.js"
 console.log('hello, world')
 ```
 ````
 
 Result:
 
-```js filename="example.js"
+```js title="example.js"
 console.log('hello, world')
 ```
 
@@ -254,11 +254,11 @@ def quicksort(arr):
 
 ### Filenames
 
-```js filename="example.js"
+```js title="example.js"
 console.log('hello, world')
 ```
 
-```ts filename="src/types.ts"
+```ts title="src/types.ts"
 export interface User {
   id: number
   name: string
@@ -266,7 +266,7 @@ export interface User {
 }
 ```
 
-```css filename="styles.css"
+```css title="styles.css"
 .container {
   max-width: 1200px;
   margin: 0 auto;

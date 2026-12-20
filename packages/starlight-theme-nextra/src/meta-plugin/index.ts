@@ -1,5 +1,6 @@
 import type { StarlightPlugin } from '@astrojs/starlight/types'
 import { resolveMetaFiles } from './converter'
+import { pluginLineNumbers } from '@expressive-code/plugin-line-numbers'
 
 export interface NextraPluginOptions {
   contentDir?: string
@@ -49,6 +50,10 @@ export function nextraPlugin(options: NextraPluginOptions = {}): StarlightPlugin
                 expressiveCode: {
                   ...((config.expressiveCode as Record<string, any>) ?? {}),
                   themes: ((config.expressiveCode as Record<string, any>)?.themes) ?? ['github-dark', 'github-light'],
+                  plugins: [
+                    pluginLineNumbers(),
+                    ...(((config.expressiveCode as Record<string, any>)?.plugins) ?? []),
+                  ],
                   styleOverrides: {
                     borderRadius: '0.375rem',
                     borderWidth: '1px',
