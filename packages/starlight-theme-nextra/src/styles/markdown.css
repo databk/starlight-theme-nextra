@@ -140,28 +140,38 @@
   border-color: var(--sl-color-hairline-light);
 }
 
-.sl-markdown-content code {
+.sl-markdown-content :not(pre) > code {
   font-family: var(--__sl-font-mono);
   font-size: 0.9em;
   padding: 0.12em 0.25em;
   border-radius: 0.375em;
-  background-color: var(--sl-color-bg-inline-code);
+  background-color: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.04);
   word-break: break-word;
+  box-decoration-break: slice;
+  font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1;
 }
 
-.sl-markdown-content pre {
-  font-family: var(--__sl-font-mono);
-  font-size: var(--sl-text-code);
-  line-height: 1.7;
-  margin: 1.5rem 0;
-  border-radius: 0.5rem;
-  overflow-x: auto;
+:root[data-theme='dark'] .sl-markdown-content :not(pre) > code {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
-.sl-markdown-content pre code {
-  padding: 0;
-  background: none;
-  font-size: inherit;
+@layer starlight.components {
+  .sl-markdown-content pre {
+    font-family: var(--__sl-font-mono);
+    font-size: 0.9em;
+    line-height: 1.7;
+    margin: 1.5rem 0;
+    border-radius: 0.375rem;
+    overflow-x: auto;
+  }
+
+  .sl-markdown-content pre code {
+    padding: 0;
+    background: none;
+    font-size: inherit;
+  }
 }
 
 .sl-markdown-content img {
@@ -212,28 +222,10 @@
 
 /* ===== Code Blocks (Expressive Code) ===== */
 
-.expressive-code pre {
-  border-radius: 0.5rem;
-  font-size: var(--sl-text-code);
-  line-height: 1.7;
-}
-
-.expressive-code .ec-line {
-  padding-inline: 1rem;
-}
-
+/* Override EC gutter width to match Nextra line number spacing */
 .expressive-code .ec-line .gutter {
-  user-select: none;
-  font-variant-numeric: tabular-nums;
-  min-width: 2.5rem;
+  min-width: 2.6rem;
   padding-inline-end: 1rem;
-  text-align: end;
-}
-
-.expressive-code .ec-line.mark .code,
-.expressive-code .ec-line.ins .code,
-.expressive-code .ec-line.del .code {
-  box-shadow: inset 2px 0 0 0 var(--ecLineBrdCol, var(--sl-color-accent));
 }
 
 /* ===== Twoslash ===== */

@@ -1,32 +1,38 @@
 .nextra-code-block {
   position: relative;
   margin: 1.5rem 0;
-  border-radius: 0.5rem;
+  border-radius: 0.375rem;
   overflow: hidden;
 }
 
 .nextra-code-block pre {
   margin: 0;
   padding: 1rem;
-  font-size: var(--sl-text-code);
+  font-size: 0.9em;
   line-height: 1.7;
   overflow-x: auto;
+  -webkit-font-smoothing: subpixel-antialiased;
 }
 
 .nextra-code-block .nextra-code-copy {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.375rem 0.625rem;
+  padding: 0.375rem;
   border-radius: 0.375rem;
   font-size: var(--sl-text-2xs);
   font-weight: 500;
-  color: var(--sl-color-gray-3);
-  background-color: var(--sl-color-gray-6);
-  border: 1px solid var(--sl-color-hairline-light);
+  color: #374151;
+  background-color: transparent;
+  border: 1px solid #d1d5db;
   cursor: pointer;
   opacity: 0;
   transition: opacity 0.2s, background-color 0.2s;
+}
+
+:root[data-theme='dark'] .nextra-code-block .nextra-code-copy {
+  color: #e5e7eb;
+  border-color: #404040;
 }
 
 .nextra-code-block:hover .nextra-code-copy {
@@ -34,7 +40,11 @@
 }
 
 .nextra-code-block .nextra-code-copy:hover {
-  background-color: var(--sl-color-gray-5);
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme='dark'] .nextra-code-block .nextra-code-copy:hover {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 .nextra-code-block .nextra-code-lang {
@@ -43,10 +53,14 @@
   right: 0.5rem;
   font-size: var(--sl-text-2xs);
   font-weight: 500;
-  color: var(--sl-color-gray-4);
+  color: #4b5563;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   pointer-events: none;
+}
+
+:root[data-theme='dark'] .nextra-code-block .nextra-code-lang {
+  color: #9ca3af;
 }
 
 .nextra-code-block:hover .nextra-code-copy + .nextra-code-lang,
@@ -54,9 +68,10 @@
   opacity: 0;
 }
 
-.nextra-code-copy-icon {
+.nextra-copy-icon {
   animation: fade-in 0.3s ease forwards;
 }
+
 
 .nextra-cards {
   display: grid;

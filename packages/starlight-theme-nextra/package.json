@@ -1,7 +1,7 @@
 {
   "name": "starlight-theme-nextra",
   "version": "0.3.2",
-  "description": "Bring the polished Nextra docs experience to Astro Starlight \u2014 beautiful UI components, _meta file compatibility, and Nextra-style code blocks, callouts, tabs, file trees, and more.",
+  "description": "Bring the polished Nextra docs experience to Astro Starlight — beautiful UI components, _meta file compatibility, and Nextra-style code blocks, callouts, tabs, file trees, and more.",
   "type": "module",
   "license": "MIT",
   "author": "databk",
@@ -50,15 +50,16 @@
     "prepublishOnly": "pnpm run build"
   },
   "dependencies": {
-    "@astrojs/starlight": "^0.43.0"
+    "@astrojs/starlight": "^0.43.0",
+    "@expressive-code/plugin-line-numbers": "^0.44.4"
   },
   "devDependencies": {
     "tsup": "^9.0.0",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
-    "astro": "^7.0.0",
-    "@astrojs/starlight": "^0.43.0"
+    "@astrojs/starlight": "^0.43.0",
+    "astro": "^7.0.0"
   },
   "publishConfig": {
     "access": "public",
