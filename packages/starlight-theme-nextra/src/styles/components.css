@@ -205,8 +205,12 @@
   counter-reset: steps;
   margin-left: 1rem;
   margin-bottom: 3rem;
-  border-left: 1px solid var(--sl-color-hairline-light);
+  border-left: 1px solid #e5e7eb;
   padding-left: 1.5rem;
+}
+
+:root[data-theme='dark'] .nextra-steps {
+  border-left-color: #262626;
 }
 
 .nextra-steps h2,
@@ -221,7 +225,7 @@
   font-weight: 600;
   letter-spacing: -0.025em;
   margin-top: 2rem;
-  font-size: var(--sl-text-h3);
+  font-size: 1.5rem;
 }
 
 .nextra-steps h2::before,
@@ -232,15 +236,26 @@
   position: absolute;
   width: 33px;
   height: 33px;
-  border: 4px solid var(--sl-color-bg);
+  border: 4px solid #fafafa;
   border-radius: 9999px;
-  font-size: var(--sl-text-base);
+  font-size: 1rem;
   font-weight: 400;
   text-align: center;
+  text-indent: -1px;
   margin-left: -41px;
   content: counter(steps);
-  background-color: var(--sl-color-gray-5);
-  color: var(--sl-color-gray-1);
+  background-color: #e5e7eb;
+  color: #262626;
+}
+
+:root[data-theme='dark'] .nextra-steps h2::before,
+:root[data-theme='dark'] .nextra-steps h3::before,
+:root[data-theme='dark'] .nextra-steps h4::before,
+:root[data-theme='dark'] .nextra-steps h5::before,
+:root[data-theme='dark'] .nextra-steps h6::before {
+  border-color: #111111;
+  background-color: #262626;
+  color: #d4d4d4;
 }
 
 .nextra-callout {
