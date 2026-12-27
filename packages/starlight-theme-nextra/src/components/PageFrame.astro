@@ -57,7 +57,7 @@ const { hasSidebar } = Astro.locals.starlightRoute
     .sidebar-content {
       height: 100%;
       min-height: max-content;
-      padding: 1rem var(--sl-sidebar-pad-x);
+      padding: 1rem;
       flex-direction: column;
       gap: 0.25rem;
     }
@@ -80,6 +80,9 @@ const { hasSidebar } = Astro.locals.starlightRoute
         width: var(--sl-sidebar-width);
         background-color: var(--sl-color-bg-sidebar);
         inset-inline-start: max(0px, calc((100vw - var(--sl-page-max-width)) / 2));
+        mask-image:
+          linear-gradient(to bottom, transparent, #000 20px, transparent 100%),
+          linear-gradient(to top, transparent, #000 20px, transparent 100%);
       }
     }
   }
