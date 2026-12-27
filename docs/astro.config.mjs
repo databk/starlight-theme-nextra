@@ -7,6 +7,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Nexstar Docs',
+      favicon: '/favicon.ico',
       plugins: [nextra()],
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/databk/starlight-theme-nextra' },
